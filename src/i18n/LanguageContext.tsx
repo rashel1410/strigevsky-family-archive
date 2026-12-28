@@ -114,6 +114,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         description: loc.description,
         translation: loc.translation ?? a.translation,
         caveat: loc.caveat ?? a.caveat,
+        provenance: loc.provenance ?? a.provenance,
+        citation: loc.citation ?? a.citation,
       };
     };
 

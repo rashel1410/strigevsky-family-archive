@@ -8,10 +8,14 @@
 
 ## 1. Starting Point & Primary Anchors
 
-- **Source Export:** MyHeritage GEDCOM (`98` individuals, `34` families, 5 generations from root `I500003` Rashel Strigevsky, b. 1999).
-- **Primary Visual Anchor (`I500030`):** Two-sided 1927 studio photograph attached to **Raisa (Rachel) Gutnik née Tesler** (1907–1961), daughter of **Rabbi Shimon Tesler** (`I500036`, Hebrew occupation note: `רב בעיר קורוסטישיב` — *Rabbi in the city of Korostyshiv*) and **Vera (Dvoyra) Tesler** (`I500037`).
+- **Source Export:** MyHeritage GEDCOM (`98` individuals, `34` families, 5 generations from root `I500003` Rashel Strigevsky, b. 1999) + **new primary-verified Generation 4 ancestor `I500101` Boris Gutnik** (`99` individuals, `35` families total).
+- **Primary Visual Anchor (`I500030`):** Two-sided 1927 studio photograph attached to **Raisa (Rachel) Gutnik née Tesler** (1907–1961) & sister **Rozaliya Tesler (`I500040`)**, daughters of **Rabbi Shimon Tesler** (`I500036`, Hebrew occupation note: `רב בעיר קורוסטישיב` — *Rabbi in the city of Korostyshiv*) and **Vera (Dvoyra) Tesler** (`I500037`).
   - **Reverse stamp transcription:** `ФОТОГРАФИЯ В. ГРЖИБОВСКОГО. Г. РАДОМЫСЛЬ. № 5. 1927 г.`
   - **Translation:** *Photography Studio of V. Grzhibovsky, City of Radomyshl, No. 5, Year 1927.*
+- **Primary Military Archive Anchor (`I500027`, `I500101`, `I500030` — TsAMO RF / Pamyat Naroda, 5 documents):**
+  - **Grigory Borisovich Gutnik (`Гутник Григорий Борисович`)**: b. **`13 March 1910` in Kyiv** → proves Generation 4 father **`Boris Gutnik` (`I500101`)**!
+  - Officer portrait preserved in TsAMO Officers File Cabinet (`УПК`); drafted `10.10.1932` Kyiv GVK; `воентехник 2 ранга` / `мл. техник-лейтенант` / `лейтенант`, Chief of Ammunition Workshops, 824th Artillery Regiment, 297th Rifle Division; Siberian Military District (service end May 1942); Medal "For Victory over Germany 1941–1945".
+  - `Fond 58, Op. 818883, Delo 644, p. 437 (Entry № 121)` & `Fond 56, Op. 12220, Delo 52, p. 13 (Entry № 76)`: names wife **`ТЕСЛЯ Рахиль С.`** at **`г. Киев, ул. Фрунзе, 44/2`** (modern Kyrylivska St. 44, Podil — only ~800 m from `Volosskaya St. 31/8` where `P. S.` & `S. S. Tesler` lived!), penciled `"нет"` and stamped **`Отмена пр-з № 0643-59`** (1959 MIA cancellation!).
 
 ---
 

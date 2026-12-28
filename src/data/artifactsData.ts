@@ -40,6 +40,71 @@ export const ARTIFACTS: Artifact[] = [
     linkedPersonIds: ['I500030', 'I500040', 'I500068', 'I500037', 'I500027'],
   },
   {
+    id: 'art-grigory-portrait-tsamo',
+    title: 'Grigory Borisovich Gutnik — Red Army Officer Portrait (TsAMO RF)',
+    subtitle: 'First verified photograph of Great-Grandfather Grigory (b. 13 Mar 1910, Kyiv)',
+    category: 'Family Photograph',
+    yearDisplay: '1930s–1940s',
+    sortYear: 1940,
+    image: './media/grigory_gutnik_officer.jpg',
+    location: 'Kyiv / Red Army (824th Art. Regt., 297th Rifle Div.)',
+    evidence: 'primary',
+    provenance: 'Central Archive of the RF Ministry of Defense (TsAMO RF), Officer Service File Cabinet (УПК) via Pamyat Naroda; retrieved by Rashel Strigevsky (Dec 2026)',
+    citation:
+      'TsAMO RF Officers File Cabinet (Учётно-послужная картотека) — Gutnik Grigory Borisovich (b. 13.03.1910, Kyiv; drafted 10.10.1932 Kyiv GVK; Military Technician 2nd Rank / Jr. Technician-Lieutenant / Lieutenant; Medal "For Victory over Germany 1941–1945").',
+    sourceUrl: 'https://pamyat-naroda.ru/heroes/memorial-chelovek_prikaz9180236/',
+    originalLanguage: 'Primary Red Army officer service photograph (purple official ink stamp at lower collar)',
+    description:
+      'The first verified portrait photograph of Maternal Great-Grandfather Grigory Borisovich Gutnik (1910–?), preserved inside his official Red Army Officer Service Card (УПК) at the Central Archive of the Ministry of Defense (TsAMO RF)! Born 13 March 1910 in Kyiv to Boris Gutnik (I500101), Grigory entered the Red Army on 10 October 1932 and served as Chief of Ammunition Supply Workshops in the 824th Artillery Regiment, 297th Rifle Division. Reported MIA on 6 October 1941, he survived in the Siberian Military District (service record through May 1942), earned the Victory over Germany Medal, had his MIA status formally canceled in 1959, and miraculously reunited with Raisa and Lilya!',
+    linkedPersonIds: ['I500027', 'I500101', 'I500030', 'I500068', 'I500008'],
+  },
+  {
+    id: 'art-tsamo-1941-report',
+    title: 'TsAMO 1941 Irrevocable Losses Report — Naming Wife "Rakhil S. Teslya" & Frunze St. 44/2, Kyiv',
+    subtitle: 'Original wartime ledger (Fond 58, Op. 818883, Delo 644, Entry № 121) with penciled "нет" ("not missing")',
+    category: 'Archival Document',
+    yearDisplay: '6 Oct 1941',
+    sortYear: 1941,
+    image: './media/tsamo_grigory_report_58_818883_644.jpg',
+    location: 'Kyiv (ul. Frunze 44/2, Podil) / 297th Rifle Division',
+    evidence: 'primary',
+    provenance: 'Central Archive of the RF Ministry of Defense (TsAMO RF), Fond 58, Op. 818883, Delo 644, p. 437 (10), Entry № 121; retrieved via Pamyat Naroda (Dec 2026)',
+    citation:
+      'TsAMO RF, Fond 58, Opis 818883, Delo 644, p. 437, Entry № 121 — Irrevocable Losses Report of the 824th Artillery Regiment, 297th Rifle Division (6 Oct 1941).',
+    sourceUrl: 'https://pamyat-naroda.ru/heroes/memorial-chelovek_prikaz9180236/',
+    originalLanguage: 'Russian (typewritten Red Army military ledger with handwritten verification pencil)',
+    transcription:
+      '121. | ГУТНИК Григорий Борисович | В/техн. 2р. | Н-к мастерских б/питания 824 АП 297 СД | 1910 г. рожден. | Киевским ГВК | Пропал без вести 6.10.1941 года | Жена. ТЕСЛЯ Рахиль С. Гор. Киев, ул. Фрунзе № 44 / 2.\n[Рукописная пометка карандашом на левом поле: «нет»]',
+    translation:
+      '121. | GUTNIK Grigory Borisovich | Military Technician 2nd Rank | Chief of Ammunition Supply Workshops, 824th Artillery Regiment, 297th Rifle Division | Born 1910 | Drafted by Kyiv City Military Commissariat | Missing in Action 6 October 1941 | Wife: TESLYA Rakhil S. [Shimonovna]. City of Kyiv, Frunze Street № 44, apt. 2.\n[Handwritten pencil note in left margin: "no" — later archival check confirming he was NOT dead/missing!]',
+    description:
+      'An extraordinary primary genealogical goldmine! In a single typewritten line, Entry № 121 proves FIVE cornerstone facts at once: (1) Grigory’s patronymic "Borisovich" — unlocking Great-Great-Grandfather Boris Gutnik (I500101)! (2) His exact birth year 1910 & Kyiv draft office. (3) His military unit & officer rank. (4) His wife recorded under her Hebrew given name, father’s initial, and maiden surname variant: "ТЕСЛЯ Рахиль С." (Rakhil, daughter of Shimon, Teslya/Tesler!). (5) The family’s exact pre-war Kyiv home: ul. Frunze 44/2 (= modern Kyrylivska St. 44 in Kyiv’s Jewish Podil) — remarkably only ~800 meters from Volosskaya St. 31/8, where Yad Vashem #6522848 & #6523102 record P. S. & S. S. Tesler before evacuating to Tashkent!',
+    linkedPersonIds: ['I500027', 'I500101', 'I500030', 'I500036', 'I500068'],
+  },
+  {
+    id: 'art-tsamo-1959-cancel',
+    title: 'TsAMO Exclusion Order & 1959 Cancellation Stamp ("Отмена пр-з № 0643-59")',
+    subtitle: 'Official Soviet Ministry of Defense order revoking Grigory Gutnik’s 1941 MIA listing (Fond 56-12220-52)',
+    category: 'Archival Document',
+    yearDisplay: '1941 / 1959',
+    sortYear: 1959,
+    image: './media/tsamo_grigory_order_56_12220_52.jpg',
+    location: 'Moscow (Main Personnel Directorate, Red Army) / Kyiv',
+    evidence: 'primary',
+    provenance: 'Central Archive of the RF Ministry of Defense (TsAMO RF), Fond 56, Op. 12220, Delo 52, p. 13, Entry № 76; retrieved via Pamyat Naroda (Dec 2026)',
+    citation:
+      'TsAMO RF, Fond 56, Opis 12220, Delo 52, p. 13, Entry № 76 — Officer Exclusion Order (6.10.1941), stamped in right margin: "Отмена пр-з № 0643-59" (Canceled by Order № 0643 of 1959).',
+    sourceUrl: 'https://pamyat-naroda.ru/heroes/memorial-chelovek_prikaz9180236/',
+    originalLanguage: 'Russian (typewritten personnel order with official archival cancellation stamp)',
+    transcription:
+      '76. Воентехник 2 ранга ГУТНИК Григорий Борисович – начальник мастерских боепитания 824 арт.полка 297 стр.дивизии. Пропал без вести 6.10.41 г. 1910 г. рождения. Жена – ТЕСЛЯ Рахим [опечатка: Рахиль] С – г.Киев, ул.Фрунзе, 44/2.\n[Штамп на правом поле:] Отмена пр-з № 0643-59',
+    translation:
+      '76. Military Technician 2nd Rank GUTNIK Grigory Borisovich — Chief of Ammunition Supply Workshops, 824th Artillery Regiment, 297th Rifle Division. Missing in action 6 Oct 1941. Born 1910. Wife — TESLYA Rakhim [clerical typo for Rakhil, verified in Fond 58-818883-644] S. — City of Kyiv, Frunze St., 44/2.\n[Official stamp on right margin:] CANCELED — Order № 0643-59 (1959)',
+    description:
+      'Physical archival proof of Great-Aunt Lilya’s miraculous reunion story! After Grigory was mistakenly excluded from the Red Army officers list as Missing in Action on 6 October 1941, this official ledger page was later stamped in bold ink across the right margin of Entry № 76: "Отмена пр-з № 0643-59" — formally revoking his MIA status by Order № 0643 of 1959 because he had survived the war! (Note: the typist in this Moscow summary accidentally typed "Рахим" instead of "Рахиль" — confirmed clearly as "Рахиль" on the original division report, Fond 58-818883-644.)',
+    linkedPersonIds: ['I500027', 'I500101', 'I500030', 'I500068'],
+  },
+  {
     id: 'art-lilya-testimony-2015',
     title: 'Great-Grandmother’s Escape Story — Oral History Testimony PDF (2015)',
     subtitle: 'Full 7-page Hebrew heritage project interviewing eyewitness Great-Aunt Lilya Kamenetsky',

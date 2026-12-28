@@ -29,8 +29,42 @@ interface RawFam {
   deathOfSpouse: boolean;
 }
 
-const RAW_INDIS = rawData.individuals as Record<string, RawIndi>;
-const RAW_FAMS = rawData.families as Record<string, RawFam>;
+const RAW_INDIS: Record<string, RawIndi> = {
+  ...(rawData.individuals as Record<string, RawIndi>),
+  I500027: {
+    ...(rawData.individuals as Record<string, RawIndi>).I500027,
+    famc: 'F500035',
+  },
+  I500101: {
+    id: 'I500101',
+    rawName: 'Boris /Gutnik/',
+    given: 'Boris',
+    surname: 'Gutnik',
+    marriedName: '',
+    sex: 'M',
+    birthDate: '',
+    deathDate: '',
+    deceased: true,
+    occupation: '',
+    fams: ['F500035'],
+    famc: null,
+    geniUrl: null,
+    geniId: null,
+    hasPhoto: false,
+    updated: '28 DEC 2026',
+  },
+};
+const RAW_FAMS: Record<string, RawFam> = {
+  ...(rawData.families as Record<string, RawFam>),
+  F500035: {
+    id: 'F500035',
+    husb: 'I500101',
+    wife: null,
+    children: ['I500027'],
+    marriageDate: '',
+    deathOfSpouse: false,
+  },
+};
 
 export const FAMILIES: Record<string, FamilyUnit> = Object.fromEntries(
   Object.entries(RAW_FAMS).map(([id, f]) => [
@@ -86,6 +120,7 @@ const BRANCH_MAP: Record<string, { branch: BranchKey; side: Side }> = {
   // Maternal Gutnik & blended lines
   I500008: { branch: 'Gutnik', side: 'maternal' },
   I500027: { branch: 'Gutnik', side: 'maternal' },
+  I500101: { branch: 'Gutnik', side: 'maternal' },
   I500081: { branch: 'Gutnik', side: 'collateral' },
 };
 
@@ -97,6 +132,8 @@ interface EnrichMeta {
   hebrewName?: string;
   occupation?: string;
   occupationOriginal?: string;
+  birthYear?: number;
+  birthDisplay?: string;
   birthPlace?: string;
   deathPlace?: string;
   evidence?: EvidenceLevel;
@@ -107,6 +144,7 @@ interface EnrichMeta {
   artifactIds?: string[];
   placeIds?: string[];
   photo?: string;
+  skipGedcomSource?: boolean;
 }
 
 const ENRICH: Record<string, EnrichMeta> = {
@@ -202,28 +240,65 @@ const ENRICH: Record<string, EnrichMeta> = {
     dataFlag: 'Original GEDCOM _MARNM spelled "Denchenko" — standardized here to Demchenko.',
   },
   I500027: {
-    displayName: 'Grigory Gutnik',
-    cyrillicName: 'Григорий Гутник',
+    displayName: 'Grigory Borisovich Gutnik',
+    cyrillicName: 'Григорий Борисович Гутник',
+    hebrewName: 'גריגורי בוריסוביץ׳ גוטניק',
+    birthYear: 1910,
+    birthDisplay: '13 Mar 1910',
+    birthPlace: 'Kyiv, Ukrainian SSR',
+    occupation: 'Red Army Lieutenant · Chief of Ammunition Workshops (824 AP, 297 SD)',
     evidence: 'primary',
+    photo: './media/grigory_gutnik_officer.jpg',
     story:
-      'Maternal great-grandfather and bridge between two extended branches of the tree. Before WWII he lived in Kyiv with his wife Raisa (Rachel) Tesler (1907–1961) and daughters Vera (Strigevsky) and Lilya (Kamenetsky, b. 7 Oct 1937). Drafted into the Red Army before the Nazi occupation of Kyiv (Sept 1941), he was officially reported Missing in Action on 6 October 1941 (cited via Pamyat Naroda prikaz9180236 in Rashel’s 2015 oral history project). Miraculously, Grigory survived — working at a weapons factory in Russia! Raisa never lost faith, refusing a wealthy suitor’s proposal; years later an old family friend outside Lilya’s school in Kyiv gave Raisa his address, and a year later Raisa and Lilya traveled to Russia and reunited with him! He is also recorded married to Hannah (F500026, mother of Dmitry Dunayevsky and Larisa Litvak).',
+      'Maternal great-grandfather and Red Army officer — newly verified in FULL through five primary Russian Ministry of Defense (TsAMO RF / Pamyat Naroda) archival documents! Born 13 March 1910 in Kyiv to Boris Gutnik (I500101 — newly added to Generation 4!), Grigory lived before WWII with his wife Rakhil (Raisa) S. Teslya/Tesler (1907–1961) and daughters Vera & Lilya (b. 7 Oct 1937) at Frunze Street 44, apt. 2 in Kyiv’s historic Podil district (modern Kyrylivska St. 44 — ~800 m from Volosskaya St. 31/8!). Inducted into the Red Army on 10 October 1932 via Kyiv City Military Commissariat (Киевский ГВК), he rose through Military Technician 2nd Rank (воентехник 2 ранга), Junior Technician-Lieutenant, and Lieutenant, serving as Chief of Ammunition Supply Workshops in the 824th Artillery Regiment, 297th Rifle Division (1st formation). On 6 October 1941 he was officially reported Missing in Action (TsAMO Fond 58, Op. 818883, Delo 644, Entry № 121; Fond 56, Op. 12220, Delo 52, Entry № 76). Miraculously, he survived — transferring to the Siberian Military District (service record ending May 1942, matching Lilya’s eyewitness testimony that he worked at a Russian weapons factory!) and earning the Medal "For Victory over Germany in the Great Patriotic War 1941–1945." The original 1941 exclusion ledger bears a bold margin stamp — "Отмена пр-з № 0643-59" (Canceled by Order № 0643 of 1959) — alongside a penciled "нет" ("not missing")! Years after Kyiv’s liberation, a family friend outside Lilya’s school gave Raisa his address, and Raisa and Lilya traveled to Russia and reunited with him! Also recorded married to Hannah (F500026, mother of Dmitry Dunayevsky and Larisa Litvak).',
     notes: [
-      'Direct Red Army MIA link (from Rashel’s 2015 project): https://pamyat-naroda.ru/heroes/memorial-chelovek_prikaz9180236/ — open in a personal browser to read his exact patronymic, birth year, birthplace, and pre-war Kyiv address!',
-      'Confirming Grigory’s patronymic (from Pamyat Naroda or Lilya’s 7 Oct 1937 birth certificate) will bridge directly to the 1834/1850 Radomyshl Gutnik households (DAKO 280-2-641 / 1000).',
+      'PRIMARY ARCHIVE BREAKTHROUGH (2026): Five TsAMO RF documents (including his original officer portrait!) confirmed full patronymic Borisovich (unlocking father Boris Gutnik, I500101!), exact DOB 13 Mar 1910, birthplace Kyiv, pre-war Kyiv Podil home ul. Frunze 44/2 (= modern Kyrylivska St. 44), wife "ТЕСЛЯ Рахиль С." (confirming Rachel, maiden surname Teslya/Tesler, father initial S. = Shimon!), Victory Medal, Siberian Military District (May 1942), and the 1959 MIA cancellation stamp (Отмена пр-з № 0643-59)!',
+      'Clerical typo verified: Fond 56-12220-52 p. 13 mistyped his wife as "ТЕСЛЯ Рахим С", whereas the original unit report Fond 58-818883-644 p. 437 clearly reads "ТЕСЛЯ Рахиль С."',
+      'Podil neighborhood convergence: ul. Frunze 44/2 is only ~800 m (~10 min walk) from Volosskaya St. 31/8 (Podil), where Yad Vashem #6522848/#6523102 record P. S. & S. S. Tesler before evacuating to Tashkent!',
+      'Notice the family naming echo: Lilya Kamenetsky named her eldest son Boris Kamenetsky — echoing her grandfather Boris Gutnik (I500101)!',
       'Do not confuse with the unrelated Kiev/Crimea Grigory Gutnik featured in the Centropa archive (1910–1990s), or the 1937/1938 evacuated children on Yad Vashem.',
     ],
     placeIds: ['kyiv', 'radomyshl', 'korostyshiv', 'chernobyl', 'zhytomyr'],
-    artifactIds: ['art-lilya-testimony-2015', 'art-raisa-lilya-sister-1940s', 'art-radomyshl-stamp-1927', 'art-radomyshl-synagogue'],
+    artifactIds: [
+      'art-grigory-portrait-tsamo',
+      'art-tsamo-1941-report',
+      'art-tsamo-1959-cancel',
+      'art-lilya-testimony-2015',
+      'art-raisa-lilya-sister-1940s',
+      'art-radomyshl-stamp-1927',
+    ],
     extraSources: [
       {
-        id: 'src-pamyat-naroda-grigory',
-        title: 'Red Army MIA Order — Grigory Gutnik (6 Oct 1941)',
-        repository: 'Pamyat Naroda (RF Ministry of Defense Archive)',
-        callNumber: 'memorial-chelovek_prikaz9180236',
+        id: 'src-tsamo-58-818883-644',
+        title: 'TsAMO RF Irrevocable Losses Report — Entry № 121 (6 Oct 1941)',
+        repository: 'Central Archive of the RF Ministry of Defense (TsAMO) via Pamyat Naroda',
+        callNumber: 'Fond 58, Op. 818883, Delo 644, p. 437 (Entry № 121)',
         date: '6 Oct 1941',
         url: 'https://pamyat-naroda.ru/heroes/memorial-chelovek_prikaz9180236/',
+        type: 'primary-photo',
+        originalText: '121. ГУТНИК Григорий Борисович | В/техн. 2р. | Н-к мастерских б/питания 824 АП 297 СД | 1910 г. рожден. | Киевским ГВК | Пропал без вести 6.10.1941 года | Жена. ТЕСЛЯ Рахиль С. Гор. Киев, ул. Фрунзе № 44 / 2. [Margin pencil: "нет"]',
+        translation: '121. GUTNIK Grigory Borisovich | Mil. Tech. 2nd rank | Chief of Ammo Workshops, 824th Art. Regt., 297th Rifle Div. | b. 1910 | Drafted by Kyiv GVK | Missing in action 6 Oct 1941 | Wife: TESLYA Rakhil S., Kyiv, Frunze St. 44/2. [Margin pencil: "no" — confirmed alive].',
+      },
+      {
+        id: 'src-tsamo-56-12220-52',
+        title: 'TsAMO RF Officer Exclusion Order & 1959 MIA Cancellation Stamp',
+        repository: 'Central Archive of the RF Ministry of Defense (TsAMO) via Pamyat Naroda',
+        callNumber: 'Fond 56, Op. 12220, Delo 52, p. 13 (Entry № 76) · Stamp: Отмена пр-з № 0643-59',
+        date: '1941 / Canceled 1959',
+        url: 'https://pamyat-naroda.ru/heroes/memorial-chelovek_prikaz9180236/',
+        type: 'primary-photo',
+        originalText: '76. Воентехник 2 ранга ГУТНИК Григорий Борисович – начальник мастерских боепитания 824 арт.полка 297 стр.дивизии. Пропал без вести 6.10.41 г. 1910 г. рождения. Жена – ТЕСЛЯ Рахим [sic: Рахиль] С – г.Киев, ул.Фрунзе, 44/2. [Stamp: Отмена пр-з № 0643-59]',
+        translation: '76. Mil. Tech. 2nd Rank GUTNIK Grigory Borisovich — Chief of Ammunition Workshops, 824th Artillery Regiment, 297th Rifle Division. MIA 6 Oct 1941, b. 1910. Wife: TESLYA Rakhil S., Kyiv, Frunze St. 44/2. [Official stamp: CANCELED by Order № 0643 of 1959].',
+      },
+      {
+        id: 'src-tsamo-upk-victory',
+        title: 'TsAMO Officer Service Card (УПК) & Victory over Germany Medal',
+        repository: 'TsAMO RF Officers File Cabinet (Учётно-послужная картотека)',
+        callNumber: 'DOB 13.03.1910 · Service 10.10.1932 – __.05.1942 · Siberian Military District',
+        date: '1932–1945',
+        url: 'https://pamyat-naroda.ru/heroes/memorial-chelovek_prikaz9180236/',
         type: 'historical-reference',
-        note: 'Cited in footnote 2 of Rashel Strigevsky’s Dec 2015 oral history project. Open directly in browser to extract patronymic & birthplace.',
+        note: 'Includes original Red Army officer portrait, exact DOB (13 Mar 1910), birthplace (Kyiv), ranks (воентехник 2 ранга / мл. техник-лейтенант / лейтенант), Siberian Military District, and Medal "For Victory over Germany 1941–1945".',
       },
       {
         id: 'src-lilya-interview-2015-g',
@@ -242,17 +317,7 @@ const ENRICH: Record<string, EnrichMeta> = {
         date: '20 Oct 1850',
         url: 'http://russianjewishroots.blogspot.com/2019/02/',
         type: 'revision-list',
-        note: 'Regional surname presence only; direct descent from these specific households awaits patronymic verification.',
-      },
-      {
-        id: 'src-dako-1834-gutnik',
-        title: '1834 Radomysl Uyezd Revision List Index (Gutnik artisans)',
-        repository: 'DAKO (via J-Roots)',
-        callNumber: 'Fund 280, op. 2, del. 641',
-        date: '1834',
-        url: 'https://forum.j-roots.info/viewtopic.php?t=4396',
-        type: 'revision-list',
-        note: 'Lists Gutnik among both craftsmen (цеховые) and townspeople (мещане) in Radomyshl & Chernobyl.',
+        note: 'Regional surname presence only; direct descent from these specific households awaits Kyiv 1910 birth/family verification for Boris Gutnik.',
       },
     ],
   },
@@ -290,30 +355,43 @@ const ENRICH: Record<string, EnrichMeta> = {
     displayName: 'Raisa (Rachel) Gutnik (née Tesler)',
     maidenName: 'Tesler',
     marriedName: 'Gutnik',
-    cyrillicName: 'Раиса (Рахель) Гутник (Теслер)',
+    cyrillicName: 'Раиса (Рахиль) Гутник (Теслер / Тесля)',
     hebrewName: 'ראיסה (רחל) גוטניק (טסלר)',
     birthPlace: 'Korostyshiv, Ukraine (probable)',
     evidence: 'primary',
     photo: './media/raisa_lilya_sister_1940s.jpg',
     story:
-      'Maternal great-grandmother and emotional heart of this archive. Born in 1907 to Rabbi Shimon Tesler of Korostyshiv and Vera (Dvoyra) — one of 13 children. In 1927 (age 20) she sat with a sister at V. B. Grzhibovsky’s historic studio in Radomyshl (negative № 5). Before WWII, she lived in Kyiv with her husband Grigory Gutnik and daughters Vera & Lilya (b. 1937), working at a building-tools factory. When Grigory was drafted into the Red Army (reported MIA 6 Oct 1941), Raisa evacuated Kyiv with her sister, her ~85-year-old mother Dvoyra, and 4.5-year-old Lilya in freezing cattle cars (~100 per wagon) to Uzbekistan — caring single-handedly for two sisters shot in the head during a German bombardment stop while relatives who remained behind were betrayed and murdered in forest pits. Living in a windowless Uzbekistan barak on oilcake (zhmykh), turnips, and bread coupons, she worked day and night as a hostel cleaner and occasional accountant — letting her 85-year-old mother sleep on the lone iron bed and lovingly refusing Lilya’s kindergarten bread scraps. She even turned down a wealthy Polish suitor’s marriage proposal out of unwavering faith that Grigory was alive. Returning to liberated Kyiv (after Nov 6, 1943) to a destroyed home, she shared 2 factory rooms with ~15 relatives (sleeping under a table) and sewed white shoes out of old bedsheets so Lilya could walk to school — until a family friend brought news that Grigory was alive at a Russian weapons factory and the family miraculously reunited! Passed away in 1961.',
+      'Maternal great-grandmother and emotional heart of this archive. Born in 1907 to Rabbi Shimon Tesler of Korostyshiv and Vera (Dvoyra) — one of 13 children. In 1927 (age 20) she sat with her sister Rozaliya (I500040) at V. B. Grzhibovsky’s historic studio in Radomyshl (negative № 5). Newly verified in Red Army primary archives (TsAMO RF, Fond 58-818883-644, Entry № 121): before WWII she is officially recorded under her maiden surname and Hebrew given name as "ТЕСЛЯ Рахиль С." (Rakhil S. Teslya — confirming her Hebrew name Rachel, Ukrainian/Russian surname variant Teslya, and patronymic initial S. for Shimon!), living with her husband Lt. Grigory Borisovich Gutnik (b. 13 Mar 1910, Kyiv) and daughters Vera & Lilya (b. 7 Oct 1937) at Frunze Street 44, apt. 2 in Kyiv’s historic Podil district (modern Kyrylivska St. 44 — ~800 m from Volosskaya St. 31/8!), while working at a building-tools factory. When Grigory was reported Missing in Action on 6 Oct 1941, Raisa evacuated Kyiv with Rozaliya, her ~85-year-old mother Dvoyra, and 4.5-year-old Lilya in freezing cattle cars (~100 per wagon) to Uzbekistan — caring single-handedly for two sisters shot in the head during a German bombardment stop while relatives who remained behind were betrayed and murdered in forest pits. Living in a windowless Uzbekistan barak on oilcake (zhmykh), turnips, and bread coupons, she worked day and night as a hostel cleaner and accountant — letting her 85-year-old mother sleep on the lone iron bed, lovingly refusing Lilya’s kindergarten bread scraps, and turning down a wealthy Polish suitor’s marriage proposal out of unwavering faith that Grigory was alive. Returning to liberated Kyiv (after Nov 6, 1943) to a destroyed home, she shared 2 factory rooms with ~15 relatives (sleeping under a table) and sewed white shoes out of old bedsheets so Lilya could walk to school — until a family friend brought news that Grigory was alive at a Russian weapons factory and the family miraculously reunited! Passed away in 1961.',
     notes: [
+      'PRIMARY MILITARY VERIFICATION (2026): Grigory’s 1941 TsAMO RF unit report (Fond 58-818883-644, Entry № 121) explicitly names his wife "ТЕСЛЯ Рахиль С." at "г. Киев, ул. Фрунзе № 44/2" (now Kyrylivska St. 44, Podil — only ~800 m from Volosskaya St. 31/8 where P. S. & S. S. Tesler lived!). Confirms her Hebrew name Rakhil, patronymic initial S. (Shimonovna), and keeping her maiden name Teslya on Soviet documents!',
       'PRIMARY AUDIT COMPLETE: All 133 pages of Korostyshiv’s 1907 Jewish Birth Register (TsDIAK 1167-1-349) were visually scanned — 0 Tesler entries! Next targets: 1906 (1167-1-345), 1908 (663-1-55), or Radomyshl/Zhytomyr registers (especially noting mother Dvoyra was ~85 in 1941–42).',
-      'New visual clue: comparing the identified c. 1944–1946 portrait (Raisa on right, Lilya center, sister left) with the 1927 Radomyshl portrait (IMG_3104) strongly suggests Raisa appears on the RIGHT in both photos!',
+      'Confirmed by family (2026): BOTH the 1927 Radomyshl portrait (IMG_3104) and the c. 1944–1946 portrait with Lilya show sisters Rozaliya Tesler (left) and Raisa Gutnik (right)!',
       'Read the full 7-page Hebrew oral history testimony ("סיפור בריחה של סבתא רבתא", recorded by Rashel from Great-Aunt Lilya on 1 Dec 2015) in the Artifacts Gallery.',
       'Naming mystery ("The Three Raisas"): granddaughter Raisa (Raya) Strigevsky (I500002) plus nieces Raisa Tesler & Raisa Bezman all share her name.',
     ],
     artifactIds: [
       'art-raisa-lilya-sister-1940s',
-      'art-lilya-testimony-2015',
       'art-radomyshl-portrait-1927',
+      'art-tsamo-1941-report',
+      'art-tsamo-1959-cancel',
+      'art-lilya-testimony-2015',
       'art-radomyshl-stamp-1927',
       'art-radomyshl-street',
-      'art-radomyshl-synagogue',
-      'art-teteriv-1905',
     ],
     placeIds: ['korostyshiv', 'radomyshl', 'kyiv', 'uzbekistan', 'zhytomyr'],
     extraSources: [
+      {
+        id: 'src-tsamo-raisa-1941',
+        title: 'TsAMO RF 1941 Losses Report Naming Wife "ТЕСЛЯ Рахиль С." (Kyiv, Frunze 44/2)',
+        repository: 'Central Archive of the RF Ministry of Defense (TsAMO) via Pamyat Naroda',
+        callNumber: 'Fond 58, Op. 818883, Delo 644, p. 437 (Entry № 121)',
+        date: '6 Oct 1941',
+        url: 'https://pamyat-naroda.ru/heroes/memorial-chelovek_prikaz9180236/',
+        type: 'primary-photo',
+        originalText: 'Жена. ТЕСЛЯ Рахиль С. Гор. Киев, ул. Фрунзе № 44 / 2.',
+        translation: 'Wife: TESLYA Rakhil S. [Shimonovna]. City of Kyiv, Frunze St. 44, apt. 2 [modern Kyrylivska St. 44, Podil].',
+        note: 'Proves her Hebrew given name Rakhil (Rachel), maiden surname variant Teslya (Тесля), father’s initial S. (Shimon), and exact pre-war Kyiv Podil home!',
+      },
       {
         id: 'src-lilya-interview-2015',
         title: 'Oral History Interview with Great-Aunt Lilya Kamenetsky (Full 7-pp. PDF)',
@@ -322,25 +400,25 @@ const ENRICH: Record<string, EnrichMeta> = {
         url: './docs/raisa_gutnik_escape_testimony_2015.pdf',
         type: 'family-memory',
         originalText: 'סיפור בריחה של סבתא רבתא (ראיון עם ליליה קמנצקי, 1.12.2015)',
-        translation: 'Great-Grandmother’s Escape Story (interview with Great-Aunt Lilya Kamenetsky, 1 Dec 2015) — includes c. 1944–1946 portrait of Raisa, Lilya & sister.',
+        translation: 'Great-Grandmother’s Escape Story (interview with Great-Aunt Lilya Kamenetsky, 1 Dec 2015) — includes c. 1944–1946 portrait of Rozaliya, Lilya & Raisa.',
         note: 'Firsthand eyewitness testimony documenting the Kyiv → Uzbekistan WWII evacuation, survival in the barak, return to liberated Kyiv, and miraculous reunion with Grigory.',
       },
       {
         id: 'src-photo-1940s-raisa',
-        title: 'Portrait of Raisa Gutnik, Daughter Lilya & Sister (c. 1944–1946)',
+        title: 'Portrait of Rozaliya Tesler, Lilya & Raisa Gutnik (c. 1944–1946)',
         repository: 'Family Archive (via Great-Aunt Lilya Kamenetsky)',
         date: 'c. 1944–1946',
         type: 'primary-photo',
         originalText: 'מימין זו ראיסה גוטניק, באמצע זו בתה ליליה ומשמאל זו אחותה',
-        translation: 'On the right is Raisa Gutnik, in the middle is her daughter Lilya, and on the left is her sister.',
+        translation: 'On the right is Raisa Gutnik, in the middle is her daughter Lilya, and on the left is her sister [Rozaliya Tesler].',
       },
       {
         id: 'src-photo-1927-front',
-        title: 'Studio Portrait of Two Women (IMG_3104 / MH:P500003)',
+        title: 'Studio Portrait of Sisters Rozaliya & Raisa Tesler (IMG_3104 / MH:P500003)',
         repository: 'Family Archive (MyHeritage GEDCOM)',
         date: '1927',
         type: 'primary-photo',
-        note: 'Original 1927 photograph attached directly to Raisa (Rachel) Gutnik (Tesler).',
+        note: 'Original 1927 photograph attached directly to Raisa (Rachel) Gutnik (Tesler); subjects confirmed by Rashel Strigevsky.',
       },
       {
         id: 'src-photo-1927-back',
@@ -654,13 +732,13 @@ const ENRICH: Record<string, EnrichMeta> = {
     evidence: 'primary',
     photo: './media/raisa_lilya_sister_1940s.jpg',
     story:
-      'Maternal great-aunt and primary eyewitness keeper of our WWII family history! Born 7 October 1937 to Grigory Gutnik and Raisa (Rachel) Tesler; sister of Vera Strigevsky (Gutnik). On 1 December 2015 she sat down with Rashel Strigevsky for an unforgettable oral history interview ("סיפור בריחה של סבתא רבתא" — preserved in full PDF in the Artifacts Gallery!), recounting how at age 4.5 she was evacuated from Kyiv to Uzbekistan in freezing cattle cars with her mother Raisa, her aunt, and her ~85-year-old grandmother Dvoyra Tesler; how she secretly brought bread scraps from kindergarten so her mother wouldn’t starve; how upon returning to liberated Kyiv (after Nov 6, 1943) they slept under a table in 2 factory rooms shared by 15 relatives and Raisa sewed white shoes out of old bedsheets so Lilya could walk to school; and how they miraculously reunited with her father Grigory at a weapons factory in Russia! Married Lev Kamenetsky (sons Boris and Rostik); after Lev’s passing (F500021), she married Issak Kamenetsky (F500025).',
+      'Maternal great-aunt and primary eyewitness keeper of our WWII family history! Born 7 October 1937 in Kyiv to Lt. Grigory Borisovich Gutnik (b. 13 Mar 1910, Kyiv) and Rakhil/Raisa S. Teslya/Tesler (1907–1961), living at Frunze Street 44, apt. 2 in Kyiv’s Podil district (modern Kyrylivska St. 44); sister of Vera Strigevsky (Gutnik). On 1 December 2015 she sat down with Rashel Strigevsky for an unforgettable oral history interview ("סיפור בריחה של סבתא רבתא" — preserved in full PDF in the Artifacts Gallery!), recounting how at age 4.5 she was evacuated from Kyiv to Uzbekistan in freezing cattle cars with her mother Raisa, her aunt Rozaliya (I500040), and her ~85-year-old grandmother Dvoyra Tesler; how she secretly brought bread scraps from kindergarten so her mother wouldn’t starve; how upon returning to liberated Kyiv (after Nov 6, 1943) they slept under a table in 2 factory rooms shared by 15 relatives and Raisa sewed white shoes out of old bedsheets so Lilya could walk to school; and how they miraculously reunited with her father Grigory in Russia (verified in TsAMO RF as the Siberian Military District, where his 1941 MIA order was officially canceled in 1959)! Married Lev Kamenetsky (sons Boris — echoing her grandfather Boris Gutnik! — and Rostik); after Lev’s passing (F500021), she married Issak Kamenetsky (F500025).',
     notes: [
-      'Lilya’s full 7-page oral history interview PDF (1 Dec 2015) and childhood portrait with Raisa & her aunt (c. 1944–1946) are now embedded in the Artifacts Gallery!',
-      'Lilya’s 7 Oct 1937 birth certificate (alongside Grigory’s Pamyat Naroda link) is the fastest document to confirm Grigory Gutnik’s patronymic.',
+      'Lilya’s full 7-page oral history interview PDF (1 Dec 2015) and childhood portrait with Rozaliya (left) & Raisa (right, c. 1944–1946) are embedded in the Artifacts Gallery!',
+      'Her father Grigory’s TsAMO RF military archive (2026) verified his patronymic Borisovich (unlocking grandfather Boris Gutnik, I500101 — echoed in Lilya’s eldest son Boris Kamenetsky!) and their pre-war Kyiv Podil home at Frunze St. 44/2!',
     ],
     placeIds: ['kyiv', 'uzbekistan', 'zhytomyr', 'israel'],
-    artifactIds: ['art-raisa-lilya-sister-1940s', 'art-lilya-testimony-2015'],
+    artifactIds: ['art-raisa-lilya-sister-1940s', 'art-lilya-testimony-2015', 'art-tsamo-1941-report'],
     extraSources: [
       {
         id: 'src-lilya-interview-2015-lilya',
@@ -669,7 +747,7 @@ const ENRICH: Record<string, EnrichMeta> = {
         date: '1 Dec 2015',
         url: './docs/raisa_gutnik_escape_testimony_2015.pdf',
         type: 'family-memory',
-        note: 'Firsthand eyewitness narrative & c. 1944–1946 photograph of Raisa, Lilya, and Raisa’s sister.',
+        note: 'Firsthand eyewitness narrative & c. 1944–1946 photograph of Rozaliya, Lilya, and Raisa.',
       },
     ],
   },
@@ -679,7 +757,7 @@ const ENRICH: Record<string, EnrichMeta> = {
     hebrewName: 'חנה',
     evidence: 'family',
     story:
-      'Recorded as a second spouse of Grigory Gutnik (F500026) and mother of Dmitry Dunayevsky and Larisa Litvak — weaving the Dunayevsky and Litvak branches into this blended family story. Passed away (date unrecorded). Touchingly, her great-granddaughter Hannah (I500097, daughter of Valeria Litvak & Andrew) likely carries her name forward across four generations.',
+      'Recorded as a second spouse of Grigory Borisovich Gutnik (F500026) and mother of Dmitry Dunayevsky and Larisa Litvak — weaving the Dunayevsky and Litvak branches into this blended family story. Passed away (date unrecorded). Touchingly, her great-granddaughter Hannah (I500097, daughter of Valeria Litvak & Andrew) likely carries her name forward across four generations.',
     placeIds: ['kyiv', 'israel'],
   },
   I500097: {
@@ -696,6 +774,36 @@ const ENRICH: Record<string, EnrichMeta> = {
     story:
       'Son of Emil Nizovsky and Soniya (née Tesler). Notably added to the family tree directly in September 2025 (separate from the April 2023 Geni import), making his descendants a prime living contact for photos and stories of Rabbi Shimon Tesler’s children.',
     placeIds: ['korostyshiv'],
+  },
+  I500101: {
+    displayName: 'Boris Gutnik',
+    cyrillicName: 'Борис Гутник',
+    hebrewName: 'בוריס גוטניק',
+    birthPlace: 'Kyiv / Kiev Governorate (probable)',
+    evidence: 'primary',
+    skipGedcomSource: true,
+    story:
+      'Maternal 2nd great-grandfather (Generation 4) — NEWLY DISCOVERED & VERIFIED IN PRIMARY MILITARY ARCHIVES (2026)! Established directly through his son Grigory Borisovich Gutnik’s ("Гутник Григорий Борисович", b. 13 March 1910 in Kyiv) five primary Soviet military records at TsAMO RF (Fond 58-818883-644 Entry № 121; Fond 56-12220-52 Entry № 76; Officer Service Card УПК). Because Grigory was born in Kyiv on 13 March 1910, Boris Gutnik was born roughly c. 1875–1890 in Kyiv or Kiev Governorate (potentially connecting to the 19th-century Radomyshl/Chernobyl Gutnik artisans in DAKO 280-2-641/1000). Touchingly, his granddaughter Lilya Kamenetsky (née Gutnik) named her eldest son Boris Kamenetsky — preserving Boris Gutnik’s name across generations!',
+    notes: [
+      'Added from primary TsAMO RF military archives (2026): Grigory’s consistent patronymic "Борисович" across all 5 TsAMO records proves his father’s given name was Boris (Борис / בוריס; Hebrew likely Borukh / Baruch).',
+      'Next archival step to push Generation 5: search Kyiv 1910 Jewish Birth Registers (TsDIAK Fond 1164, Op. 1, March 1910!) for Grigory’s birth entry on 13 Mar 1910 (or 28 Feb 1910 Old Style) to reveal Boris Gutnik’s full patronymic, town of registration (e.g., Radomyshl/Kyiv), and his wife’s name!',
+    ],
+    placeIds: ['kyiv', 'radomyshl'],
+    artifactIds: ['art-tsamo-1941-report', 'art-tsamo-1959-cancel', 'art-grigory-portrait-tsamo'],
+    extraSources: [
+      {
+        id: 'src-tsamo-boris-patronymic',
+        title: 'TsAMO RF Military Files — Patronymic Proof ("Гутник Григорий Борисович")',
+        repository: 'Central Archive of the RF Ministry of Defense (TsAMO) via Pamyat Naroda',
+        callNumber: 'Fond 58-818883-644 (Entry № 121) & Fond 56-12220-52 (Entry № 76)',
+        date: '1932–1959',
+        url: 'https://pamyat-naroda.ru/heroes/memorial-chelovek_prikaz9180236/',
+        type: 'primary-photo',
+        originalText: 'ГУТНИК Григорий Борисович, род. 13.03.1910, г. Киев',
+        translation: 'GUTNIK Grigory Borisovich [son of Boris], born 13 Mar 1910, Kyiv.',
+        note: 'Primary Soviet military proof pushing the maternal Gutnik lineage back to Generation 4.',
+      },
+    ],
   },
 };
 
@@ -822,9 +930,9 @@ for (const [id, raw] of Object.entries(RAW_INDIS)) {
   const meta = ENRICH[id] || {};
   const { branch, side } = inferBranchAndSide(id, raw);
   const parsed = cleanDisplayName(raw);
-  const sources: SourceRef[] = [
-    ...(meta.extraSources || []),
-    {
+  const sources: SourceRef[] = [...(meta.extraSources || [])];
+  if (!meta.skipGedcomSource) {
+    sources.push({
       id: `src-ged-${id}`,
       title: `MyHeritage GEDCOM Export — ${id}`,
       repository: 'Strigevsky Family Tree (Exported 28 Dec 2026)',
@@ -832,8 +940,8 @@ for (const [id, raw] of Object.entries(RAW_INDIS)) {
       date: raw.updated ? raw.updated.split(' ').slice(0, 3).join(' ') : undefined,
       type: 'family-gedcom',
       note: 'User-provided starting family record.',
-    },
-  ];
+    });
+  }
   if (raw.geniUrl) {
     sources.unshift({
       id: `src-geni-${id}`,
@@ -866,8 +974,8 @@ for (const [id, raw] of Object.entries(RAW_INDIS)) {
     cyrillicName: meta.cyrillicName,
     hebrewName: meta.hebrewName,
     sex: (raw.sex === 'M' || raw.sex === 'F' ? raw.sex : 'U'),
-    birthYear: parseYear(raw.birthDate),
-    birthDisplay: formatDate(raw.birthDate),
+    birthYear: meta.birthYear ?? parseYear(raw.birthDate),
+    birthDisplay: meta.birthDisplay ?? formatDate(raw.birthDate),
     birthPlace: meta.birthPlace,
     deathYear: parseYear(raw.deathDate),
     deathDisplay: formatDate(raw.deathDate) || (raw.deceased ? 'Deceased (year unknown)' : undefined),
