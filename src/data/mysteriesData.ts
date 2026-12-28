@@ -1,0 +1,453 @@
+import { MysteryItem } from '../types';
+
+export const MYSTERIES: MysteryItem[] = [
+  {
+    id: 'mys-raisa-1907',
+    title: 'Locate Raisa (Rachel) Tesler’s 1907 Birth Record',
+    priority: 'high',
+    branch: 'Tesler',
+    summary:
+      'Raisa (Rachel) Gutnik née Tesler was born in 1907, daughter of Rabbi Shimon Tesler of Korostyshiv. The exact Korostyshiv Jewish birth register for 1907 survives online as a scanned manuscript — under both old TsDIAK Fond 663 and new TsDIAK Fond 1167 numbering.',
+    whyItMatters:
+      'Will confirm her exact day/month of birth, Hebrew name (Rachel vs. Raizl), father’s official title & patronymic, and mother Dvoyra’s maiden surname.',
+    hypotheses: [
+      'Entry appears in TsDIAK 1167-1-349 (1907 births for Korostyshiv Jewish community, 133 pp.).',
+      'If civil age was offset by a year, check 1906 (TsDIAK 1167-1-345 / 663-1-53) or 1908 (663-1-55).',
+    ],
+    nextSteps: [
+      'Scan TsDIAK 1167-1-349 (133 scanned pages) looking for Cyrillic surname "Теслер" / "Цеслер" or father "Шимон".',
+      'Also inspect 1903 (del. 334), 1904–1905 (663-1-51/52), and 1906 (del. 345) for births of her 12 siblings.',
+      'Cross-check against the Korostyshiv marriage registers (TsDIAK 663-1-63..111, covering 1854–1914) for Shimon & Dvoyra’s marriage.',
+    ],
+    elderQuestions: [
+      'Did Raisa celebrate her birthday on a specific civil or Hebrew date (e.g., around a holiday)?',
+      'What was her mother Dvoyra/Vera’s maiden surname, and did family elders recall her parents’ names?',
+      'Which of the 13 Tesler siblings survived World War II, and where did each evacuate or settle?',
+    ],
+    searchPortals: [
+      { label: 'Yad Vashem — Tesler', url: 'https://collections.yadvashem.org/en/names/search-results?lastName=Tesler' },
+      { label: 'JewishGen Ukraine DB', url: 'https://www.jewishgen.org/databases/Ukraine/' },
+      { label: 'Gravez (Israel)', url: 'https://gravez.me/en/search' },
+    ],
+    archiveLinks: [
+      {
+        label: '1907 Korostyshiv Jewish Birth Register (PDF)',
+        callNumber: 'TsDIAK 1167-1-349',
+        url: 'https://commons.wikimedia.org/wiki/File:%D0%A6%D0%94%D0%86%D0%90%D0%9A_1167-1-349_%D0%9C%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%BD%D0%B0_%D0%BA%D0%BD%D0%B8%D0%B3%D0%B0_%D1%94%D0%B2%D1%80%D0%B5%D0%B9%D1%81%D1%8C%D0%BA%D0%BE%D1%97_%D0%B3%D1%80%D0%BE%D0%BC%D0%B0%D0%B4%D0%B8_%D0%BC-%D0%BA%D0%B0_%D0%9A%D0%BE%D1%80%D0%BE%D1%81%D1%82%D0%B8%D1%88%D1%96%D0%B2_%D0%BF%D1%80%D0%BE_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%B6%D0%B5%D0%BD%D0%BD%D1%8F_1907.pdf',
+        note: '133 pages, public domain scan on Wikimedia Commons.',
+      },
+      {
+        label: '1906 Korostyshiv Jewish Birth Register (PDF)',
+        callNumber: 'TsDIAK 1167-1-345',
+        url: 'https://commons.wikimedia.org/wiki/File:%D0%A6%D0%94%D0%86%D0%90%D0%9A_1167-1-345_%D0%9C%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%BD%D0%B0_%D0%BA%D0%BD%D0%B8%D0%B3%D0%B0_%D1%94%D0%B2%D1%80%D0%B5%D0%B9%D1%81%D1%8C%D0%BA%D0%BE%D1%97_%D0%B3%D1%80%D0%BE%D0%BC%D0%B0%D0%B4%D0%B8_%D0%BC-%D0%BA%D0%B0_%D0%9A%D0%BE%D1%80%D0%BE%D1%81%D1%82%D0%B8%D1%88%D1%96%D0%B2_%D0%BF%D1%80%D0%BE_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%B6%D0%B5%D0%BD%D0%BD%D1%8F_1906.pdf',
+        note: '151 pages — helpful if civil age was off by a year.',
+      },
+      {
+        label: 'Complete TsDIAK 663 / 1167 Inventory (J-Roots)',
+        callNumber: 'TsDIAK 663-1-1..204',
+        url: 'https://forum.j-roots.info/viewtopic.php?t=5951',
+        note: 'Lists 203 Korostyshiv Rabbinate files (births 1844–1916, marriages 1854–1914, deaths 1854–1915).',
+      },
+    ],
+    linkedPersonIds: ['I500030', 'I500036', 'I500037'],
+  },
+  {
+    id: 'mys-shimon-rabbi',
+    title: 'Verify Rabbi Shimon Tesler’s Tenure & Korostyshiv Synagogue Role',
+    priority: 'high',
+    branch: 'Tesler',
+    summary:
+      'The Geni/MyHeritage note states "רב בעיר קורוסטישיב" (Rabbi in Korostyshiv). Published histories list Shraga Horodetsky (1892), Menachem Bialik (1900s), and Aron-Srul Ratner (1914) as official Crown Rabbis — suggesting Shimon served as a spiritual rabbi (rav), dayyan, or during the 1910s–1920s.',
+    whyItMatters:
+      'Separating official "Crown Rabbi" (kazionny ravvin) from spiritual community rabbi (rav) resolves the historical gap and could push the Tesler rabbinic pedigree back into the 18th century.',
+    hypotheses: [
+      'Shimon Tesler served as spiritual rabbi or synagogue scholar while Bialik/Ratner handled civil state registers.',
+      'He may appear in the 1908 Crown Rabbi file, 1897 Korostyshiv census (DAKO 384-9-139..159), or neighboring Kocheriv (384-9-184 — exact "Теслер"!).',
+      'Also check Pirke ha-Ne’ezar (1886 prenumerantn), Ohole-Shem (1912), and the 1853–54 synagogue census (Deich, 1992).',
+    ],
+    nextSteps: [
+      'Inspect DAKO 1-142-526 (1908 Crown Rabbi petition) for signatures or voter rolls.',
+      'Check 1897 census files DAKO 384-9-184 (Kocheriv "Теслер"), 384-9-11 (Radomyshl "Теслеров"), and Korostyshiv 384-9-144..152.',
+      'Check Pirke ha-Ne’ezar (1886), Ohole-Shem (1912), and ESJF cemetery surveys for surviving Tesler gravestones.',
+    ],
+    elderQuestions: [
+      'Was Rabbi Shimon Tesler associated with the Hasidic Twersky court in Korostyshiv, or a separate Misnagdic/Litvak congregation?',
+      'Did he survive into the 1930s or perish during the 1919–1921 pogroms / 1941 occupation?',
+      'Do any relatives own a photograph, Hebrew bookplate, prayer book inscription, or tombstone photo of Shimon or Dvoyra?',
+    ],
+    searchPortals: [
+      { label: 'Yad Vashem — Korostyshev', url: 'https://collections.yadvashem.org/en/places/5429238' },
+      { label: 'JewishGen Podolia 1875', url: 'https://www.jewishgen.org/bessarabia/files/databases/Podolia/PodoliaOlgopol1875ForSite.htm' },
+      { label: 'BillionGraves — Tesler', url: 'https://billiongraves.com/search/results?surname=Tesler' },
+    ],
+    archiveLinks: [
+      {
+        label: '1908 Korostyshiv Crown Rabbi Dossier (PDF)',
+        callNumber: 'DAKO 1-142-526',
+        url: 'https://commons.wikimedia.org/wiki/File:%D0%94%D0%90%D0%9A%D0%9E_1-142-526._1908_%D0%B3%D0%BE%D0%B4._%D0%9E%D0%B1_%D1%83%D1%87%D1%80%D0%B5%D0%B6%D0%B4%D0%B5%D0%BD%D0%B8%D0%B8_%D0%B2_%D0%BC._%D0%9A%D0%BE%D1%80%D0%BE%D1%81%D1%82%D1%8B%D1%88%D0%B5%D0%B2_%D0%B4%D0%BE%D0%BB%D0%B6%D0%BD%D0%BE%D1%81%D1%82%D0%B8_%D0%BA%D0%B0%D0%B7%D0%B5%D0%BD%D0%BD%D0%BE%D0%B3%D0%BE_%D1%80%D0%B0%D0%B2%D0%B2%D0%B8%D0%BD%D0%B0.pdf',
+        note: '52 MB archival dossier on the Crown Rabbi office in Korostyshiv.',
+      },
+      {
+        label: '1897 Radomysl Uyezd Census Index',
+        callNumber: 'DAKO 384-10-154',
+        url: 'https://www.forum.j-roots.info/viewtopic.php?t=9231',
+        note: 'Open-source surname extraction including Korostyshiv sheets.',
+      },
+      {
+        label: 'Project Zikaron — Korostyshiv Rabbinic Books',
+        callNumber: 'Touro Zikaron #94557',
+        url: 'https://www.zikaron.tourolib.org/town/94557',
+        note: 'Lists Ohole-Shem (1912) and Pirke ha-Ne’ezar (1886) references.',
+      },
+    ],
+    linkedPersonIds: ['I500036', 'I500037', 'I500041', 'I500042', 'I500046'],
+  },
+  {
+    id: 'mys-strigevsky-swapped',
+    title: 'Verify Strigevsky Korostyshiv Chain (1816–1901) & Audit ANU Tree 13552',
+    priority: 'high',
+    branch: 'Strigevsky',
+    summary:
+      'AUDITED RESULT: Deep inspection of ANU Tree 13552 (77,307 people; 282 Strigevsky entries) found ZERO direct matches for Solomon, Olga, Mark, Anatoly, or Maria Strigevsky — AND flagged a critical data-quality trap: Tree 13552 grafts real late-19th-century Korostyshev metrical-book births onto an unverified/conflated 1691–1820 "Kuldiga, Vitebsk, Latvia" root (anachronistic pre-1804 Jewish surname + wrong geography). We therefore did NOT import Tree 13552’s pre-1820 spine! However, its exact-date Korostyshev births (1890–1901) are genuine primary-register extractions that complement our 1816 (DAKO 280-2-353 Excel), 1834 (p. 411), 1862/1865 (TsDIAK 663-1-23/26 Excel), and 1897 Radomyshl (DAKO 384-9-7) chain.',
+    whyItMatters:
+      'Separating real metrical-book extracts (Idel & Ruchlya Shmulovich → Isruel Moysha 2 Sep 1897, Etel 22 Jun 1899; Meyer & Basya Ovsejad → Yakov 8 Feb 1896; Rakhmiel & Khana-Sura Lejbovitch → Rukhel 27 May 1901; Srul Yisroel → Sura 4 Nov 1901; Rafael 1835–1899 Kishinev) from speculative mega-tree glue keeps our tree 100% honest while giving us exact dates to verify in TsDIAK 1167/663.',
+    hypotheses: [
+      'Solomon Strigevsky (c. 1888) likely connects to one of the real Korostyshiv/Radomyshl Strigevsky households (1816–1901), NOT to Tree 13552’s unverified 1691 Kuldiga root.',
+      'Cross-match the genuine Korostyshev parents in Tree 13552 (Mordko, Aron, Rafael, Idel, Meyer, Rakhmiel, Srul Yisroel) against the 1816 (DAKO 280-2-353) and 1862/1865 (TsDIAK 663-1-23/26) Excel sheets AND 1897 Radomyshl (384-9-7) via patronymics.',
+      'Note archival trap: in TsDIAK 663-1, books labeled "1840", "1841", and "1848 (Delo 7)" are actually 1870, 1871, and 1878!',
+    ],
+    nextSteps: [
+      'Obtain Solomon Strigevsky’s patronymic and Mark Strigevsky’s exact birth year/city from living family or Vladimir Strigevsky’s birth certificate.',
+      'Download Korostyshiv 1816 Excel (DAKO 280-2-353, frames 172–203) and 1850–1865 births Excel (Korostyshev_births_663.xlsx) from J-Roots to verify real Korostyshiv Strigevsky patronymics.',
+      'Inspect 1897 Radomyshl census (DAKO 384-9-7) and Korostyshiv birth registers (1896–1901) to cross-check the Tree 13552 households (Idel, Meyer, Rakhmiel, Srul Yisroel).',
+    ],
+    elderQuestions: [
+      'What was Solomon Strigevsky’s patronymic, and what was Olga Strigevsky’s maiden surname?',
+      'Did Mark, Anatoly, or Maria recall Korostyshev/Kishinev cousins named Rafael, Idel, Meyer, Mordko, Rakhmiel, or Pinchus Strigevsky?',
+      'Were any Strigevsky relatives evacuated to Tashkent, Uzbekistan, Kazakhstan, or the Urals during WWII?',
+    ],
+    searchPortals: [
+      { label: 'ANU Tree 13552 (Audited)', url: 'https://dbs.anumuseum.org.il/skn/he/c6/BH/Search#query=Strigevsky' },
+      { label: '1816 Korostyshiv Excel', url: 'https://forum.j-roots.info/viewtopic.php?t=5951&start=40' },
+      { label: '1850–1865 Births Excel', url: 'https://forum.j-roots.info/viewtopic.php?t=5951&start=20' },
+      { label: 'DAKO 384-9-7 (1897 Rad.)', url: 'https://uk.wikisource.org/wiki/%D0%90%D1%80%D1%85%D1%96%D0%B2:%D0%94%D0%90%D0%9A%D0%9E/384/9/7' },
+    ],
+    archiveLinks: [
+      {
+        label: 'ANU Tree 13552 — Idel Strigevsky (Korostyshev 1890–99 births)',
+        callNumber: 'ANU #e22584571',
+        url: 'https://dbs.anumuseum.org.il/skn/e22584571',
+        note: 'Genuine metrical-book dates (2 Sep 1897, 22 Jun 1899); ignore Tree 13552’s unverified pre-1820 Kuldiga spine.',
+      },
+      {
+        label: '1816 Korostyshiv Revision List Excel (Стрижевский!)',
+        callNumber: 'DAKO 280-2-353',
+        url: 'https://forum.j-roots.info/viewtopic.php?t=5951&start=40',
+        note: 'Post #51 includes downloadable Excel transcript of frames 172–203.',
+      },
+      {
+        label: '1850–1865 Korostyshiv Births Excel (1862 & 1865!)',
+        callNumber: 'TsDIAK 663-1-23 / 26',
+        url: 'https://forum.j-roots.info/viewtopic.php?t=5951&start=20',
+        note: 'Post #34 consolidates 15 birth years into Korostyshev_births_663.xlsx.',
+      },
+    ],
+    linkedPersonIds: ['I500028', 'I500033', 'I500032', 'I500038', 'I500039'],
+  },
+  {
+    id: 'mys-1927-sister',
+    title: 'Identify the Second Woman in the 1927 Radomyshl Portrait',
+    priority: 'medium',
+    branch: 'Tesler',
+    summary:
+      'IMG_3104 shows two strikingly similar young women photographed together at V. Grzhibovsky’s studio in Radomyshl in 1927 (№ 5). One is linked to Raisa (Rachel) Tesler Gutnik (age 20); the other is likely one of her sisters.',
+    whyItMatters:
+      'Identifying which woman is Raisa vs. Rozaliya, Tzila (Bezman), Rebeka, Soniya (Nizovsky), or Genya will preserve the face of a collateral sibling branch.',
+    hypotheses: [
+      'A sister living in or near Radomyshl/Korostyshiv in 1927 (Tzila Bezman, Soniya Nizovsky, Rozaliya, Rebeka, or Genya).',
+      'Possibly photographed to mark a milestone (engagement, graduation, or visit to the district capital).',
+    ],
+    nextSteps: [
+      'Compare facial features side by side with family albums held by descendants of Lilya Kamenetsky (b. 1937) and the Bezman/Nizovsky lines.',
+      'Check if the reverse stamp (№ 5, 1927) has any faded pencil writing under raking light.',
+    ],
+    elderQuestions: [
+      'Which woman on IMG_3104 is Raisa (left or right), and which sister is standing beside her?',
+      'Why was the photo taken in Radomyshl rather than Korostyshiv — did the family live or visit there in 1927?',
+      'Are there any matching prints in Lilya Kamenetsky’s or the Bezman/Nizovsky cousins’ albums?',
+    ],
+    searchPortals: [
+      { label: 'YV Bezman Korostyshev (15!)', url: 'https://collections.yadvashem.org/en/names/search-results-names?page=1&gn_last_name=Bezman&gnt_last_name=yvSynonym&gn_place=Korostyshev&gnt_place=yvSynonym' },
+      { label: 'YV #11729595 (Fira Beyzman)', url: 'https://collections.yadvashem.org/en/names/11729595' },
+      { label: 'USHMM Radomyshl 1941 List', url: 'https://www.ushmm.org/online/hsv/source_view.php?SourceId=32423' },
+    ],
+    archiveLinks: [
+      {
+        label: 'Yad Vashem — 15 Bezman Victims in Korostyshev (1941)',
+        callNumber: 'YV #6210350–6207459',
+        url: 'https://collections.yadvashem.org/en/names/6210350',
+        note: 'Includes Nukhim (b. 1889), Brushko (b. 1891), Sura (b. 1924), Yos (b. 1927), Bronya (b. 1930), Srul (b. 1930). Direct link to Tzila Bezman (née Tesler) unverified.',
+      },
+      {
+        label: 'Radomyshl Untold Stories (Yad Vashem)',
+        callNumber: 'YV #14622188',
+        url: 'https://collections.yadvashem.org/en/untold-stories/community/14622188-Radomyshl',
+        note: 'Documents the Sept 6, 1941 massacre (1,107 adults + 561 children).',
+      },
+    ],
+    linkedPersonIds: ['I500030', 'I500040', 'I500043', 'I500044', 'I500045', 'I500051'],
+  },
+  {
+    id: 'mys-gutnik-parents',
+    title: 'Uncover Grigory Gutnik’s Parents, Hannah & Allied Uyezd Clusters',
+    priority: 'medium',
+    branch: 'Gutnik',
+    summary:
+      'Grigory Gutnik had two daughters with Raisa Tesler (Vera & Lilya b. 7 Oct 1937) and a second spouse Hannah (whose children are Dmitry Dunayevsky and Larisa Litvak). Remarkably, ALL of those allied surnames — Gutnik (Radomyshl/Chernobyl), Litvak (Brusyliv), Kamenetsky (Malyn), Strizhavsky (Korostyshiv), and Rizovsky (Korostyshiv) — appear inside the exact same 1834 Radomysl uyezd Revision List (DAKO 280-2-641)!',
+    whyItMatters:
+      'Obtaining Grigory’s patronymic and Hannah’s maiden name unlocks connections straight into the 1834/1850 Radomysl uyezd revision lists and Kyiv civil registers.',
+    hypotheses: [
+      'Grigory Gutnik descended from the Radomyshl Gutnik artisans/townspeople documented in DAKO 280-2-641 (1834) and 280-2-1000 (1850).',
+      'Dmitry Dunayevsky and Larisa Litvak were Hannah’s children from earlier unions (step-siblings of Vera & Lilya).',
+      'Kamenetsky (Malyn, 1834) and Litvak (Brusyliv, 1834) may trace back to historic Radomysl uyezd neighbors.',
+    ],
+    nextSteps: [
+      'Request Grigory Gutnik’s patronymic from daughter Lilya Kamenetsky’s 7 Oct 1937 birth certificate.',
+      'Check indexed Kyiv 1925–1933 RAGS civil registers and DAKO 280-2-440 for Dunayevsky.',
+      'Check TsDIAK 663-1-6 (1846–1847 Malyn & Korostyshiv births) for Kamenetsky entries.',
+    ],
+    elderQuestions: [
+      'What was Grigory Gutnik’s patronymic (e.g., Abramovich, Moiseyevich, Yosifovich)?',
+      'What was Hannah’s maiden name, and where did Dmitry Dunayevsky and Larisa Litvak grow up?',
+      'Did the Kamenetsky, Litvak, or Dunayevsky families recall roots in Malyn, Brusyliv, or Kyiv?',
+    ],
+    searchPortals: [
+      { label: 'Yad Vashem — Gutnik', url: 'https://collections.yadvashem.org/en/names/search-results?lastName=Gutnik' },
+      { label: 'Yad Vashem — Kamenetsky', url: 'https://collections.yadvashem.org/en/names/search-results?lastName=Kamenetsky' },
+      { label: 'Yad Vashem — Litvak', url: 'https://collections.yadvashem.org/en/names/search-results?lastName=Litvak' },
+    ],
+    archiveLinks: [
+      {
+        label: '1834 & 1850 Radomysl Uyezd Lists (J-Roots)',
+        callNumber: 'DAKO 280-2-641 / 1000',
+        url: 'https://forum.j-roots.info/viewtopic.php?t=4396',
+        note: 'Lists Gutnik (Radomyshl & Chernobyl), Litvak (Brusyliv), Kamenetsky (Malyn), Strizhavsky (Korostyshiv).',
+      },
+      {
+        label: '1850 Radomysl Summary (Gutnik ×2)',
+        callNumber: 'DAKO 280-2-1000',
+        url: 'http://russianjewishroots.blogspot.com/2019/02/',
+        note: 'October 20, 1850 census summary listing two Gutnik families in Radomyshl.',
+      },
+      {
+        label: 'Kyiv Surname Index (Dunayevsky)',
+        callNumber: 'DAKO 280-2-440',
+        url: 'https://forum.j-roots.info/viewtopic.php?t=4057&start=160',
+        note: 'Documents Dunayevsky in Kyiv and links to 1925–1933 civil registers.',
+      },
+    ],
+    linkedPersonIds: ['I500027', 'I500030', 'I500081', 'I500082', 'I500083', 'I500068', 'I500008'],
+  },
+  {
+    id: 'mys-paternal-demchenko',
+    title: 'Expand Paternal Side: Demchenko, Pismenko & Korol Origins',
+    priority: 'high',
+    branch: 'Demchenko',
+    summary:
+      'The paternal tree currently stops at great-grandparents Maxim & Maria Demchenko and Maxim & Marina Pismenko — with zero dates or towns recorded yet in the GEDCOM. Note also the interesting Korol namesake: post-war Korostyshiv shochet Aron Moiseyevich Korol (1882–c.1971, arrested 1953) — not proven related to paternal Yuri Korol.',
+    whyItMatters:
+      'Demchenko and Pismenko are classic Ukrainian surnames (-enko suffix). Gathering birthplaces and patronymics from living family or Soviet-era certificates unlocks 19th-century Orthodox metrical books and pushes this half back to the 1700s.',
+    hypotheses: [
+      'Likely rooted in central or northern Ukraine (Kyiv, Zhytomyr, Cherkasy, or Poltava regions).',
+      'Vadim Strigevsky (Demchenko) appears with both surnames in the GEDCOM — confirm the adoption/marriage surname transition.',
+    ],
+    nextSteps: [
+      'Collect birth years, patronymics, and villages for Vladimir Demchenko, Olga Pismenko, Leonid Demchenko, and Ivan Pismenko.',
+      'Search DAZhO filtration files (R-5013) and Pamyat Naroda once patronymics are known.',
+      'Standardize any remaining GEDCOM spellings ("Denchenko" -> Demchenko).',
+    ],
+    elderQuestions: [
+      'What exact village, city, or oblast were Maxim & Maria Demchenko and Maxim & Marina Pismenko born in?',
+      'What were the patronymics and birth years of Vladimir Demchenko and Olga Pismenko?',
+      'Where did Yuri Korol’s family originate — any known connection to Zhytomyr/Korostyshiv, or a separate Ukrainian Korol line?',
+      'When and why did Vadim take the surname Strigevsky (at marriage to Raisa)?',
+    ],
+    searchPortals: [
+      { label: 'DAZhO Filtration (Letter D)', url: 'https://genealogia.com.ua/en/derzhavnyy-arkhiv-zhytomyrskoyi-oblasti-filtratsiyni-spravy-na-d/' },
+      { label: 'Yad Vashem — Korol', url: 'https://collections.yadvashem.org/en/names/search-results?lastName=Korol' },
+    ],
+    archiveLinks: [
+      {
+        label: 'DAZhO WWII Filtration Files (Letter D)',
+        callNumber: 'DAZhO R-5013',
+        url: 'https://genealogia.com.ua/en/derzhavnyy-arkhiv-zhytomyrskoyi-oblasti-filtratsiyni-spravy-na-d/',
+        note: 'Wartime labor/returnee questionnaires containing exact birthplaces & families.',
+      },
+      {
+        label: 'Kiev Governorate WWI Lists (Letter P)',
+        callNumber: 'SVRT 1914 Index',
+        url: 'https://svrt.ru/1914/kiev/1914-kiev-p.pdf',
+        note: 'Useful once Pismenko village/uyezd is confirmed.',
+      },
+      {
+        label: 'DAZhO 1922 Civil Marriage Register',
+        callNumber: 'DAZhO R-5069/1/47',
+        url: 'https://uk.wikisource.org/wiki/%D0%90%D1%80%D1%85%D1%96%D0%B2:%D0%84%D0%B2%D1%80%D0%B5%D0%B9%D1%81%D1%8C%D0%BA%D0%B5_%D0%BC%D1%96%D1%81%D1%82%D0%B5%D1%87%D0%BA%D0%BE/%D0%9A%D0%B8%D1%97%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D0%B3%D1%83%D0%B1%D0%B5%D1%80%D0%BD%D1%96%D1%8F',
+        note: 'Ukrainian Wikisource gateway to Kiev/Zhytomyr civil registers.',
+      },
+    ],
+    linkedPersonIds: ['I500001', 'I500004', 'I500005', 'I500011', 'I500012', 'I500009', 'I500010', 'I500006', 'I500021'],
+  },
+  {
+    id: 'mys-badun-line',
+    title: 'Trace Alexey & Elizabeth (Liza) Badun + Evacuation/Aliyah Trails',
+    priority: 'lead',
+    branch: 'Badun',
+    summary:
+      'Maria Strigevsky née Badun (wife of Mark Strigevsky) is the daughter of Alexey and Elizabeth (Liza) Badun, linked only via Geni World Family Tree with no dates or places. Separate Israeli burial and WWII evacuation leads remain unverified due to missing patronymics and Hebrew spellings.',
+    whyItMatters:
+      'Maria’s patronymic ("Alekseevna") and birth city unlock an entire quarter of the maternal ancestry — and confirm whether Badun intersects with northern Ukraine or Belarus.',
+    hypotheses: [
+      'Badun appears across Belarus, northern Ukraine (Chernihiv/Kyiv/Zhytomyr), and Poland (rare surname).',
+      'Living elders may hold Soviet passports, military booklets, or Israeli burial plot cards clarifying burial towns.',
+    ],
+    nextSteps: [
+      'Verify Maria Badun’s birthplace and patronymic from Vladimir Strigevsky’s birth record or family memory.',
+      'Search Yad Vashem, BillionGraves, and Gravez using Cyrillic/Hebrew spelling variants from the List Directory matrix.',
+      'Check Mandate-era Palestine / Aliyah lists only if any pre-1948 sibling emigration is confirmed by elders.',
+    ],
+    elderQuestions: [
+      'Where were Alexey and Elizabeth (Liza) Badun from, and did Maria have siblings?',
+      'Which Israeli cemeteries hold deceased Strigevsky, Gutnik, or Kamenetsky relatives (so we can pull exact Hebrew gravestone inscriptions)?',
+      'Did any pre-war great-aunt or great-uncle emigrate to the United States (Ellis Island) or Mandate Palestine?',
+    ],
+    searchPortals: [
+      { label: 'Yad Vashem Names DB', url: 'https://collections.yadvashem.org/en/names' },
+      { label: 'BillionGraves', url: 'https://billiongraves.com/search' },
+      { label: 'Gravez (Israel)', url: 'https://gravez.me/en/search' },
+      { label: 'JewishGen Databases', url: 'https://www.jewishgen.org/databases/' },
+    ],
+    archiveLinks: [
+      {
+        label: 'Yad Vashem — Badun Search',
+        callNumber: 'Yad Vashem',
+        url: 'https://collections.yadvashem.org/en/names/search-results?lastName=Badun',
+        note: 'Verify any Pages of Testimony mentioning Alexey, Liza, or Maria Badun.',
+      },
+      {
+        label: 'IAJGS Ukraine Cemetery Project',
+        callNumber: 'IAJGS / JewishGen',
+        url: 'https://cdp.jewishgen.org/eastern-europe/ukraine/',
+        note: 'Cross-reference Zhytomyr/Korostyshiv/Ovruch burial surveys.',
+      },
+    ],
+    linkedPersonIds: ['I500029', 'I500034', 'I500035', 'I500028', 'I500007'],
+  },
+  {
+    id: 'mys-1897-census-deepdive',
+    title: 'Read Original 1897 Census PDFs (DAKO 384-9-*) to Link Ancestors',
+    priority: 'high',
+    branch: 'Strigevsky',
+    summary:
+      'Huge Wave 3 breakthrough: the digitized 1897 Russian Imperial Census for Radomysl uyezd contains EXACT surname matches for our family branches right in our core corridor — Strizhevsky (Radomyshl, Delo 7), Teslerov (Radomyshl, Delo 11), Tesler (Kocheriv, Delo 184), Kamenetsky (Radomyshl, Delo 3), Litvak (Korostyshiv, Delo 153), Bezmin (Rozhiv, Delo 61), and Korol (Chapovychi, Delo 207), plus candidates Strionevsky (147), Rozovsky (154), and Ryzhavsky (156). We have NOT yet linked individual names into the tree because handwritten patronymics must be read directly from the PDF scans.',
+    whyItMatters:
+      'Each 1897 census sheet lists full name, patronymic, age, birthplace, occupation, literacy, and household relationship — enough to push the tree back 2–3 documented generations to ~1815–1830!',
+    hypotheses: [
+      'DAKO 384-9-7 (Radomyshl) may enumerate Solomon Strigevsky’s father or uncle (linking to the 1888 Familio record).',
+      'DAKO 384-9-184 (Kocheriv, 20 km east of Korostyshiv) may link to Rabbi Shimon Tesler’s brothers or cousins.',
+      'DAKO 384-9-147 ("Стрионевский"), 154 ("Розовский"), and 156 ("Рыжавский") in Korostyshiv may be scribal misreadings of Стрижевский / Низовский / Стрижавский.',
+    ],
+    nextSteps: [
+      'Open DAKO 384-9-7 (Radomyshl) via Ukrainian Wikisource and locate the household sheet for "Стрижевский".',
+      'Inspect DAKO 384-9-184 (Kocheriv) for "Теслер", DAKO 384-9-11 for "Теслеров", and DAKO 384-9-3 for "Каменецкий".',
+      'Check Korostyshiv sheets DAKO 384-9-147, 153 ("Литвак"), 154 ("Розовский"), and 156 ("Рыжавский") on Wikisource/FamilySearch.',
+    ],
+    elderQuestions: [
+      'Did any elder recall hearing the village name Kocheriv (Кочерів) or Rozhiv (Рожів) alongside Korostyshiv and Radomyshl?',
+      'Which ancestors were carpenters (Tesler), glassworkers/smelters (Gutnik), or rabbis/teachers?',
+    ],
+    searchPortals: [
+      { label: 'J-Roots 1897 Index', url: 'https://forum.j-roots.info/viewtopic.php?t=4396&start=20' },
+      { label: 'Wikisource DAKO 384-9-7', url: 'https://uk.wikisource.org/wiki/%D0%90%D1%80%D1%85%D1%96%D0%B2:%D0%94%D0%90%D0%9A%D0%9E/384/9/7' },
+      { label: 'DAKO 280-2-641 (1834)', url: 'https://uk.wikisource.org/wiki/%D0%90%D1%80%D1%85%D1%96%D0%B2:%D0%94%D0%90%D0%9A%D0%9E/280/2/641' },
+    ],
+    archiveLinks: [
+      {
+        label: '1897 Radomyshl Census — Strizhevsky (Wikisource)',
+        callNumber: 'DAKO 384-9-7',
+        url: 'https://uk.wikisource.org/wiki/%D0%90%D1%80%D1%85%D1%96%D0%B2:%D0%94%D0%90%D0%9A%D0%9E/384/9/7',
+        note: 'Direct gateway to Wikimedia Commons PDF (1st census district, 4th enumeration district).',
+      },
+      {
+        label: '1834 Revision List (Wikisource)',
+        callNumber: 'DAKO 280-2-641',
+        url: 'https://uk.wikisource.org/wiki/%D0%90%D1%80%D1%85%D1%96%D0%B2:%D0%94%D0%90%D0%9A%D0%9E/280/2/641',
+        note: '674 pp. covering Radomyshl (p. 2), Chernobyl (p. 134), Brusyliv (p. 273), Korostyshiv (p. 411), Malyn (p. 553).',
+      },
+      {
+        label: '1850 Revision List (Wikisource)',
+        callNumber: 'DAKO 280-2-1000',
+        url: 'https://uk.wikisource.org/wiki/%D0%90%D1%80%D1%85%D1%96%D0%B2:%D0%94%D0%90%D0%9A%D0%9E/280/2/1000',
+        note: '867 pp. covering Radomyshl (p. 3 Gutnik ×2) & Korostyshiv (p. 339).',
+      },
+    ],
+    linkedPersonIds: ['I500028', 'I500033', 'I500036', 'I500027', 'I500068', 'I500083'],
+  },
+  {
+    id: 'mys-diaspora-us-wwii',
+    title: 'Trace US Landsmanshaftn, Ellis Island Siblings & WWII Jewish Fallen',
+    priority: 'medium',
+    branch: 'Tesler',
+    summary:
+      'Diaspora archives hold real, unmined collections for both ancestral towns: YIVO RG 791 (Korostishever Aid Society, Detroit/NY/Chicago/LA — 1950 directories), YIVO RG 814 (Radomysler Benevolent Society, NY 1904–1985, Mt. Zion & Beth Israel plots), JDC RG 335.7 Folder 363 (1939 Radomysler Relief Committee), and online 1919 Korostyshiv pogrom testimonies in YIVO RG 80 Folder 172.',
+    whyItMatters:
+      'With 13 Tesler siblings and large Radomysl uyezd families, siblings often emigrated to New York/Detroit/Chicago before 1924 (leaving ship manifests with parent names and shtetl addresses) or fought/perished in the Red Army (1941–1945).',
+    hypotheses: [
+      'US landsmanshaft 1950 membership directories may list surviving American cousins of the Tesler, Gutnik, or Strigevsky branches.',
+      'WWII Jewish fallen databases (Zhytomyr Oblast / Israel "Имя Воина") may document brothers or uncles killed in 1941–1945.',
+    ],
+    nextSteps: [
+      'Email YIVO Archives (archives@yivo.cjh.org) citing RG 791 (1950 anniversary directory), RG 814, and RG 335.7 Folder 363.',
+      'Browse online digitized 1919 Korostyshiv pogrom testimonies in YIVO RG 80 Folder 172.',
+      'Search Ellis Island / NARA passenger manifests (M237, T715, T840) via SteveMorse.org using Tesler, Strizhevsky, Gutnik, and Bezman.',
+      'Search Zhytomyr WWII Jewish soldiers DB (hiborim) and Israel "Имя Воина" (2023 PDF) for enlisted relatives.',
+    ],
+    elderQuestions: [
+      'Did any great-uncle or great-aunt ever write letters from New York, Detroit, Chicago, Los Angeles, or Argentina?',
+      'Which family members fought in the Red Army in 1941–1945, and did any go missing in action?',
+    ],
+    searchPortals: [
+      { label: 'SteveMorse / Ellis Island', url: 'https://stevemorse.org/' },
+      { label: 'JewishGen Ukraine Collections', url: 'https://www.jewishgen.org/ukraine/RES_Collection.asp?id=0' },
+      { label: 'ANU Museum Databases', url: 'https://dbs.anumuseum.org.il/' },
+      { label: 'WWII Zhytomyr DB (Hiborim)', url: 'http://www.hiborim.freehostia.com/baza/gorod.php?oblast=%C6%E8%F2%EE%EC%E8%F0%F1%EA%E0%FF&baza=obd' },
+    ],
+    archiveLinks: [
+      {
+        label: 'YIVO RG 791 — Korostishever Aid Society (1920–1953)',
+        callNumber: 'YIVO RG 791',
+        url: 'https://archives.cjh.org/repositories/7/resources/21626',
+        note: 'Includes 1950 anniversary journal with NY, Chicago, Detroit & LA member directories.',
+      },
+      {
+        label: 'YIVO RG 814 — Radomysler Benevolent Society (1910–1985)',
+        callNumber: 'YIVO RG 814',
+        url: 'https://archives.cjh.org/repositories/7/resources/21648',
+        note: 'NY landsmanshaft minutes, 1934–54 journals, Mt. Zion & Beth Israel cemetery deeds.',
+      },
+      {
+        label: 'YIVO RG 80 Folder 172 — 1919 Korostyshiv Pogroms (ONLINE)',
+        callNumber: 'YIVO RG 80 / F.172',
+        url: 'https://archives.cjh.org/repositories/7/archival_objects/893934',
+        note: 'Digitized and open online without restrictions — eyewitness testimonies & relief reports.',
+      },
+      {
+        label: 'Israel WWII Book "Имя Воина" (2023 PDF)',
+        callNumber: '4-Generation.org',
+        url: 'https://www.4-generation.org/wp-content/uploads/2023/08/2023-%D0%9A%D0%BD%D0%B8%D0%B3%D0%B0-%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%B8-%D0%B0%D0%B2%D0%B3%D1%83%D1%81%D1%82-14.pdf',
+        note: 'Israeli memorial list of Jewish Red Army soldiers.',
+      },
+    ],
+    linkedPersonIds: ['I500036', 'I500030', 'I500028', 'I500027', 'I500038', 'I500039'],
+  },
+];

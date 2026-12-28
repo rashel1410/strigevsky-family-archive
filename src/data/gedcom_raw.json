@@ -1,0 +1,2266 @@
+{
+  "individuals": {
+    "I500001": {
+      "id": "I500001",
+      "rawName": "Vadim Strigevsky /(Demchenko)/",
+      "given": "Vadim Strigevsky",
+      "surname": "(Demchenko)",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500001"
+      ],
+      "famc": "F500002",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "5 FEB 2013 14:36:14 GMT -0600"
+    },
+    "I500002": {
+      "id": "I500002",
+      "rawName": "Raisa (Raya) Strigevsky //",
+      "given": "Raisa (Raya) Strigevsky",
+      "surname": "",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500001"
+      ],
+      "famc": "F500003",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "5 FEB 2013 14:38:01 GMT -0600"
+    },
+    "I500003": {
+      "id": "I500003",
+      "rawName": "Rashel /Strigevsky/",
+      "given": "Rashel",
+      "surname": "Strigevsky",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "1999",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500001",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "5 FEB 2013 14:35:14 GMT -0600"
+    },
+    "I500004": {
+      "id": "I500004",
+      "rawName": "Vladimir /Demchenko/",
+      "given": "Vladimir",
+      "surname": "Demchenko",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500002"
+      ],
+      "famc": "F500005",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "7 FEB 2013 13:24:17 GMT -0600"
+    },
+    "I500005": {
+      "id": "I500005",
+      "rawName": "Olga /(Pismenko)/",
+      "given": "Olga",
+      "surname": "(Pismenko)",
+      "marriedName": "Demchenko",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500002"
+      ],
+      "famc": "F500004",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "7 FEB 2013 13:22:39 GMT -0600"
+    },
+    "I500006": {
+      "id": "I500006",
+      "rawName": "Larisa /(Demchenko)/",
+      "given": "Larisa",
+      "surname": "(Demchenko)",
+      "marriedName": "Korol",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500008"
+      ],
+      "famc": "F500002",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "5 FEB 2013 14:36:14 GMT -0600"
+    },
+    "I500007": {
+      "id": "I500007",
+      "rawName": "Vladimir  /Strigevsky/",
+      "given": "Vladimir",
+      "surname": "Strigevsky",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500003"
+      ],
+      "famc": "F500011",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:31 GMT -0600"
+    },
+    "I500008": {
+      "id": "I500008",
+      "rawName": "Vera /(Gutnik)/",
+      "given": "Vera",
+      "surname": "(Gutnik)",
+      "marriedName": "Strigevsky",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500003"
+      ],
+      "famc": "F500010",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:31 GMT -0600"
+    },
+    "I500009": {
+      "id": "I500009",
+      "rawName": "Maxim /Pismenko/",
+      "given": "Maxim",
+      "surname": "Pismenko",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500004"
+      ],
+      "famc": null,
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "7 FEB 2013 13:22:39 GMT -0600"
+    },
+    "I500010": {
+      "id": "I500010",
+      "rawName": "Marina //",
+      "given": "Marina",
+      "surname": "",
+      "marriedName": "Pismenko",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500004"
+      ],
+      "famc": null,
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "7 FEB 2013 13:23:44 GMT -0600"
+    },
+    "I500011": {
+      "id": "I500011",
+      "rawName": "Maxim /Demchenko/",
+      "given": "Maxim",
+      "surname": "Demchenko",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500005"
+      ],
+      "famc": null,
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "7 FEB 2013 13:24:17 GMT -0600"
+    },
+    "I500012": {
+      "id": "I500012",
+      "rawName": "Maria //",
+      "given": "Maria",
+      "surname": "",
+      "marriedName": "Demchenko",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500005"
+      ],
+      "famc": null,
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "7 FEB 2013 13:25:12 GMT -0600"
+    },
+    "I500013": {
+      "id": "I500013",
+      "rawName": "Leonid /Demchenko/",
+      "given": "Leonid",
+      "surname": "Demchenko",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500006"
+      ],
+      "famc": "F500005",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "7 FEB 2013 13:27:35 GMT -0600"
+    },
+    "I500014": {
+      "id": "I500014",
+      "rawName": "Larisa /Demchenko/",
+      "given": "Larisa",
+      "surname": "Demchenko",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500005",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "7 FEB 2013 13:28:29 GMT -0600"
+    },
+    "I500015": {
+      "id": "I500015",
+      "rawName": "Genya //",
+      "given": "Genya",
+      "surname": "",
+      "marriedName": "Demchenko",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500006"
+      ],
+      "famc": null,
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "7 FEB 2013 13:29:34 GMT -0600"
+    },
+    "I500016": {
+      "id": "I500016",
+      "rawName": "Oleg /Demchenko/",
+      "given": "Oleg",
+      "surname": "Demchenko",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500006",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "7 FEB 2013 13:30:30 GMT -0600"
+    },
+    "I500017": {
+      "id": "I500017",
+      "rawName": "Georgy /Demchenko/",
+      "given": "Georgy",
+      "surname": "Demchenko",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500007"
+      ],
+      "famc": "F500006",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "7 FEB 2013 13:30:55 GMT -0600"
+    },
+    "I500018": {
+      "id": "I500018",
+      "rawName": "Elena //",
+      "given": "Elena",
+      "surname": "",
+      "marriedName": "Denchenko",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500007"
+      ],
+      "famc": null,
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "7 FEB 2013 13:31:26 GMT -0600"
+    },
+    "I500019": {
+      "id": "I500019",
+      "rawName": "Nastya /Demchenko/",
+      "given": "Nastya",
+      "surname": "Demchenko",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500007",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "7 FEB 2013 13:32:52 GMT -0600"
+    },
+    "I500020": {
+      "id": "I500020",
+      "rawName": "Natalia /Demchenko/",
+      "given": "Natalia",
+      "surname": "Demchenko",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500007",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "7 FEB 2013 13:33:17 GMT -0600"
+    },
+    "I500021": {
+      "id": "I500021",
+      "rawName": "Yuri /Korol/",
+      "given": "Yuri",
+      "surname": "Korol",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500008"
+      ],
+      "famc": null,
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "7 FEB 2013 13:35:07 GMT -0600"
+    },
+    "I500022": {
+      "id": "I500022",
+      "rawName": "Kostya /Korol/",
+      "given": "Kostya",
+      "surname": "Korol",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500008",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "7 FEB 2013 13:35:38 GMT -0600"
+    },
+    "I500023": {
+      "id": "I500023",
+      "rawName": "Ivan /Pismenko/",
+      "given": "Ivan",
+      "surname": "Pismenko",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500009"
+      ],
+      "famc": "F500004",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "7 FEB 2013 13:36:53 GMT -0600"
+    },
+    "I500024": {
+      "id": "I500024",
+      "rawName": "Nina //",
+      "given": "Nina",
+      "surname": "",
+      "marriedName": "Pismenko",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500009"
+      ],
+      "famc": null,
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "7 FEB 2013 13:38:03 GMT -0600"
+    },
+    "I500025": {
+      "id": "I500025",
+      "rawName": "Larisa /Pismenko/",
+      "given": "Larisa",
+      "surname": "Pismenko",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500009",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "7 FEB 2013 13:39:03 GMT -0600"
+    },
+    "I500026": {
+      "id": "I500026",
+      "rawName": "Tamara /Pismenko/",
+      "given": "Tamara",
+      "surname": "Pismenko",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500009",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "7 FEB 2013 13:39:19 GMT -0600"
+    },
+    "I500027": {
+      "id": "I500027",
+      "rawName": "Grigory /Gutnik/",
+      "given": "Grigory",
+      "surname": "Gutnik",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500010",
+        "F500026"
+      ],
+      "famc": null,
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "18 JUL 2013 23:55:34 GMT -0600"
+    },
+    "I500028": {
+      "id": "I500028",
+      "rawName": "Mark /Strigevsky/",
+      "given": "Mark",
+      "surname": "Strigevsky",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500011"
+      ],
+      "famc": "F500012",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134618847&action=showRecord",
+      "geniId": "134618847",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:31 GMT -0600"
+    },
+    "I500029": {
+      "id": "I500029",
+      "rawName": "Maria /Strigevsky (Badun)/",
+      "given": "Maria",
+      "surname": "Strigevsky (Badun)",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500011"
+      ],
+      "famc": "F500013",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134618825&action=showRecord",
+      "geniId": "134618825",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:31 GMT -0600"
+    },
+    "I500030": {
+      "id": "I500030",
+      "rawName": "Raisa (Rachel) /Gutnik (Tesler)/",
+      "given": "Raisa (Rachel)",
+      "surname": "Gutnik (Tesler)",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "1907",
+      "deathDate": "1961",
+      "deceased": true,
+      "occupation": "",
+      "fams": [
+        "F500010"
+      ],
+      "famc": "F500014",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134618980&action=showRecord",
+      "geniId": "134618980",
+      "hasPhoto": true,
+      "updated": "14 SEP 2025 14:36:20 GMT -0600"
+    },
+    "I500032": {
+      "id": "I500032",
+      "rawName": "Olga /Strigevsky/",
+      "given": "Olga",
+      "surname": "Strigevsky",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500012"
+      ],
+      "famc": null,
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134678995&action=showRecord",
+      "geniId": "134678995",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:31 GMT -0600"
+    },
+    "I500033": {
+      "id": "I500033",
+      "rawName": "Solomon /Strigevsky/",
+      "given": "Solomon",
+      "surname": "Strigevsky",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500012"
+      ],
+      "famc": null,
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134678957&action=showRecord",
+      "geniId": "134678957",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:31 GMT -0600"
+    },
+    "I500034": {
+      "id": "I500034",
+      "rawName": "Alexey /Badun/",
+      "given": "Alexey",
+      "surname": "Badun",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500013"
+      ],
+      "famc": null,
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134619460&action=showRecord",
+      "geniId": "134619460",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:31 GMT -0600"
+    },
+    "I500035": {
+      "id": "I500035",
+      "rawName": "Elizabeth (Liza) /Badun/",
+      "given": "Elizabeth (Liza)",
+      "surname": "Badun",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500013"
+      ],
+      "famc": null,
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134619612&action=showRecord",
+      "geniId": "134619612",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:31 GMT -0600"
+    },
+    "I500036": {
+      "id": "I500036",
+      "rawName": "Shimon /Tesler/",
+      "given": "Shimon",
+      "surname": "Tesler",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "רב בעיר קורוסטישיב",
+      "fams": [
+        "F500014"
+      ],
+      "famc": null,
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134619934&action=showRecord",
+      "geniId": "134619934",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:32 GMT -0600"
+    },
+    "I500037": {
+      "id": "I500037",
+      "rawName": "Vera (Dvoyra) /Tesler/",
+      "given": "Vera (Dvoyra)",
+      "surname": "Tesler",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500014"
+      ],
+      "famc": null,
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134619825&action=showRecord",
+      "geniId": "134619825",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:32 GMT -0600"
+    },
+    "I500038": {
+      "id": "I500038",
+      "rawName": "Anatoly /Strigevsky/",
+      "given": "Anatoly",
+      "surname": "Strigevsky",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500012",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134679100&action=showRecord",
+      "geniId": "134679100",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:32 GMT -0600"
+    },
+    "I500039": {
+      "id": "I500039",
+      "rawName": "Maria /Strigevsky/",
+      "given": "Maria",
+      "surname": "Strigevsky",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500012",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134679126&action=showRecord",
+      "geniId": "134679126",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:32 GMT -0600"
+    },
+    "I500040": {
+      "id": "I500040",
+      "rawName": "Rozaliya /Tesler/",
+      "given": "Rozaliya",
+      "surname": "Tesler",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500014",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134620483&action=showRecord",
+      "geniId": "134620483",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:32 GMT -0600"
+    },
+    "I500041": {
+      "id": "I500041",
+      "rawName": "Emil /Tesler/",
+      "given": "Emil",
+      "surname": "Tesler",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500015"
+      ],
+      "famc": "F500014",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134620680&action=showRecord",
+      "geniId": "134620680",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:32 GMT -0600"
+    },
+    "I500042": {
+      "id": "I500042",
+      "rawName": "Boris /Tesler/",
+      "given": "Boris",
+      "surname": "Tesler",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500016"
+      ],
+      "famc": "F500014",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134620692&action=showRecord",
+      "geniId": "134620692",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:32 GMT -0600"
+    },
+    "I500043": {
+      "id": "I500043",
+      "rawName": "Tzila /Bezman (Tesler)/",
+      "given": "Tzila",
+      "surname": "Bezman (Tesler)",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500017"
+      ],
+      "famc": "F500014",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134621310&action=showRecord",
+      "geniId": "134621310",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:32 GMT -0600"
+    },
+    "I500044": {
+      "id": "I500044",
+      "rawName": "Rebeka /Tesler/",
+      "given": "Rebeka",
+      "surname": "Tesler",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500018"
+      ],
+      "famc": "F500014",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134621351&action=showRecord",
+      "geniId": "134621351",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:32 GMT -0600"
+    },
+    "I500045": {
+      "id": "I500045",
+      "rawName": "Soniya /Nizovsky/",
+      "given": "Soniya",
+      "surname": "Nizovsky",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500019"
+      ],
+      "famc": "F500014",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134621376&action=showRecord",
+      "geniId": "134621376",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:32 GMT -0600"
+    },
+    "I500046": {
+      "id": "I500046",
+      "rawName": "David /Tesler/",
+      "given": "David",
+      "surname": "Tesler",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500020"
+      ],
+      "famc": "F500014",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134621429&action=showRecord",
+      "geniId": "134621429",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:33 GMT -0600"
+    },
+    "I500047": {
+      "id": "I500047",
+      "rawName": "Michael /Tesler/",
+      "given": "Michael",
+      "surname": "Tesler",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500014",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134621485&action=showRecord",
+      "geniId": "134621485",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:33 GMT -0600"
+    },
+    "I500048": {
+      "id": "I500048",
+      "rawName": "Naum /Tesler/",
+      "given": "Naum",
+      "surname": "Tesler",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500014",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134669728&action=showRecord",
+      "geniId": "134669728",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:33 GMT -0600"
+    },
+    "I500049": {
+      "id": "I500049",
+      "rawName": "Peter /Tesler/",
+      "given": "Peter",
+      "surname": "Tesler",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500014",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134669743&action=showRecord",
+      "geniId": "134669743",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:33 GMT -0600"
+    },
+    "I500050": {
+      "id": "I500050",
+      "rawName": "Shlomo /Tesler/",
+      "given": "Shlomo",
+      "surname": "Tesler",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500014",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134670017&action=showRecord",
+      "geniId": "134670017",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:33 GMT -0600"
+    },
+    "I500051": {
+      "id": "I500051",
+      "rawName": "Genya /Tesler/",
+      "given": "Genya",
+      "surname": "Tesler",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500014",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134672089&action=showRecord",
+      "geniId": "134672089",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:33 GMT -0600"
+    },
+    "I500052": {
+      "id": "I500052",
+      "rawName": "Maria /Tesler/",
+      "given": "Maria",
+      "surname": "Tesler",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500015"
+      ],
+      "famc": null,
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134674254&action=showRecord",
+      "geniId": "134674254",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:33 GMT -0600"
+    },
+    "I500053": {
+      "id": "I500053",
+      "rawName": "Rafael /Tesler/",
+      "given": "Rafael",
+      "surname": "Tesler",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500015",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134674243&action=showRecord",
+      "geniId": "134674243",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:33 GMT -0600"
+    },
+    "I500054": {
+      "id": "I500054",
+      "rawName": "Roza /Tesler/",
+      "given": "Roza",
+      "surname": "Tesler",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500016"
+      ],
+      "famc": null,
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134673292&action=showRecord",
+      "geniId": "134673292",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:33 GMT -0600"
+    },
+    "I500055": {
+      "id": "I500055",
+      "rawName": "Anna /Tesler/",
+      "given": "Anna",
+      "surname": "Tesler",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500016",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134673629&action=showRecord",
+      "geniId": "134673629",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:34 GMT -0600"
+    },
+    "I500056": {
+      "id": "I500056",
+      "rawName": "Raisa /Tesler/",
+      "given": "Raisa",
+      "surname": "Tesler",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500016",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134673657&action=showRecord",
+      "geniId": "134673657",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:34 GMT -0600"
+    },
+    "I500057": {
+      "id": "I500057",
+      "rawName": "Shimon /Tesler/",
+      "given": "Shimon",
+      "surname": "Tesler",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500016",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134673675&action=showRecord",
+      "geniId": "134673675",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:34 GMT -0600"
+    },
+    "I500058": {
+      "id": "I500058",
+      "rawName": "Yosif /Bezman/",
+      "given": "Yosif",
+      "surname": "Bezman",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500017"
+      ],
+      "famc": null,
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134673735&action=showRecord",
+      "geniId": "134673735",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:34 GMT -0600"
+    },
+    "I500059": {
+      "id": "I500059",
+      "rawName": "Raisa /Bezman/",
+      "given": "Raisa",
+      "surname": "Bezman",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500017",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134673831&action=showRecord",
+      "geniId": "134673831",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:34 GMT -0600"
+    },
+    "I500060": {
+      "id": "I500060",
+      "rawName": "Manya /Bezman/",
+      "given": "Manya",
+      "surname": "Bezman",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500017",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134673869&action=showRecord",
+      "geniId": "134673869",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:34 GMT -0600"
+    },
+    "I500061": {
+      "id": "I500061",
+      "rawName": "Boris /Bezman/",
+      "given": "Boris",
+      "surname": "Bezman",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500017",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134673977&action=showRecord",
+      "geniId": "134673977",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:34 GMT -0600"
+    },
+    "I500062": {
+      "id": "I500062",
+      "rawName": "Samuil /Tesler/",
+      "given": "Samuil",
+      "surname": "Tesler",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500018"
+      ],
+      "famc": null,
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134673105&action=showRecord",
+      "geniId": "134673105",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:34 GMT -0600"
+    },
+    "I500063": {
+      "id": "I500063",
+      "rawName": "Yanik /Tesler/",
+      "given": "Yanik",
+      "surname": "Tesler",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500018",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134673131&action=showRecord",
+      "geniId": "134673131",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:34 GMT -0600"
+    },
+    "I500064": {
+      "id": "I500064",
+      "rawName": "Emil /Nizovsky/",
+      "given": "Emil",
+      "surname": "Nizovsky",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500019"
+      ],
+      "famc": null,
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134674316&action=showRecord",
+      "geniId": "134674316",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:34 GMT -0600"
+    },
+    "I500065": {
+      "id": "I500065",
+      "rawName": "Genya /Tesler/",
+      "given": "Genya",
+      "surname": "Tesler",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500020"
+      ],
+      "famc": null,
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134672068&action=showRecord",
+      "geniId": "134672068",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:35 GMT -0600"
+    },
+    "I500066": {
+      "id": "I500066",
+      "rawName": "Shimon /Tesler/",
+      "given": "Shimon",
+      "surname": "Tesler",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500020",
+      "geniUrl": "https://www.myheritage.co.il/research/collection-40000/%D7%90%D7%99%D7%9C%D7%9F-%D7%94%D7%99%D7%95%D7%97%D7%A1%D7%99%D7%9F-%D7%94%D7%A2%D7%95%D7%9C%D7%9E%D7%99-%D7%A9%D7%9C-geni?itemId=134672047&action=showRecord",
+      "geniId": "134672047",
+      "hasPhoto": false,
+      "updated": "24 APR 2023 06:51:35 GMT -0600"
+    },
+    "I500068": {
+      "id": "I500068",
+      "rawName": "Lilya /Kamenetsky/",
+      "given": "Lilya",
+      "surname": "Kamenetsky",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "7 OCT 1937",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500021",
+        "F500025"
+      ],
+      "famc": "F500010",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "18 OCT 2024 17:47:54 GMT -0600"
+    },
+    "I500069": {
+      "id": "I500069",
+      "rawName": "Lev /Kamenetsky/",
+      "given": "Lev",
+      "surname": "Kamenetsky",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500021"
+      ],
+      "famc": null,
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "19 OCT 2024 04:14:38 GMT -0600"
+    },
+    "I500070": {
+      "id": "I500070",
+      "rawName": "Boris /Kamenetsky/",
+      "given": "Boris",
+      "surname": "Kamenetsky",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500023"
+      ],
+      "famc": "F500021",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "19 OCT 2024 04:15:46 GMT -0600"
+    },
+    "I500071": {
+      "id": "I500071",
+      "rawName": "Rostik /Kamenetsky/",
+      "given": "Rostik",
+      "surname": "Kamenetsky",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500022"
+      ],
+      "famc": "F500021",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "19 OCT 2024 04:15:59 GMT -0600"
+    },
+    "I500072": {
+      "id": "I500072",
+      "rawName": "Alena //",
+      "given": "Alena",
+      "surname": "",
+      "marriedName": "Kamenetsky",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500022"
+      ],
+      "famc": null,
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "19 OCT 2024 04:16:41 GMT -0600"
+    },
+    "I500073": {
+      "id": "I500073",
+      "rawName": "Gabriel /Kamenetsky/",
+      "given": "Gabriel",
+      "surname": "Kamenetsky",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500022",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "19 OCT 2024 04:16:57 GMT -0600"
+    },
+    "I500074": {
+      "id": "I500074",
+      "rawName": "Nikol /Kamenetsky/",
+      "given": "Nikol",
+      "surname": "Kamenetsky",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500022",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "19 OCT 2024 04:17:11 GMT -0600"
+    },
+    "I500075": {
+      "id": "I500075",
+      "rawName": "Svata //",
+      "given": "Svata",
+      "surname": "",
+      "marriedName": "Kamenetsky",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500023"
+      ],
+      "famc": null,
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "19 OCT 2024 04:17:47 GMT -0600"
+    },
+    "I500076": {
+      "id": "I500076",
+      "rawName": "Leo /Kamenetsky/",
+      "given": "Leo",
+      "surname": "Kamenetsky",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500024"
+      ],
+      "famc": "F500023",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "19 OCT 2024 04:18:03 GMT -0600"
+    },
+    "I500077": {
+      "id": "I500077",
+      "rawName": "Marina //",
+      "given": "Marina",
+      "surname": "",
+      "marriedName": "Kamenetsky",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500024"
+      ],
+      "famc": null,
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "19 OCT 2024 04:18:20 GMT -0600"
+    },
+    "I500078": {
+      "id": "I500078",
+      "rawName": "Vincent /Kamenetsky/",
+      "given": "Vincent",
+      "surname": "Kamenetsky",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500024",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "19 OCT 2024 04:18:38 GMT -0600"
+    },
+    "I500079": {
+      "id": "I500079",
+      "rawName": "Eliot /Kamenetsky/",
+      "given": "Eliot",
+      "surname": "Kamenetsky",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500024",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "19 OCT 2024 04:18:54 GMT -0600"
+    },
+    "I500080": {
+      "id": "I500080",
+      "rawName": "Issak /Kamenetsky/",
+      "given": "Issak",
+      "surname": "Kamenetsky",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500025"
+      ],
+      "famc": null,
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "19 OCT 2024 04:20:41 GMT -0600"
+    },
+    "I500081": {
+      "id": "I500081",
+      "rawName": "Hannah //",
+      "given": "Hannah",
+      "surname": "",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": true,
+      "occupation": "",
+      "fams": [
+        "F500026",
+        "F500027",
+        "F500028"
+      ],
+      "famc": null,
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "10 JUN 2025 05:14:59 GMT -0600"
+    },
+    "I500082": {
+      "id": "I500082",
+      "rawName": "Dmitry /Dunayevsky/",
+      "given": "Dmitry",
+      "surname": "Dunayevsky",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500029"
+      ],
+      "famc": "F500027",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "10 JUN 2025 05:17:11 GMT -0600"
+    },
+    "I500083": {
+      "id": "I500083",
+      "rawName": "Larisa //",
+      "given": "Larisa",
+      "surname": "",
+      "marriedName": "Litvak",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500032"
+      ],
+      "famc": "F500028",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "10 JUN 2025 05:21:52 GMT -0600"
+    },
+    "I500084": {
+      "id": "I500084",
+      "rawName": "Mila //",
+      "given": "Mila",
+      "surname": "",
+      "marriedName": "Dunayevsky",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500029"
+      ],
+      "famc": null,
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "10 JUN 2025 05:17:28 GMT -0600"
+    },
+    "I500085": {
+      "id": "I500085",
+      "rawName": "Jenia (Yoni) /Dunayevsky/",
+      "given": "Jenia (Yoni)",
+      "surname": "Dunayevsky",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500031"
+      ],
+      "famc": "F500029",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "10 JUN 2025 05:18:02 GMT -0600"
+    },
+    "I500086": {
+      "id": "I500086",
+      "rawName": "Boris /Dunayevsky/",
+      "given": "Boris",
+      "surname": "Dunayevsky",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500030"
+      ],
+      "famc": "F500029",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "10 JUN 2025 05:19:23 GMT -0600"
+    },
+    "I500087": {
+      "id": "I500087",
+      "rawName": "Irena //",
+      "given": "Irena",
+      "surname": "",
+      "marriedName": "Dunayevsky",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500030"
+      ],
+      "famc": null,
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "10 JUN 2025 05:19:58 GMT -0600"
+    },
+    "I500088": {
+      "id": "I500088",
+      "rawName": "Liam /Dunayevsky/",
+      "given": "Liam",
+      "surname": "Dunayevsky",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500030",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "10 JUN 2025 05:20:12 GMT -0600"
+    },
+    "I500089": {
+      "id": "I500089",
+      "rawName": "Dana /Dunayevsky/",
+      "given": "Dana",
+      "surname": "Dunayevsky",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500030",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "10 JUN 2025 05:20:22 GMT -0600"
+    },
+    "I500090": {
+      "id": "I500090",
+      "rawName": "Viktoria //",
+      "given": "Viktoria",
+      "surname": "",
+      "marriedName": "Dunayevsky",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500031"
+      ],
+      "famc": null,
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "10 JUN 2025 05:20:50 GMT -0600"
+    },
+    "I500091": {
+      "id": "I500091",
+      "rawName": "Nadav /Dunayevsky/",
+      "given": "Nadav",
+      "surname": "Dunayevsky",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500031",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "10 JUN 2025 05:21:05 GMT -0600"
+    },
+    "I500092": {
+      "id": "I500092",
+      "rawName": "Agam /Dunayevsky/",
+      "given": "Agam",
+      "surname": "Dunayevsky",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500031",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "10 JUN 2025 05:21:19 GMT -0600"
+    },
+    "I500093": {
+      "id": "I500093",
+      "rawName": "Alexander /Litvak/",
+      "given": "Alexander",
+      "surname": "Litvak",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500032"
+      ],
+      "famc": null,
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "10 JUN 2025 05:22:08 GMT -0600"
+    },
+    "I500094": {
+      "id": "I500094",
+      "rawName": "Vlad /Litvak/",
+      "given": "Vlad",
+      "surname": "Litvak",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500034"
+      ],
+      "famc": "F500032",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "10 JUN 2025 05:22:22 GMT -0600"
+    },
+    "I500095": {
+      "id": "I500095",
+      "rawName": "Valeria /Litvak/",
+      "given": "Valeria",
+      "surname": "Litvak",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500033"
+      ],
+      "famc": "F500032",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "10 JUN 2025 05:22:37 GMT -0600"
+    },
+    "I500096": {
+      "id": "I500096",
+      "rawName": "Andrew //",
+      "given": "Andrew",
+      "surname": "",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500033"
+      ],
+      "famc": null,
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "10 JUN 2025 05:23:42 GMT -0600"
+    },
+    "I500097": {
+      "id": "I500097",
+      "rawName": "Hannah //",
+      "given": "Hannah",
+      "surname": "",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500033",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "10 JUN 2025 05:23:59 GMT -0600"
+    },
+    "I500098": {
+      "id": "I500098",
+      "rawName": "Claire //",
+      "given": "Claire",
+      "surname": "",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500033",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "10 JUN 2025 05:24:11 GMT -0600"
+    },
+    "I500099": {
+      "id": "I500099",
+      "rawName": "Bianca //",
+      "given": "Bianca",
+      "surname": "",
+      "marriedName": "",
+      "sex": "F",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [
+        "F500034"
+      ],
+      "famc": null,
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "10 JUN 2025 05:24:54 GMT -0600"
+    },
+    "I500100": {
+      "id": "I500100",
+      "rawName": "Vova /Nizovsky/",
+      "given": "Vova",
+      "surname": "Nizovsky",
+      "marriedName": "",
+      "sex": "M",
+      "birthDate": "",
+      "deathDate": "",
+      "deceased": false,
+      "occupation": "",
+      "fams": [],
+      "famc": "F500019",
+      "geniUrl": null,
+      "geniId": null,
+      "hasPhoto": false,
+      "updated": "19 SEP 2025 09:45:42 GMT -0600"
+    }
+  },
+  "families": {
+    "F500001": {
+      "id": "F500001",
+      "husb": "I500001",
+      "wife": "I500002",
+      "children": [
+        "I500003"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500002": {
+      "id": "F500002",
+      "husb": "I500004",
+      "wife": "I500005",
+      "children": [
+        "I500006",
+        "I500001"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500003": {
+      "id": "F500003",
+      "husb": "I500007",
+      "wife": "I500008",
+      "children": [
+        "I500002"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500004": {
+      "id": "F500004",
+      "husb": "I500009",
+      "wife": "I500010",
+      "children": [
+        "I500005",
+        "I500023"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500005": {
+      "id": "F500005",
+      "husb": "I500011",
+      "wife": "I500012",
+      "children": [
+        "I500004",
+        "I500013",
+        "I500014"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500006": {
+      "id": "F500006",
+      "husb": "I500013",
+      "wife": "I500015",
+      "children": [
+        "I500016",
+        "I500017"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500007": {
+      "id": "F500007",
+      "husb": "I500017",
+      "wife": "I500018",
+      "children": [
+        "I500019",
+        "I500020"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500008": {
+      "id": "F500008",
+      "husb": "I500021",
+      "wife": "I500006",
+      "children": [
+        "I500022"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500009": {
+      "id": "F500009",
+      "husb": "I500023",
+      "wife": "I500024",
+      "children": [
+        "I500026",
+        "I500025"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500010": {
+      "id": "F500010",
+      "husb": "I500027",
+      "wife": "I500030",
+      "children": [
+        "I500068",
+        "I500008"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500011": {
+      "id": "F500011",
+      "husb": "I500028",
+      "wife": "I500029",
+      "children": [
+        "I500007"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500012": {
+      "id": "F500012",
+      "husb": "I500033",
+      "wife": "I500032",
+      "children": [
+        "I500028",
+        "I500038",
+        "I500039"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500013": {
+      "id": "F500013",
+      "husb": "I500034",
+      "wife": "I500035",
+      "children": [
+        "I500029"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500014": {
+      "id": "F500014",
+      "husb": "I500036",
+      "wife": "I500037",
+      "children": [
+        "I500030",
+        "I500051",
+        "I500049",
+        "I500050",
+        "I500040",
+        "I500041",
+        "I500042",
+        "I500043",
+        "I500044",
+        "I500045",
+        "I500046",
+        "I500047",
+        "I500048"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500015": {
+      "id": "F500015",
+      "husb": "I500041",
+      "wife": "I500052",
+      "children": [
+        "I500053"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500016": {
+      "id": "F500016",
+      "husb": "I500042",
+      "wife": "I500054",
+      "children": [
+        "I500057",
+        "I500056",
+        "I500055"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500017": {
+      "id": "F500017",
+      "husb": "I500058",
+      "wife": "I500043",
+      "children": [
+        "I500061",
+        "I500060",
+        "I500059"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500018": {
+      "id": "F500018",
+      "husb": "I500062",
+      "wife": "I500044",
+      "children": [
+        "I500063"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500019": {
+      "id": "F500019",
+      "husb": "I500064",
+      "wife": "I500045",
+      "children": [
+        "I500100"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500020": {
+      "id": "F500020",
+      "husb": "I500046",
+      "wife": "I500065",
+      "children": [
+        "I500066"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500021": {
+      "id": "F500021",
+      "husb": "I500069",
+      "wife": "I500068",
+      "children": [
+        "I500071",
+        "I500070"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": true
+    },
+    "F500022": {
+      "id": "F500022",
+      "husb": "I500071",
+      "wife": "I500072",
+      "children": [
+        "I500074",
+        "I500073"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500023": {
+      "id": "F500023",
+      "husb": "I500070",
+      "wife": "I500075",
+      "children": [
+        "I500076"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500024": {
+      "id": "F500024",
+      "husb": "I500076",
+      "wife": "I500077",
+      "children": [
+        "I500078",
+        "I500079"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500025": {
+      "id": "F500025",
+      "husb": "I500080",
+      "wife": "I500068",
+      "children": [],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500026": {
+      "id": "F500026",
+      "husb": "I500027",
+      "wife": "I500081",
+      "children": [],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500027": {
+      "id": "F500027",
+      "husb": null,
+      "wife": "I500081",
+      "children": [
+        "I500082"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500028": {
+      "id": "F500028",
+      "husb": null,
+      "wife": "I500081",
+      "children": [
+        "I500083"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500029": {
+      "id": "F500029",
+      "husb": "I500082",
+      "wife": "I500084",
+      "children": [
+        "I500085",
+        "I500086"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500030": {
+      "id": "F500030",
+      "husb": "I500086",
+      "wife": "I500087",
+      "children": [
+        "I500088",
+        "I500089"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500031": {
+      "id": "F500031",
+      "husb": "I500085",
+      "wife": "I500090",
+      "children": [
+        "I500091",
+        "I500092"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500032": {
+      "id": "F500032",
+      "husb": "I500093",
+      "wife": "I500083",
+      "children": [
+        "I500094",
+        "I500095"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500033": {
+      "id": "F500033",
+      "husb": "I500096",
+      "wife": "I500095",
+      "children": [
+        "I500097",
+        "I500098"
+      ],
+      "marriageDate": "",
+      "deathOfSpouse": false
+    },
+    "F500034": {
+      "id": "F500034",
+      "husb": "I500094",
+      "wife": "I500099",
+      "children": [],
+      "marriageDate": "25 MAY 2025",
+      "deathOfSpouse": false
+    }
+  }
+}

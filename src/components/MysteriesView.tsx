@@ -1,0 +1,161 @@
+import React, { useEffect, useState } from 'react';
+import { CheckCircle2, Circle, ExternalLink } from 'lucide-react';
+import { PEOPLE_MAP } from '../data/familyData';
+import { MYSTERIES } from '../data/mysteriesData';
+
+interface Props {
+  onSelectPerson: (id: string) => void;
+}
+
+const STORAGE_KEY = 'strigevsky_resolved_mysteries_v1';
+
+export const MysteriesView: React.FC<Props> = ({ onSelectPerson }) => {
+  const [resolved, setResolved] = useState<string[]>(() => {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    } catch {
+      return [];
+    }
+  });
+  const [priorityFilter, setPriorityFilter] = useState<'all' | 'high' | 'medium' | 'lead'>('all');
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(resolved));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [resolved]);
+
+  const toggle = (id: string) => {
+    setResolved((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+  };
+
+  const items = MYSTERIES.filter((m) => priorityFilter === 'all' || m.priority === priorityFilter);
+
+  return (
+    <div className="view-fade">
+      <div className="toolbar" style={{ marginBottom: 16 }}>
+        <div className="segmented">
+          {(['all', 'high', 'medium', 'lead'] as const).map((p) => (
+            <button key={p} className={`seg-btn ${priorityFilter === p ? 'active' : ''}`} onClick={() => setPriorityFilter(p)}>
+              {p === 'all' ? `All (${MYSTERIES.length})` : p === 'high' ? 'High Priority' : p === 'medium' ? 'Medium' : 'Research Leads'}
+            </button>
+          ))}
+        </div>
+        <div style={{ fontSize: 12.5, color: 'var(--ink-muted)' }}>
+          Resolved locally: <strong style={{ color: 'var(--sage)' }}>{resolved.length}</strong> / {MYSTERIES.length}
+        </div>
+      </div>
+
+      <div className="mysteries-grid">
+        {items.map((m) => {
+          const isDone = resolved.includes(m.id);
+          return (
+            <article key={m.id} className={`mystery-card ${isDone ? 'resolved' : ''}`}>
+              <div className="mystery-head">
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+                    <span
+                      className={`badge ${
+                        m.priority === 'high'
+                          ? 'badge-hypothesis'
+                          : m.priority === 'medium'
+                            ? 'badge-family'
+                            : 'badge-secondary'
+                      }`}
+                    >
+                      {m.priority} priority
+                    </span>
+                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--ink-muted)' }}>
+                      {m.branch}
+                    </span>
+                  </div>
+                  <h3 className="mystery-title">{m.title}</h3>
+                </div>
+                <button
+                  className="icon-btn"
+                  onClick={() => toggle(m.id)}
+                  title={isDone ? 'Mark as open' : 'Mark as resolved'}
+                  aria-label={isDone ? 'Mark as open' : 'Mark as resolved'}
+                >
+                  {isDone ? <CheckCircle2 size={18} color="var(--sage)" /> : <Circle size={18} />}
+                </button>
+              </div>
+
+              <p style={{ margin: 0, fontSize: 13.2, color: 'var(--ink-secondary)' }}>{m.summary}</p>
+
+              <div style={{ fontSize: 12.5, background: 'var(--bg-subtle)', padding: '9px 12px', borderRadius: 8 }}>
+                <strong style={{ color: 'var(--ink)' }}>Why it matters:</strong>{' '}
+                <span style={{ color: 'var(--ink-secondary)' }}>{m.whyItMatters}</span>
+              </div>
+
+              <div>
+                <div className="drawer-section-title">Next Research Steps</div>
+                <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12.5, color: 'var(--ink-secondary)' }}>
+                  {m.nextSteps.map((s, idx) => (
+                    <li key={idx} style={{ marginBottom: 4 }}>{s}</li>
+                  ))}
+                </ul>
+              </div>
+
+              {m.elderQuestions && m.elderQuestions.length > 0 && (
+                <div className="elder-questions-box">
+                  <div className="drawer-section-title" style={{ color: 'var(--brass)', marginBottom: 4 }}>
+                    Questions for Living Family Elders
+                  </div>
+                  <ul style={{ margin: 0, paddingLeft: 17, fontSize: 12.3, color: 'var(--ink-secondary)' }}>
+                    {m.elderQuestions.map((q, idx) => (
+                      <li key={idx} style={{ marginBottom: 3 }}>{q}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {m.searchPortals && m.searchPortals.length > 0 && (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                  {m.searchPortals.map((sp) => (
+                    <a key={sp.url} href={sp.url} target="_blank" rel="noreferrer" className="portal-chip">
+                      <span>{sp.label}</span>
+                      <ExternalLink size={10} />
+                    </a>
+                  ))}
+                </div>
+              )}
+
+              {m.archiveLinks.length > 0 && (
+                <div className="archive-link-row">
+                  <div className="drawer-section-title" style={{ marginBottom: 2 }}>Direct Digitized Archives & Call Numbers</div>
+                  {m.archiveLinks.map((lk) => (
+                    <a key={lk.url} href={lk.url} target="_blank" rel="noreferrer" className="archive-link-pill">
+                      <div>
+                        <div style={{ fontWeight: 500 }}>{lk.label}</div>
+                        <div style={{ fontSize: 11, color: 'var(--ink-muted)' }}>{lk.note}</div>
+                      </div>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+                        <span className="archive-call">{lk.callNumber}</span>
+                        <ExternalLink size={12} />
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              )}
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginTop: 'auto', paddingTop: 6 }}>
+                {m.linkedPersonIds.map((pid) => {
+                  const p = PEOPLE_MAP[pid];
+                  if (!p) return null;
+                  return (
+                    <button key={pid} className="chip" style={{ padding: '2px 9px', fontSize: 11 }} onClick={() => onSelectPerson(pid)}>
+                      {p.name}
+                    </button>
+                  );
+                })}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
