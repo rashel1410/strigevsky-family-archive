@@ -90,3 +90,26 @@ Deep searches across `dbs.anumuseum.org.il` examined community profiles (`Radomy
 - **Radomyshl:** **March 4, 1919** murder of Rebbe Avraham Yehoshua Heschel Twersky (57) & son Mordechai Yisrael (33) under Ataman Sokolovsky (YIVO RG-80; ohel & ~500 gravestones from 1901 surveyed by ESJF); Sept 6, 1941 Cherchi & Kuzmichiv Ravine massacres (`1,668` murdered).
 - **Internal Naming & Relationship Clues:** (1) Two grandsons named **Shimon Tesler** (`I500057`, `I500066`); (2) Three descendants named **Raisa** (`I500002`, `I500056`, `I500059`); (3) Same-surname marriage **`Rebeka Tesler` + `Samuil Tesler`** (`F500018`); (4) **`Lilya Gutnik`** widowed after `Lev Kamenetsky` (`F500021` `deathOfSpouse`) and remarried to `Issak Kamenetsky` (`F500025`); (5) Four-generation **`Hannah`** naming echo (`I500081` → `I500097`); (6) **`Vova Nizovsky`** (`I500100`) manually added in Sep 2025.
 
+---
+
+## 6. Primary Document Scan Audit & 2015 Family Oral History Integration
+
+### A. 100% Visual Audit of 1907 Korostyshiv Jewish Birth Register (`TsDIAK 1167-1-349`)
+- **Scope Scanned:** All **133 pages** (65 bilingual Russian/Hebrew spreads, Jan 1 – Dec 1907, certified Jan 8, 1908; downloaded from Wikimedia Commons).
+- **Result:** **ZERO entries** for `Теслер` (`Tesler`), `Стрижевский`/`Стрижавский` (`Strigevsky`), `Гутник` (`Gutnik`), `Безман` (`Bezman`), `Низовский` (`Nizovsky`), `Каменецкий` (`Kamenetsky`), `Литвак` (`Litvak`), `Дунаевский` (`Dunayevsky`), or `Бадун` (`Badun`). *(Similar-sounding non-match noted: `Бейзерманъ` on pp. 53 & 119.)*
+- **Rabbinate Confirmation:** Official Crown Rabbi signing 1907 corrections was **`Раввинъ Гриншпунъ` (Rabbi Grinshpun)**, with circumcisions performed by **`Раввинъ Мошко Шпигельманъ`** — confirming Rabbi Shimon Tesler was NOT the state Crown Rabbi in 1907, and instead served as a spiritual rabbi (*rav*) or *dayyan*.
+- **Next Birth/Census Targets:** `TsDIAK 1167-1-345` (1906 Korostyshiv births, 151 pp.), `TsDIAK 663-1-55` (1908), and 1897 Census `DAKO 384-9-7` (Radomyshl `Стрижевский`) & `384-9-184` (Kocheriv `Теслер`).
+
+### B. Yad Vashem `#6522848` (`P. S. Tesler`) & `#6523102` (`S. S. Tesler`) Scan Verification
+- **Live Inspection Result:** No digital scan/image is attached online to `#6522848`, `#6523102`, or Source Collection [`documents/5749053`](https://collections.yadvashem.org/en/documents/5749053) (*"Reports, including names of Jews evacuated to Tashkent from various places, submitted to the Soviet Extraordinary State Commission, 11/1944; includes itemization of property damage"*). Only `P. Tesler` and `S. Tesler` appear at `Volosskaya St. 31/8` (Kyiv Podil) and `Lakhuti St. 15/3` (Tashkent). Full ledger scan can be requested via the Yad Vashem Reference Desk citing Collection `5749053`.
+
+### C. Primary Oral History Testimony & Solved Portrait Identification (1 Dec 2015 / 2026)
+- **Source Embedded in Archive (`public/docs/raisa_gutnik_escape_testimony_2015.pdf`):** *"סיפור בריחה של סבתא רבתא"* (7 pp., 1 Dec 2015, by Rashel Strigevsky & Valeria Khotulov, interviewing eyewitness Great-Aunt **Lilya Kamenetsky née Gutnik**, b. 7 Oct 1937).
+- **Extracted Primary Photograph (`public/media/raisa_lilya_sister_1940s.jpg`, c. 1944–1946):** Depicts **Rozaliya Tesler (`I500040`, left)**, young **Lilya Gutnik (`I500068`, center)**, and **Raisa Gutnik née Tesler (`I500030`, right)**.
+- **MYSTERY SOLVED (Family Confirmation, 2026):** Rashel confirmed that **both** the 1927 Radomyshl studio portrait (`IMG_3104`) and the c. 1944–1946 portrait show the **exact same two sisters**: **Rozaliya Tesler (left)** and **Raisa Gutnik née Tesler (right)**!
+- **Key Biographical & Chronological Discoveries Integrated:**
+  - Confirmed pre-war Kyiv home of Raisa & Grigory Gutnik (building-tools factory) and 1941–1943 evacuation to Uzbekistan — strongly reinforcing the Nov 1944 Kyiv Podil → Tashkent Yad Vashem lead (`Collection 5749053`).
+  - **Vera (Dvoyra) Tesler (`I500037`):** Survived the 1941–1943 Uzbekistan evacuation at **age ~85** → estimated birth **c. 1856–1857**!
+  - **Grigory Gutnik (`I500027`):** Drafted into the Red Army, reported MIA **`6.10.1941`** (exact citation [`pamyat-naroda.ru/heroes/memorial-chelovek_prikaz9180236/`](https://pamyat-naroda.ru/heroes/memorial-chelovek_prikaz9180236/) — open in personal browser to extract patronymic, birth year, birthplace & Kyiv address!), survived working at a Russian weapons factory, and miraculously reunited with Raisa & Lilya after the war!
+
+

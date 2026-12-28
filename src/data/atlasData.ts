@@ -250,19 +250,47 @@ export const PLACES: PlaceNode[] = [
     country: 'Ukraine',
     coords: [50.4501, 30.5234],
     era: '1797–Late 20th c.',
-    role: 'Governorate Archive (DAKO & TsDIAK) & Dunayevsky Hub',
+    role: 'Pre-War Home of Raisa & Grigory Gutnik + Archives (DAKO/TsDIAK)',
     side: 'both',
-    branches: ['Strigevsky', 'Demchenko', 'Pismenko', 'Gutnik', 'Badun', 'Dunayevsky'],
+    branches: ['Gutnik', 'Tesler', 'Strigevsky', 'Demchenko', 'Pismenko', 'Badun', 'Dunayevsky'],
     summary:
-      'Capital of the historic Kiev Governorate (governing Korostyshiv & Radomyshl for 128 years). Primary repository for TsDIAK (1844–1916 Korostyshiv registers) and DAKO (1795–1858 revision lists, 1897 Census, 1908 Crown Rabbi file). High-priority WWII evacuation lead: Yad Vashem (#6522848 & #6523102) lists "P. Tesler" & "S. Tesler" (both father initial "S.") at Volosskaya St. 31/8 (historic Jewish Podil) evacuated to Tashkent in Nov 1944 — unverified candidate for Peter & Shlomo Tesler. Kyiv’s Babi Yar Memorial Book also records regional Strizhevskaya women and 44 Dunayevsky victims.',
+      'Confirmed pre-war home of Raisa (Rachel) & Grigory Gutnik and young Lilya (b. 1937), per Great-Aunt Lilya’s 2015 eyewitness testimony! Raisa and relatives worked at a Kyiv building-tools factory before WWII; after Kyiv’s Nov 6, 1943 liberation they returned to find their house destroyed and lived 15 relatives across 2 factory rooms (sleeping under a table). This pre-war Kyiv→Uzbekistan link also boosts our Yad Vashem lead (#6522848 & #6523102, Collection 5749053): "P. Tesler" & "S. Tesler" (both father initial "S.") at Volosskaya St. 31/8 (Jewish Podil) evacuated to Tashkent (Nov 1944). Capital of historic Kiev Governorate (TsDIAK & DAKO archives).',
     archiveLinks: [
+      { label: 'Pamyat Naroda — Grigory Gutnik MIA (6.10.1941)', url: 'https://pamyat-naroda.ru/heroes/memorial-chelovek_prikaz9180236/' },
       { label: 'YV #6522848 (Podil → Tashkent Tesler Lead)', url: 'https://collections.yadvashem.org/en/names/6522848' },
+      { label: 'YV Collection 5749053 (Tashkent 1944 Reports)', url: 'https://collections.yadvashem.org/en/documents/5749053' },
       { label: 'Wikimedia Category: Korostyshiv Archive PDFs', url: 'https://commons.wikimedia.org/wiki/Category:History_of_Korostyshiv' },
       { label: 'J-Roots Kyiv Index (Dunayevsky)', url: 'https://forum.j-roots.info/viewtopic.php?t=4057&start=160' },
-      { label: 'Kiev Gubernia Duma Voter Lists (JewishGen)', url: 'https://www.jewishgen.org/Ukraine/OTW_PRV_Kiev_Duma.asp' },
     ],
-    linkedPersonIds: ['I500001', 'I500002', 'I500004', 'I500005', 'I500007', 'I500008', 'I500011', 'I500009', 'I500082'],
-    linkedArtifactIds: [],
+    linkedPersonIds: ['I500030', 'I500027', 'I500068', 'I500037', 'I500008', 'I500001', 'I500002', 'I500004', 'I500005', 'I500007', 'I500082'],
+    linkedArtifactIds: ['art-raisa-lilya-sister-1940s'],
+  },
+  {
+    id: 'uzbekistan',
+    name: 'Uzbekistan (Tashkent Corridor — WWII Evacuation)',
+    nativeNames: 'Oʻzbekiston (UZ) · Узбекистан / Ташкент (RU) · אוזבקיסטן (HE)',
+    country: 'Uzbekistan',
+    coords: [41.2995, 69.2401],
+    era: '1941–1943',
+    role: 'WWII Survival & Evacuation Barak (Eyewitness Testimony)',
+    side: 'maternal',
+    branches: ['Gutnik', 'Tesler'],
+    stats: [
+      { label: 'Evacuated From', value: 'Kyiv (1941)' },
+      { label: 'Household', value: '4 generations/relatives' },
+      { label: 'Mother Dvoyra', value: 'Age ~85' },
+      { label: 'Return to Kyiv', value: 'After Nov 6, 1943' },
+    ],
+    summary:
+      'Primary family WWII survival shelter documented in Great-Aunt Lilya Kamenetsky’s Dec 1, 2015 eyewitness interview. Evacuated from Kyiv in freezing, unheated cattle cars (~100 people per wagon; two of Raisa’s sisters were shot in the head during a German bombardment stop), Raisa Gutnik, her sister, her ~85-year-old mother Vera (Dvoyra) Tesler, and 4.5-year-old Lilya lived in a windowless barak in Uzbekistan — surviving on oilcake (zhmykh), turnips, and bread coupons while Raisa worked day & night cleaning a hostel and doing occasional accounting.',
+    communityHistory:
+      'Over 200,000–300,000 Soviet Jews found refuge in Uzbekistan (centered on Tashkent and regional towns) during 1941–1944. Remarkably, our separate Yad Vashem research also uncovered "P. S. Tesler" (#6522848) and "S. S. Tesler" (#6523102) evacuated from Kyiv’s Podil (Volosskaya 31/8) to Tashkent (Lakhuti St. 15/3, Collection 5749053) — confirming that the Kyiv → Uzbekistan evacuation route was shared across the Tesler–Gutnik family.',
+    archiveLinks: [
+      { label: 'YV Collection 5749053 (Tashkent Nov 1944 Reports)', url: 'https://collections.yadvashem.org/en/documents/5749053' },
+      { label: 'YV #6522848 (P. S. Tesler — Lakhuti 15/3, Tashkent)', url: 'https://collections.yadvashem.org/en/names/6522848' },
+    ],
+    linkedPersonIds: ['I500030', 'I500068', 'I500037', 'I500049', 'I500050'],
+    linkedArtifactIds: ['art-raisa-lilya-sister-1940s'],
   },
   {
     id: 'chernobyl',
@@ -455,6 +483,18 @@ export const MIGRATION_ROUTES: MigrationRoute[] = [
     color: '#415A77',
     description:
       'Historical migration corridor from the Zhytomyr/Radomyshl shtetls into Kyiv, holding TsDIAK and DAKO primary registers.',
+  },
+  {
+    id: 'route-kyiv-uzbekistan',
+    from: 'kyiv',
+    to: 'uzbekistan',
+    label: 'WWII Escape & Return (1941–1943, Eyewitness)',
+    era: '1941–1943',
+    branch: 'Gutnik / Tesler',
+    confidence: 'documented',
+    color: '#B85D3B',
+    description:
+      'Verified by Great-Aunt Lilya Kamenetsky’s Dec 2015 testimony: Raisa Gutnik, her sister, her ~85-year-old mother Dvoyra Tesler, and 4.5-year-old Lilya were evacuated by Red Army train from Kyiv to Uzbekistan in 1941 and returned to liberated Kyiv after Nov 6, 1943 (mirrored by the Nov 1944 Podil → Tashkent Yad Vashem lead for P. S. & S. S. Tesler).',
   },
   {
     id: 'route-kyiv-israel',

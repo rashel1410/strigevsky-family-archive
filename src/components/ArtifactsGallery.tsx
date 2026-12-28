@@ -156,7 +156,7 @@ export const ArtifactsGallery: React.FC<Props> = ({
                   <div className="intro-eyebrow" style={{ marginBottom: 4 }}>
                     {ui.gallery.originalTranscription}
                   </div>
-                  <pre className="transcription-pre" dir="ltr">{active.transcription}</pre>
+                  <pre className="transcription-pre" dir="auto">{active.transcription}</pre>
                   {active.translation && (
                     <>
                       <div className="intro-eyebrow" style={{ margin: '10px 0 4px' }}>{ui.gallery.translationHeading}</div>

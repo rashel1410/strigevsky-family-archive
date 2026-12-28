@@ -23,7 +23,7 @@ export interface SourceRef {
   callNumber?: string;
   date?: string;
   url?: string;
-  type: 'primary-photo' | 'archive-catalog' | 'revision-list' | 'geni-tree' | 'family-gedcom' | 'historical-reference' | 'holocaust-record';
+  type: 'primary-photo' | 'archive-catalog' | 'revision-list' | 'geni-tree' | 'family-gedcom' | 'family-memory' | 'historical-reference' | 'holocaust-record';
   translation?: string;
   originalText?: string;
   note?: string;

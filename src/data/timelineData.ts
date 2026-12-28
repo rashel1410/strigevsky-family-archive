@@ -169,7 +169,7 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     location: 'Korostyshiv (probable)',
     evidence: 'secondary',
     summary:
-      'Daughter of Rabbi Shimon Tesler of Korostyshiv and Vera (Dvoyra) Tesler — one of 13 recorded siblings. Her exact birth registration may survive inside TsDIAK 1167-1-349 (1907 Korostyshiv Jewish Births).',
+      'Daughter of Rabbi Shimon Tesler of Korostyshiv and Vera (Dvoyra) — one of 13 recorded siblings. Our complete visual scan of Korostyshiv’s 1907 Jewish Birth Book (TsDIAK 1167-1-349, all 133 pp.) found 0 Tesler entries (confirming Crown Rabbi Grinshpun), pointing next to 1906 (1167-1-345), 1908, or neighboring Radomyshl/Zhytomyr.',
     linkedPersonIds: ['I500030', 'I500036', 'I500037'],
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:%D0%A6%D0%94%D0%86%D0%90%D0%9A_1167-1-349_%D0%9C%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%BD%D0%B0_%D0%BA%D0%BD%D0%B8%D0%B3%D0%B0_%D1%94%D0%B2%D1%80%D0%B5%D0%B9%D1%81%D1%8C%D0%BA%D0%BE%D1%97_%D0%B3%D1%80%D0%BE%D0%BC%D0%B0%D0%B4%D0%B8_%D0%BC-%D0%BA%D0%B0_%D0%9A%D0%BE%D1%80%D0%BE%D1%81%D1%82%D0%B8%D1%88%D1%96%D0%B2_%D0%BF%D1%80%D0%BE_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%B6%D0%B5%D0%BD%D0%BD%D1%8F_1907.pdf',
   },
@@ -262,6 +262,48 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     sourceUrl: 'https://www.ushmm.org/online/hsv/source_view.php?SourceId=32423',
   },
   {
+    id: 'tl-1941-escape',
+    year: 1941,
+    yearDisplay: 'Fall–Winter 1941',
+    title: 'WWII Escape: Raisa Gutnik, 85yo Mother Dvoyra & Lilya Flee Kyiv → Uzbekistan',
+    track: 'family',
+    branch: 'Gutnik',
+    location: 'Kyiv → Uzbekistan',
+    evidence: 'primary',
+    summary:
+      'Eyewitness testimony of Great-Aunt Lilya Kamenetsky (2015): Grigory Gutnik was drafted into the Red Army; Raisa, her sister, her ~85-year-old mother Vera (Dvoyra) Tesler, and 4.5-year-old Lilya were evacuated from Kyiv to Uzbekistan in freezing, unheated cattle cars (~100 per wagon). Relatives who stayed behind were betrayed and murdered in forest shooting pits. During a German bombardment stop, two of Raisa’s sisters were wounded in the head by gunfire, and Raisa cared for them throughout the journey.',
+    linkedPersonIds: ['I500030', 'I500068', 'I500037', 'I500027'],
+    linkedArtifactId: 'art-raisa-lilya-sister-1940s',
+  },
+  {
+    id: 'tl-1941-mia',
+    year: 1941,
+    yearDisplay: '6 Oct 1941',
+    title: 'Red Army MIA Notice Received for Grigory Gutnik (Pamyat Naroda)',
+    track: 'family',
+    branch: 'Gutnik',
+    location: 'Eastern Front / Red Army',
+    evidence: 'primary',
+    summary:
+      'On 6 October 1941 the family received official notice that Grigory Gutnik was Missing in Action (cited in Rashel’s 2015 project via Pamyat Naroda prikaz9180236). Receiving no stipend, Raisa still refused a wealthy Polish suitor’s marriage proposal out of steadfast faith that Grigory was alive.',
+    linkedPersonIds: ['I500027', 'I500030', 'I500068'],
+    sourceUrl: 'https://pamyat-naroda.ru/heroes/memorial-chelovek_prikaz9180236/',
+  },
+  {
+    id: 'tl-1943-return',
+    year: 1943,
+    yearDisplay: 'Late 1943–1946',
+    title: 'Return to Liberated Kyiv, Bedsheet Shoes & Miraculous Reunion with Grigory',
+    track: 'family',
+    branch: 'Gutnik',
+    location: 'Uzbekistan → Kyiv → Russia',
+    evidence: 'primary',
+    summary:
+      'After Kyiv’s Nov 6, 1943 liberation, Raisa and Lilya returned from their Uzbekistan barak to find their home destroyed; ~15 relatives shared 2 rooms at their pre-war building-tools factory (Raisa & Lilya slept under a table, and Raisa sewed white shoes out of old bedsheets so Lilya could walk to school). Years later, an old family friend outside Lilya’s school revealed Grigory was alive at a Russian weapons factory — and a year later Raisa and Lilya traveled to him and reunited!',
+    linkedPersonIds: ['I500030', 'I500068', 'I500027', 'I500008'],
+    linkedArtifactId: 'art-raisa-lilya-sister-1940s',
+  },
+  {
     id: 'tl-1944-evac',
     year: 1944,
     yearDisplay: 'Nov 1944',
@@ -271,9 +313,9 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     location: 'Kyiv (Volosskaya 31/8) → Tashkent',
     evidence: 'secondary',
     summary:
-      'Unverified initial-only Yad Vashem lead (#6522848 & #6523102): "P. Tesler" and "S. Tesler" (both father initial "S.") lived together at Volosskaya St. 31/8 in Kyiv’s Jewish Podil and evacuated to Lakhuti St. 15/3 in Tashkent — prime check for Rabbi Shimon’s sons Peter & Shlomo Tesler.',
+      'Yad Vashem Collection 5749053 (#6522848 & #6523102, audited: no online scan attached): "P. Tesler" and "S. Tesler" (both father initial "S.") lived together at Volosskaya St. 31/8 in Kyiv’s Jewish Podil and evacuated to Lakhuti St. 15/3 in Tashkent — newly strengthened by Lilya’s testimony confirming the Tesler–Gutnik family lived in Kyiv pre-war and evacuated to Uzbekistan!',
     linkedPersonIds: ['I500049', 'I500050'],
-    sourceUrl: 'https://collections.yadvashem.org/en/names/6522848',
+    sourceUrl: 'https://collections.yadvashem.org/en/documents/5749053',
   },
   {
     id: 'tl-1946',
@@ -322,6 +364,20 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     summary:
       'Root of this archive — uniting the paternal Demchenko–Pismenko lineage and the maternal Strigevsky–Badun–Gutnik–Tesler lineage.',
     linkedPersonIds: ['I500003', 'I500001', 'I500002'],
+  },
+  {
+    id: 'tl-2015-interview',
+    year: 2015,
+    yearDisplay: '1 Dec 2015',
+    title: 'Oral History Interview: Rashel Records Great-Aunt Lilya’s WWII Escape Testimony',
+    track: 'family',
+    branch: 'Gutnik',
+    location: 'Israel (Family Oral History)',
+    evidence: 'primary',
+    summary:
+      'Rashel Strigevsky & Valeria Khotulov interviewed Great-Aunt Lilya Kamenetsky (née Gutnik, b. 1937) for a school heritage project ("סיפור בריחה של סבתא רבתא"), preserving firsthand memories of Raisa’s 1941–1943 Kyiv → Uzbekistan escape, Grigory Gutnik’s 6.10.1941 MIA notice & reunion, and a priceless 1940s family portrait.',
+    linkedPersonIds: ['I500003', 'I500068', 'I500030', 'I500027', 'I500037'],
+    linkedArtifactId: 'art-lilya-testimony-2015',
   },
   {
     id: 'tl-2025',

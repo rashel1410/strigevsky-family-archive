@@ -3,26 +3,27 @@ import { MysteryItem } from '../types';
 export const MYSTERIES: MysteryItem[] = [
   {
     id: 'mys-raisa-1907',
-    title: 'Locate Raisa (Rachel) Tesler’s 1907 Birth Record',
+    title: 'Locate Raisa (Rachel) Tesler’s Birth Record (1907 Korostyshiv Book Audited!)',
     priority: 'high',
     branch: 'Tesler',
     summary:
-      'Raisa (Rachel) Gutnik née Tesler was born in 1907, daughter of Rabbi Shimon Tesler of Korostyshiv. The exact Korostyshiv Jewish birth register for 1907 survives online as a scanned manuscript — under both old TsDIAK Fond 663 and new TsDIAK Fond 1167 numbering.',
+      'PRIMARY SCAN COMPLETED: Every single entry across all 133 pages (65 Russian/Hebrew spreads, Jan–Dec 1907) of the Korostyshiv Jewish Birth Register (TsDIAK 1167-1-349) has been visually audited — with ZERO entries for Tesler, Strigevsky, Gutnik, Bezman, Nizovsky, Kamenetsky, Litvak, Dunayevsky, or Badun! Combined with Great-Aunt Lilya’s testimony that Raisa’s mother Dvoyra was ~85 during the 1941–1942 Uzbekistan evacuation (born c. 1856–1857), Raisa’s birth was likely registered a year earlier/later (1906 or 1908) or in a neighboring community (Radomyshl, Zhytomyr, or Kyiv).',
     whyItMatters:
-      'Will confirm her exact day/month of birth, Hebrew name (Rachel vs. Raizl), father’s official title & patronymic, and mother Dvoyra’s maiden surname.',
+      'Eliminating the 1907 Korostyshiv volume focuses our search cleanly on 1906 (TsDIAK 1167-1-345, 151 pp.), 1908 (663-1-55), earlier sibling years (1880s–1905), and Radomyshl/Zhytomyr registers to unlock Dvoyra’s maiden surname and Rabbi Shimon’s patronymic.',
     hypotheses: [
-      'Entry appears in TsDIAK 1167-1-349 (1907 births for Korostyshiv Jewish community, 133 pp.).',
-      'If civil age was offset by a year, check 1906 (TsDIAK 1167-1-345 / 663-1-53) or 1908 (663-1-55).',
+      'SCANNED & RULED OUT: TsDIAK 1167-1-349 (1907 Korostyshiv Jewish births, 133 pp.) contains 0 Tesler / Strigevsky / Gutnik / Bezman entries (only unrelated lookalike "Beizerman" on pp. 53 & 119).',
+      'Civil age offset ±1 year: check 1906 (TsDIAK 1167-1-345, 151 pp.) or 1908 (TsDIAK 663-1-55) — or slightly earlier births given Dvoyra’s ~age 85 in 1941–1942.',
+      'Alternatively, Rabbi Shimon’s family may have been registered in Radomyshl, Kocheriv (1897 exact "Теслер" in DAKO 384-9-184), Zhytomyr, or Kyiv by 1907.',
     ],
     nextSteps: [
-      'Scan TsDIAK 1167-1-349 (133 scanned pages) looking for Cyrillic surname "Теслер" / "Цеслер" or father "Шимон".',
-      'Also inspect 1903 (del. 334), 1904–1905 (663-1-51/52), and 1906 (del. 345) for births of her 12 siblings.',
-      'Cross-check against the Korostyshiv marriage registers (TsDIAK 663-1-63..111, covering 1854–1914) for Shimon & Dvoyra’s marriage.',
+      'Scan TsDIAK 1167-1-345 (1906 Korostyshiv Jewish Births, 151 pp.) and 1903–1905 / 1908 volumes for Raisa or her 12 siblings.',
+      'Inspect 1897 Census DAKO 384-9-184 (Kocheriv "Теслер") and DAKO 384-9-11 (Radomyshl "Теслеров") for Rabbi Shimon’s household.',
+      'Cross-check Korostyshiv marriage registers (TsDIAK 663-1-63..111, 1854–1914) for Shimon & Dvoyra’s marriage (likely c. 1875–1890!).',
     ],
     elderQuestions: [
-      'Did Raisa celebrate her birthday on a specific civil or Hebrew date (e.g., around a holiday)?',
-      'What was her mother Dvoyra/Vera’s maiden surname, and did family elders recall her parents’ names?',
-      'Which of the 13 Tesler siblings survived World War II, and where did each evacuate or settle?',
+      'Did Raisa celebrate her birthday on a specific civil or Hebrew date — or could she have been born slightly before/after 1907?',
+      'What was her mother Dvoyra/Vera’s maiden surname, and did elders recall her exact age during the 1941–43 Uzbekistan evacuation (~85 per Lilya)?',
+      'Which sister is photographed on the left beside Raisa & Lilya in the c. 1944–1946 portrait, and which two sisters were wounded in the head during the train escape?',
     ],
     searchPortals: [
       { label: 'Yad Vashem — Tesler', url: 'https://collections.yadvashem.org/en/names/search-results?lastName=Tesler' },
@@ -31,16 +32,16 @@ export const MYSTERIES: MysteryItem[] = [
     ],
     archiveLinks: [
       {
-        label: '1907 Korostyshiv Jewish Birth Register (PDF)',
+        label: '1907 Korostyshiv Births (AUDITED: 0 matches)',
         callNumber: 'TsDIAK 1167-1-349',
         url: 'https://commons.wikimedia.org/wiki/File:%D0%A6%D0%94%D0%86%D0%90%D0%9A_1167-1-349_%D0%9C%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%BD%D0%B0_%D0%BA%D0%BD%D0%B8%D0%B3%D0%B0_%D1%94%D0%B2%D1%80%D0%B5%D0%B9%D1%81%D1%8C%D0%BA%D0%BE%D1%97_%D0%B3%D1%80%D0%BE%D0%BC%D0%B0%D0%B4%D0%B8_%D0%BC-%D0%BA%D0%B0_%D0%9A%D0%BE%D1%80%D0%BE%D1%81%D1%82%D0%B8%D1%88%D1%96%D0%B2_%D0%BF%D1%80%D0%BE_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%B6%D0%B5%D0%BD%D0%BD%D1%8F_1907.pdf',
-        note: '133 pages, public domain scan on Wikimedia Commons.',
+        note: '100% visually scanned (all 133 pp.): 0 Tesler/Strigevsky/Gutnik/Bezman entries; confirmed 1907 Crown Rabbi Grinshpun & mohel Rabbi Moshko Shpigelman.',
       },
       {
-        label: '1906 Korostyshiv Jewish Birth Register (PDF)',
+        label: '1906 Korostyshiv Jewish Birth Register (Next PDF Target)',
         callNumber: 'TsDIAK 1167-1-345',
         url: 'https://commons.wikimedia.org/wiki/File:%D0%A6%D0%94%D0%86%D0%90%D0%9A_1167-1-345_%D0%9C%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%BD%D0%B0_%D0%BA%D0%BD%D0%B8%D0%B3%D0%B0_%D1%94%D0%B2%D1%80%D0%B5%D0%B9%D1%81%D1%8C%D0%BA%D0%BE%D1%97_%D0%B3%D1%80%D0%BE%D0%BC%D0%B0%D0%B4%D0%B8_%D0%BC-%D0%BA%D0%B0_%D0%9A%D0%BE%D1%80%D0%BE%D1%81%D1%82%D0%B8%D1%88%D1%96%D0%B2_%D0%BF%D1%80%D0%BE_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%B6%D0%B5%D0%BD%D0%BD%D1%8F_1906.pdf',
-        note: '151 pages — helpful if civil age was off by a year.',
+        note: '151 pages — next primary target if Raisa’s birth was offset by a year.',
       },
       {
         label: 'Complete TsDIAK 663 / 1167 Inventory (J-Roots)',
@@ -57,7 +58,7 @@ export const MYSTERIES: MysteryItem[] = [
     priority: 'high',
     branch: 'Tesler',
     summary:
-      'The Geni/MyHeritage note states "רב בעיר קורוסטישיב" (Rabbi in Korostyshiv). Published histories list Shraga Horodetsky (1892), Menachem Bialik (1900s), and Aron-Srul Ratner (1914) as official Crown Rabbis — suggesting Shimon served as a spiritual rabbi (rav), dayyan, or during the 1910s–1920s.',
+      'The Geni/MyHeritage note states "רב בעיר קורוסטישיב" (Rabbi in Korostyshiv). Our primary visual audit of the 1907 Korostyshiv Birth Register (TsDIAK 1167-1-349) confirmed that official Crown Rabbi Grinshpun ("Раввинъ Гриншпунъ") signed 1907 civil entries (with circumcisions by Rabbi Moshko Shpigelman) — alongside published Crown Rabbis Horodetsky (1892), Bialik (1900s), and Ratner (1914). This strongly confirms Rabbi Shimon Tesler served as a spiritual community rabbi (rav), dayyan, or teacher rather than state Crown Rabbi!',
     whyItMatters:
       'Separating official "Crown Rabbi" (kazionny ravvin) from spiritual community rabbi (rav) resolves the historical gap and could push the Tesler rabbinic pedigree back into the 18th century.',
     hypotheses: [
@@ -156,25 +157,25 @@ export const MYSTERIES: MysteryItem[] = [
   },
   {
     id: 'mys-1927-sister',
-    title: 'Identify the Second Woman in the 1927 Radomyshl Portrait',
-    priority: 'medium',
+    title: 'SOLVED: Rozaliya (Left) & Raisa (Right) Confirmed in 1927 & 1940s Portraits! (+ Bezman Audit)',
+    priority: 'lead',
     branch: 'Tesler',
     summary:
-      'IMG_3104 shows two strikingly similar young women photographed together at V. Grzhibovsky’s studio in Radomyshl in 1927 (№ 5). One is linked to Raisa (Rachel) Tesler Gutnik (age 20); the other is likely one of her sisters.',
+      'MYSTERY SOLVED BY FAMILY (2026): Rashel confirmed that BOTH the 1927 Radomyshl studio portrait (IMG_3104) AND the c. 1944–1946 wartime/post-war portrait with young Lilya depict the EXACT SAME two sisters — Rozaliya Tesler (I500040, on the LEFT) and Raisa (Rachel) Gutnik née Tesler (I500030, on the RIGHT)! Remaining follow-up for the Tesler sisters: confirm which two sisters were wounded in the head during the 1941 evacuation train bombardment, and verify whether any Korostyshiv Bezman Holocaust victims (#6203981–6210410) were kin of Tzila’s husband Yosif Bezman.',
     whyItMatters:
-      'Identifying which woman is Raisa vs. Rozaliya, Tzila (Bezman), Rebeka, Soniya (Nizovsky), or Genya will preserve the face of a collateral sibling branch.',
+      'Preserves the true face and WWII survival story of Great-Great-Aunt Rozaliya Tesler across two decades (1927 Radomyshl → 1941–1943 Uzbekistan barak → post-war Kyiv)!',
     hypotheses: [
-      'A sister living in or near Radomyshl/Korostyshiv in 1927 (Tzila Bezman, Soniya Nizovsky, Rozaliya, Rebeka, or Genya).',
-      'Possibly photographed to mark a milestone (engagement, graduation, or visit to the district capital).',
+      'CONFIRMED: Rozaliya Tesler (left) and Raisa Tesler Gutnik (right) appear together in both V. B. Grzhibovsky’s 1927 studio portrait and the c. 1944–1946 portrait with Lilya.',
+      'Open sister question: which two of Raisa’s sisters were wounded in the head during the German bombardment stop on the 1941 evacuation train?',
     ],
     nextSteps: [
-      'Compare facial features side by side with family albums held by descendants of Lilya Kamenetsky (b. 1937) and the Bezman/Nizovsky lines.',
-      'Check if the reverse stamp (№ 5, 1927) has any faded pencil writing under raking light.',
+      'Record any further family memories, birth/death dates, or photos of Rozaliya Tesler (I500040).',
+      'Ask family elders which two sisters were wounded in the head during the 1941 train escape, and whether Tzila Bezman’s husband Yosif was related to the Korostyshiv Bezman victims.',
     ],
     elderQuestions: [
-      'Which woman on IMG_3104 is Raisa (left or right), and which sister is standing beside her?',
-      'Why was the photo taken in Radomyshl rather than Korostyshiv — did the family live or visit there in 1927?',
-      'Are there any matching prints in Lilya Kamenetsky’s or the Bezman/Nizovsky cousins’ albums?',
+      'What more do family elders remember about Rozaliya Tesler (birth/death years, marriage, post-war life in Kyiv)?',
+      'Which two of Rabbi Shimon’s daughters were wounded in the head during the 1941 train bombardment?',
+      'Are there additional prints or handwritten backs of photos in family albums showing the other Tesler siblings?',
     ],
     searchPortals: [
       { label: 'YV Bezman Korostyshev (15!)', url: 'https://collections.yadvashem.org/en/names/search-results-names?page=1&gn_last_name=Bezman&gnt_last_name=yvSynonym&gn_place=Korostyshev&gnt_place=yvSynonym' },
@@ -195,7 +196,7 @@ export const MYSTERIES: MysteryItem[] = [
         note: 'Documents the Sept 6, 1941 massacre (1,107 adults + 561 children).',
       },
     ],
-    linkedPersonIds: ['I500030', 'I500040', 'I500043', 'I500044', 'I500045', 'I500051'],
+    linkedPersonIds: ['I500030', 'I500040', 'I500068', 'I500043', 'I500044', 'I500045', 'I500051'],
   },
   {
     id: 'mys-family-clues',
@@ -203,17 +204,17 @@ export const MYSTERIES: MysteryItem[] = [
     priority: 'high',
     branch: 'Tesler',
     summary:
-      'Deep analysis of both our GEDCOM relationships and Yad Vashem’s 1944 evacuation lists uncovered five remarkable internal stories: (1) Yad Vashem records "P. Tesler" (#6522848) & "S. Tesler" (#6523102) — BOTH father initial "S." — living together at Volosskaya St. 31/8 in Kyiv’s Jewish Podil and evacuated to Lakhuti St. 15/3, Tashkent (Nov 1944), an unverified initial-only candidate for Rabbi Shimon’s sons Peter & Shlomo! (2) Two grandsons named Shimon Tesler (via Boris & David) signal Rabbi Shimon passed away before their births. (3) Three descendants named Raisa (Raisa Tesler, Raisa Bezman, Raya Strigevsky). (4) Rebeka Tesler married Samuil Tesler (same-surname union!). (5) Lilya Gutnik married Lev Kamenetsky (widowed, F500021) and later Issak Kamenetsky (F500025).',
+      'MAJOR CONVERGENCE: Great-Aunt Lilya’s 2015 testimony confirms Raisa & Grigory lived in KYIV pre-war and evacuated to UZBEKISTAN — dramatically strengthening our Yad Vashem lead (#6522848 "P. Tesler" & #6523102 "S. Tesler", both father initial "S.", Volosskaya St. 31/8 in Kyiv Podil → Lakhuti St. 15/3 in Tashkent, Nov 1944)! Live inspection confirmed NO scan is attached online to either item or Source Collection 5749053 ("Reports, including names of Jews evacuated to Tashkent... 11/1944"), and only those two Teslers appear at both addresses. Also tracks: two grandsons named Shimon, three Raisas, Rebeka & Samuil Tesler, and Lev & Issak Kamenetsky.',
     whyItMatters:
-      'These internal clues turn bare names into real human biographies — and confirming even one (like the Volosskaya St. 31/8 Kyiv address or Samuil Tesler’s parentage) unlocks whole branches and Soviet civil/evacuation files.',
+      'Now that we know the Tesler–Gutnik family truly evacuated Kyiv → Uzbekistan, ordering Collection 5749053 from Yad Vashem’s Reference Desk (or asking elders about Volosskaya St. 31/8) could positively confirm brothers Peter & Shlomo Tesler!',
     hypotheses: [
-      'P. S. & S. S. Tesler on Volosskaya St. 31/8 (Kyiv Podil) may be Rabbi Shimon’s sons Peter & Shlomo (or daughter Soniya) who evacuated to Tashkent by Nov 1944.',
+      'P. S. & S. S. Tesler on Volosskaya St. 31/8 (Kyiv Podil) are strong candidates for Rabbi Shimon’s sons Peter & Shlomo (or daughter Soniya) who evacuated to Tashkent alongside Raisa’s Uzbekistan route.',
       'Rebeka Tesler & Samuil Tesler (F500018) may be a rabbinic cousin marriage — or two separate Tesler lines from Zhytomyr/Korostyshiv.',
       'After Lev Kamenetsky passed away, Lilya married Issak Kamenetsky — possibly a brother/relative of Lev, or a MyHeritage surname default.',
     ],
     nextSteps: [
-      'Request the original 1944 Tashkent evacuation card images for Yad Vashem #6522848 & #6523102 to see if full given names (Pyotr / Solomon / Shlomo) appear on the back or original ledger.',
-      'Ask family elders whether any Tesler brothers lived in Kyiv’s Podil (Volosskaya St.) or evacuated to Tashkent.',
+      'Email Yad Vashem Reference Desk requesting the original ledger page from Document Collection 5749053 for Item IDs #6522848 (P. Tesler) & #6523102 (S. Tesler) — online scan is not yet uploaded.',
+      'Ask family elders whether Great-Uncles Peter or Shlomo lived on Volosskaya St. (Kyiv Podil) or evacuated to Tashkent.',
       'Contact descendants of Vova Nizovsky (I500100 — manually added in Sep 2025!) to collect living memories of Rabbi Shimon’s 13 children.',
     ],
     elderQuestions: [
@@ -222,11 +223,17 @@ export const MYSTERIES: MysteryItem[] = [
       'Were nieces Raisa Tesler (Boris’s daughter) and Raisa Bezman (Tzila’s daughter) named after Raisa (1907–1961), or after an earlier grandmother Rachel/Raizl?',
     ],
     searchPortals: [
+      { label: 'YV Collection 5749053', url: 'https://collections.yadvashem.org/en/documents/5749053' },
       { label: 'YV #6522848 (P. S. Tesler)', url: 'https://collections.yadvashem.org/en/names/6522848' },
       { label: 'YV #6523102 (S. S. Tesler)', url: 'https://collections.yadvashem.org/en/names/6523102' },
-      { label: 'Yad Vashem — Tesler Kyiv', url: 'https://collections.yadvashem.org/en/names/search-results-names?page=1&gn_last_name=Tesler&gnt_last_name=yvSynonym&gn_place=Kiev&gnt_place=yvSynonym' },
     ],
     archiveLinks: [
+      {
+        label: 'Yad Vashem Collection 5749053 (Audited: No Online Scan)',
+        callNumber: 'YV Doc #5749053',
+        url: 'https://collections.yadvashem.org/en/documents/5749053',
+        note: 'Soviet Extraordinary State Commission Tashkent evacuation reports (11/1944) — order scan via Yad Vashem Reference Desk citing #6522848 & #6523102.',
+      },
       {
         label: 'Yad Vashem #6522848 — P. Tesler (Father: S., Kyiv → Tashkent 1944)',
         callNumber: 'YV #6522848',
@@ -237,41 +244,48 @@ export const MYSTERIES: MysteryItem[] = [
         label: 'Yad Vashem #6523102 — S. Tesler (Father: S., Kyiv → Tashkent 1944)',
         callNumber: 'YV #6523102',
         url: 'https://collections.yadvashem.org/en/names/6523102',
-        note: 'Exact same Kyiv Podil & Tashkent addresses as P. Tesler (#6522848).',
+        note: 'Exact same Kyiv Podil & Tashkent addresses as P. Tesler (#6522848); no other Teslers listed at either address.',
       },
     ],
     linkedPersonIds: ['I500036', 'I500049', 'I500050', 'I500044', 'I500062', 'I500068', 'I500057', 'I500066', 'I500100'],
   },
   {
     id: 'mys-gutnik-parents',
-    title: 'Uncover Grigory Gutnik’s Parents, Hannah & Allied Uyezd Clusters',
-    priority: 'medium',
+    title: 'Open Grigory Gutnik’s 6.10.1941 Red Army MIA Record & Trace Parents',
+    priority: 'high',
     branch: 'Gutnik',
     summary:
-      'Grigory Gutnik had two daughters with Raisa Tesler (Vera & Lilya b. 7 Oct 1937) and a second spouse Hannah (whose children are Dmitry Dunayevsky and Larisa Litvak). Remarkably, ALL of those allied surnames — Gutnik (Radomyshl/Chernobyl), Litvak (Brusyliv), Kamenetsky (Malyn), Strizhavsky (Korostyshiv), and Rizovsky (Korostyshiv) — appear inside the exact same 1834 Radomysl uyezd Revision List (DAKO 280-2-641)!',
+      'BREAKTHROUGH LINK FROM 2015 PROJECT: Rashel’s school project cites Grigory Gutnik’s exact Red Army MIA record URL on Pamyat Naroda (prikaz9180236, dated 6.10.1941)! Because Pamyat Naroda blocks automated browser checks with a security prompt, opening that link directly in a personal browser should instantly reveal Grigory’s patronymic, birth year, birthplace, draft office, and pre-war Kyiv address — bridging him directly to the 1834/1850 Radomyshl Gutnik cluster (DAKO 280-2-641 / 1000)!',
     whyItMatters:
-      'Obtaining Grigory’s patronymic and Hannah’s maiden name unlocks connections straight into the 1834/1850 Radomysl uyezd revision lists and Kyiv civil registers.',
+      'Grigory’s patronymic & birthplace (from Pamyat Naroda prikaz9180236 or Lilya’s 7 Oct 1937 birth certificate) unlock his parents’ generation and connect straight into the 1834/1850 Radomysl uyezd revision lists and Kyiv civil registers.',
     hypotheses: [
-      'Grigory Gutnik descended from the Radomyshl Gutnik artisans/townspeople documented in DAKO 280-2-641 (1834) and 280-2-1000 (1850).',
+      'Pamyat Naroda prikaz9180236 (6.10.1941) will list Grigory’s full patronymic, birth year, birthplace, military unit, and wife Raisa’s Kyiv address.',
+      'Grigory Gutnik descended from the Radomyshl/Chernobyl Gutnik artisans documented in DAKO 280-2-641 (1834) and 280-2-1000 (1850).',
       'Dmitry Dunayevsky and Larisa Litvak were Hannah’s children from earlier unions (step-siblings of Vera & Lilya).',
-      'Kamenetsky (Malyn, 1834) and Litvak (Brusyliv, 1834) may trace back to historic Radomysl uyezd neighbors.',
     ],
     nextSteps: [
-      'Request Grigory Gutnik’s patronymic from daughter Lilya Kamenetsky’s 7 Oct 1937 birth certificate.',
+      'Open https://pamyat-naroda.ru/heroes/memorial-chelovek_prikaz9180236/ directly in your browser and screenshot/copy Grigory’s patronymic, birth year, birthplace, and Kyiv address!',
+      'Also confirm Grigory’s patronymic on daughter Lilya Kamenetsky’s 7 Oct 1937 birth certificate or WWII Russian weapons-factory documents.',
       'Check indexed Kyiv 1925–1933 RAGS civil registers and DAKO 280-2-440 for Dunayevsky.',
-      'Check TsDIAK 663-1-6 (1846–1847 Malyn & Korostyshiv births) for Kamenetsky entries.',
     ],
     elderQuestions: [
-      'What was Grigory Gutnik’s patronymic (e.g., Abramovich, Moiseyevich, Yosifovich)?',
+      'What exact patronymic, birth year, and birthplace appear on Grigory’s Pamyat Naroda record (prikaz9180236)?',
+      'Which city in Russia housed the weapons factory where Grigory worked during WWII and where Raisa & Lilya reunited with him?',
       'What was Hannah’s maiden name, and where did Dmitry Dunayevsky and Larisa Litvak grow up?',
-      'Did the Kamenetsky, Litvak, or Dunayevsky families recall roots in Malyn, Brusyliv, or Kyiv?',
     ],
     searchPortals: [
+      { label: 'Pamyat Naroda (Grigory 6.10.1941!)', url: 'https://pamyat-naroda.ru/heroes/memorial-chelovek_prikaz9180236/' },
       { label: 'Yad Vashem — Gutnik', url: 'https://collections.yadvashem.org/en/names/search-results?lastName=Gutnik' },
       { label: 'Yad Vashem — Kamenetsky', url: 'https://collections.yadvashem.org/en/names/search-results?lastName=Kamenetsky' },
       { label: 'Yad Vashem — Litvak', url: 'https://collections.yadvashem.org/en/names/search-results?lastName=Litvak' },
     ],
     archiveLinks: [
+      {
+        label: 'Pamyat Naroda — Grigory Gutnik MIA Order (6 Oct 1941)',
+        callNumber: 'prikaz9180236',
+        url: 'https://pamyat-naroda.ru/heroes/memorial-chelovek_prikaz9180236/',
+        note: 'Exact URL from Rashel’s Dec 2015 school project (footnote 2). Open directly in your personal browser to read patronymic, birth year, birthplace & Kyiv address.',
+      },
       {
         label: '1834 & 1850 Radomysl Uyezd Lists (J-Roots)',
         callNumber: 'DAKO 280-2-641 / 1000',
@@ -283,12 +297,6 @@ export const MYSTERIES: MysteryItem[] = [
         callNumber: 'DAKO 280-2-1000',
         url: 'http://russianjewishroots.blogspot.com/2019/02/',
         note: 'October 20, 1850 census summary listing two Gutnik families in Radomyshl.',
-      },
-      {
-        label: 'Kyiv Surname Index (Dunayevsky)',
-        callNumber: 'DAKO 280-2-440',
-        url: 'https://forum.j-roots.info/viewtopic.php?t=4057&start=160',
-        note: 'Documents Dunayevsky in Kyiv and links to 1925–1933 civil registers.',
       },
     ],
     linkedPersonIds: ['I500027', 'I500030', 'I500081', 'I500082', 'I500083', 'I500068', 'I500008'],

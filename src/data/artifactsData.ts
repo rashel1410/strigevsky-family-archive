@@ -3,23 +3,64 @@ import { Artifact } from '../types';
 export const ARTIFACTS: Artifact[] = [
   {
     id: 'art-radomyshl-portrait-1927',
-    title: 'Portrait of Two Women — Radomyshl Studio (1927)',
-    subtitle: 'Primary family photograph attached to Raisa (Rachel) Gutnik née Tesler',
+    title: 'Rozaliya & Raisa Tesler — Radomyshl Studio Portrait (1927)',
+    subtitle: 'Confirmed by family: sisters Rozaliya Tesler (left) & Raisa Gutnik née Tesler (right)',
     category: 'Family Photograph',
     yearDisplay: '1927',
     sortYear: 1927,
     image: './media/img_3104.jpg',
     location: 'Radomyshl, Zhytomyr Oblast, Ukraine',
     evidence: 'primary',
-    provenance: 'Imported from Strigevsky Family Tree GEDCOM (MH:P500003 / IMG_3104)',
+    provenance: 'Imported from Strigevsky Family Tree GEDCOM (MH:P500003 / IMG_3104); subjects confirmed by Rashel Strigevsky (2026)',
     citation:
-      'Studio of V. B. Grzhibovsky, Radomyshl (studio documented since 1913 in FotoTikon), negative no. 5, 1927. Family archive photograph digitized via MyHeritage Strigevsky Family Tree.',
+      'Studio of V. B. Grzhibovsky, Radomyshl (studio documented since 1913 in FotoTikon), negative no. 5, 1927. Subjects identified as sisters Rozaliya Tesler (left) and Raisa (Rachel) Tesler Gutnik (right).',
     originalLanguage: 'Visual primary source (reverse stamped in Russian)',
     description:
-      'An original silver-gelatin studio portrait of two young women sharing strong facial resemblance — consistent with sisters — preserved in the family archive and attached to Raisa (Rachel) Gutnik née Tesler (1907–1961), who would have been 20 years old in 1927. Archival research in FotoTikon (Kiev Governorate Photo Studios, 1840–1917) reveals that photographer V. B. Grzhibovsky was one of only two studios operating in Radomyshl in 1913 — meaning this atelier survived WWI, the 1917 Revolution, the 1919 Sokolovsky pogroms, and the 1921 synagogue fire before Raisa sat for negative № 5.',
-    linkedPersonIds: ['I500030', 'I500040', 'I500043', 'I500044', 'I500045', 'I500051'],
-    caveat:
-      'The photograph is linked to Raisa (Rachel) Tesler Gutnik in the family tree, but the exact assignment of left vs. right woman — and which of her five sisters appears beside her — awaits family confirmation.',
+      'An original silver-gelatin studio portrait of sisters Rozaliya Tesler (left, white blouse with black bow) and 20-year-old Raisa (Rachel) Gutnik née Tesler (right, checkered collar) — daughters of Rabbi Shimon Tesler of Korostyshiv! Confirmed by side-by-side comparison with their c. 1944–1946 portrait alongside young Lilya and directly verified by family. Archival research in FotoTikon (Kiev Governorate Photo Studios, 1840–1917) reveals that photographer V. B. Grzhibovsky was one of only two studios operating in Radomyshl in 1913 — meaning this atelier survived WWI, the 1917 Revolution, the 1919 Sokolovsky pogroms, and the 1921 synagogue fire before Rozaliya and Raisa sat for negative № 5.',
+    linkedPersonIds: ['I500030', 'I500040', 'I500036', 'I500037'],
+  },
+  {
+    id: 'art-raisa-lilya-sister-1940s',
+    title: 'Rozaliya Tesler, Lilya Gutnik & Raisa Gutnik (c. 1944–1946)',
+    subtitle: 'Original vintage wartime/post-war portrait — Rozaliya (left), young Lilya (center), Raisa (right)',
+    category: 'Family Photograph',
+    yearDisplay: 'c. 1944–1946',
+    sortYear: 1945,
+    image: './media/raisa_lilya_sister_1940s.jpg',
+    location: 'Kyiv / Uzbekistan WWII Evacuation Era',
+    evidence: 'primary',
+    provenance: 'Family archive photograph from Rashel Strigevsky’s Dec 1, 2015 oral history interview with Great-Aunt Lilya Kamenetsky; sister on left confirmed by Rashel as Rozaliya Tesler',
+    citation:
+      'Rashel Strigevsky & Valeria Khotulov, "סיפור בריחה של סבתא רבתא" (Great-Grandmother’s Escape Story — oral history interview with Lilya Kamenetsky, 1 Dec 2015), p. 6, footnote 4.',
+    originalLanguage: 'Hebrew caption by Rashel Strigevsky (from Great-Aunt Lilya)',
+    transcription: 'מימין זו ראיסה גוטניק, באמצע זו בתה ליליה ומשמאל זו אחותה',
+    translation: 'On the right is Raisa Gutnik, in the middle is her daughter Lilya, and on the left is her sister [Rozaliya Tesler].',
+    description:
+      'A priceless vintage black-and-white family portrait uniting three survivors of the 1941–1943 Kyiv → Uzbekistan evacuation: sisters Rozaliya Tesler (left, dark striped collar) and Raisa (Rachel) Gutnik née Tesler (right, light knit sweater), framing Raisa’s young daughter Lilya Gutnik (center, white hair bow, aged ~7–9). Remarkably, Rozaliya and Raisa are the very same two sisters photographed together 17–19 years earlier in 1927 at V. B. Grzhibovsky’s studio in Radomyshl (IMG_3104) — standing in the exact same left/right positions across two generations of survival!',
+    linkedPersonIds: ['I500030', 'I500040', 'I500068', 'I500037', 'I500027'],
+  },
+  {
+    id: 'art-lilya-testimony-2015',
+    title: 'Great-Grandmother’s Escape Story — Oral History Testimony PDF (2015)',
+    subtitle: 'Full 7-page Hebrew heritage project interviewing eyewitness Great-Aunt Lilya Kamenetsky',
+    category: 'Archival Document',
+    yearDisplay: '1 Dec 2015',
+    sortYear: 2015,
+    image: './media/raisa_testimony_2015_cover.jpg',
+    location: 'Israel (Documenting Kyiv → Uzbekistan, 1941–1946)',
+    evidence: 'primary',
+    provenance: 'Written by Rashel Strigevsky & Valeria Khotulov (1 Dec 2015) based on an interview with Great-Aunt Lilya Kamenetsky (née Gutnik, b. 7 Oct 1937)',
+    citation:
+      'Rashel Strigevsky & Valeria Khotulov, "סיפור בריחה של סבתא רבתא" (Great-Grandmother’s Escape Story, 7 pp., 1 Dec 2015), interviewing eyewitness Lilya Kamenetsky; includes original 1940s portrait and Red Army MIA citation (Pamyat Naroda prikaz9180236, 6.10.1941).',
+    sourceUrl: './docs/raisa_gutnik_escape_testimony_2015.pdf',
+    originalLanguage: 'Hebrew (Original 7-page PDF available via link below)',
+    transcription:
+      'סיפור בריחה של סבתא רבתא — מגישות: ראשל סטריז׳בסקי וולריה חוטולוב (1.12.2015).\nמבוסס על ראיון עם דודה-רבא ליליה קמנצקי (לבית גוטניק): בריחת ראיסה גוטניק, אחותה, אמה בת ה-85 (דבורה) וליליה בת ה-4.5 מקייב לאוזבקיסטן בקרונות בקר; פציעת שתי אחיות מירי; הודעת היעדרותו של גריגורי (6.10.1941); החיים בבאראק; השיבה לקייב, נעלי הסדינים והאיחוד המופלא ברוסיה.',
+    translation:
+      'Full 7-page Hebrew oral history testimony (click "Open Primary Source" to read or download the complete PDF).\n\nKey Eyewitness Chronicle: Before WWII, Raisa & Grigory Gutnik lived in Kyiv (Raisa worked at a building-tools factory). Grigory was drafted into the Red Army and reported Missing in Action on 6 Oct 1941 (Pamyat Naroda prikaz9180236). Raisa, her sister, her ~85-year-old mother Dvoyra Tesler, and 4.5-year-old Lilya were evacuated by Red Army cattle cars (~100 per wagon) to Uzbekistan; relatives who stayed were betrayed and shot in the forest, and two of Raisa’s sisters were wounded in the head during a German bombardment stop. In a windowless Uzbekistan barak they survived on oilcake (zhmykh), turnips, and meager bread coupons while Raisa worked day & night cleaning a hostel and doing accounting — refusing a wealthy Polish suitor out of faith Grigory was alive. Returning to liberated Kyiv (after Nov 6, 1943) to find their house destroyed, 15 relatives shared 2 factory rooms (Raisa & Lilya slept under a table; Raisa sewed white shoes from old bedsheets for Lilya to attend school). Years later, a family friend revealed Grigory was alive at a Russian weapons factory — and a year later Raisa & Lilya traveled to him and reunited!',
+    description:
+      'Complete 7-page primary family oral-history document preserved directly inside this archive! Recorded by Rashel Strigevsky on December 1, 2015 from her interview with Great-Aunt Lilya Kamenetsky (sister of Grandmother Vera), this manuscript transforms Raisa (Rachel) Gutnik née Tesler’s life from a bare set of dates into one of the most moving survival stories in the entire family tree. Click the source button below to open or download the full original Hebrew PDF.',
+    linkedPersonIds: ['I500003', 'I500030', 'I500068', 'I500027', 'I500037', 'I500008'],
   },
   {
     id: 'art-radomyshl-stamp-1927',
