@@ -4,6 +4,7 @@ import { ARTIFACTS } from '../data/artifactsData';
 import { PLACES } from '../data/atlasData';
 import { PEOPLE } from '../data/familyData';
 import { MYSTERIES } from '../data/mysteriesData';
+import { useLang } from '../i18n/LanguageContext';
 
 interface ResultItem {
   id: string;
@@ -28,6 +29,7 @@ export const SearchModal: React.FC<Props> = ({
   onSelectArtifact,
   onNavigateTab,
 }) => {
+  const { ui, localizePerson, localizeArtifact, localizePlace, localizeMystery, branchLabel } = useLang();
   const [query, setQuery] = useState('');
   const [idx, setIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -44,8 +46,19 @@ export const SearchModal: React.FC<Props> = ({
     const q = query.trim().toLowerCase();
     const out: ResultItem[] = [];
 
-    for (const p of PEOPLE) {
-      const hay = [p.name, p.maidenName, p.cyrillicName, p.hebrewName, p.branch, p.occupation, p.id]
+    for (const rawP of PEOPLE) {
+      const p = localizePerson(rawP);
+      const hay = [
+        rawP.name,
+        p.name,
+        rawP.maidenName,
+        rawP.cyrillicName,
+        rawP.hebrewName,
+        rawP.branch,
+        branchLabel(rawP.branch),
+        p.occupation,
+        rawP.id,
+      ]
         .filter(Boolean)
         .join(' ')
         .toLowerCase();
@@ -54,7 +67,7 @@ export const SearchModal: React.FC<Props> = ({
           id: `p-${p.id}`,
           group: 'People',
           title: p.name,
-          subtitle: `${p.branch}${p.occupation ? ` · ${p.occupation}` : ''}${p.birthYear ? ` · b. ${p.birthYear}` : ''}`,
+          subtitle: `${branchLabel(p.branch)}${p.occupation ? ` · ${p.occupation}` : ''}${p.birthYear ? ` · ${ui.fanView.bornShort} ${p.birthYear}` : ''}`,
           action: () => {
             onSelectPerson(p.id);
             onClose();
@@ -64,13 +77,14 @@ export const SearchModal: React.FC<Props> = ({
       if (out.length >= 14 && q) break;
     }
 
-    for (const a of ARTIFACTS) {
-      if (!q || `${a.title} ${a.location} ${a.transcription || ''}`.toLowerCase().includes(q)) {
+    for (const rawA of ARTIFACTS) {
+      const a = localizeArtifact(rawA);
+      if (!q || `${rawA.title} ${a.title} ${rawA.location} ${a.location} ${a.transcription || ''}`.toLowerCase().includes(q)) {
         out.push({
           id: `a-${a.id}`,
           group: 'Artifacts',
           title: a.title,
-          subtitle: `${a.category} · ${a.yearDisplay}`,
+          subtitle: `${ui.gallery.categories[a.category]} · ${a.yearDisplay}`,
           action: () => {
             onNavigateTab('gallery');
             onSelectArtifact(a.id);
@@ -80,8 +94,9 @@ export const SearchModal: React.FC<Props> = ({
       }
     }
 
-    for (const pl of PLACES) {
-      if (!q || `${pl.name} ${pl.nativeNames} ${pl.summary}`.toLowerCase().includes(q)) {
+    for (const rawPl of PLACES) {
+      const pl = localizePlace(rawPl);
+      if (!q || `${rawPl.name} ${pl.name} ${pl.nativeNames} ${pl.summary}`.toLowerCase().includes(q)) {
         out.push({
           id: `pl-${pl.id}`,
           group: 'Places',
@@ -95,13 +110,14 @@ export const SearchModal: React.FC<Props> = ({
       }
     }
 
-    for (const m of MYSTERIES) {
-      if (!q || `${m.title} ${m.branch} ${m.summary}`.toLowerCase().includes(q)) {
+    for (const rawM of MYSTERIES) {
+      const m = localizeMystery(rawM);
+      if (!q || `${rawM.title} ${m.title} ${m.branch} ${branchLabel(m.branch)} ${m.summary}`.toLowerCase().includes(q)) {
         out.push({
           id: `m-${m.id}`,
           group: 'Mysteries',
           title: m.title,
-          subtitle: `${m.branch} · ${m.priority} priority`,
+          subtitle: `${branchLabel(m.branch)} · ${ui.mysteries.priorityBadge[m.priority]}`,
           action: () => {
             onNavigateTab('mysteries');
             onClose();
@@ -111,7 +127,7 @@ export const SearchModal: React.FC<Props> = ({
     }
 
     return q ? out.slice(0, 20) : out.slice(0, 12);
-  }, [query, onSelectPerson, onSelectArtifact, onNavigateTab, onClose]);
+  }, [query, onSelectPerson, onSelectArtifact, onNavigateTab, onClose, ui, localizePerson, localizeArtifact, localizePlace, localizeMystery, branchLabel]);
 
   useEffect(() => {
     setIdx(0);
@@ -124,13 +140,13 @@ export const SearchModal: React.FC<Props> = ({
 
   return (
     <div className="cmd-backdrop" onClick={onClose}>
-      <div className="cmd-panel" onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Search family archive">
+      <div className="cmd-panel" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={ui.searchBtn}>
         <div className="cmd-input-row">
           <Search size={17} color="var(--ink-muted)" />
           <input
             ref={inputRef}
             className="cmd-input"
-            placeholder="Search people (English, Cyrillic, Hebrew), artifacts, places, mysteries…"
+            placeholder={ui.searchPlaceholder}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
@@ -152,7 +168,7 @@ export const SearchModal: React.FC<Props> = ({
         <div className="cmd-list">
           {results.length === 0 ? (
             <div style={{ padding: 24, textAlign: 'center', color: 'var(--ink-muted)', fontSize: 13 }}>
-              No matching records for &ldquo;{query}&rdquo;.
+              {ui.noSearchResults(query)}
             </div>
           ) : (
             results.map((r, i) => (
@@ -171,7 +187,7 @@ export const SearchModal: React.FC<Props> = ({
                     <div style={{ fontSize: 11.5, color: 'var(--ink-muted)' }}>{r.subtitle}</div>
                   </div>
                 </div>
-                <span className="rel-role">{r.group}</span>
+                <span className="rel-role">{ui.searchGroups[r.group]}</span>
               </button>
             ))
           )}

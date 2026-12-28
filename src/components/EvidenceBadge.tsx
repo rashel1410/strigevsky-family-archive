@@ -1,18 +1,13 @@
 import React from 'react';
+import { useLang } from '../i18n/LanguageContext';
 import { EvidenceLevel } from '../types';
 
-const LABELS: Record<EvidenceLevel, string> = {
-  primary: 'Primary Record',
-  secondary: 'Secondary / Geni',
-  family: 'Family Memory',
-  hypothesis: 'Hypothesis',
-};
-
 export const EvidenceBadge: React.FC<{ level: EvidenceLevel; compact?: boolean }> = ({ level, compact }) => {
+  const { ui } = useLang();
   return (
-    <span className={`badge badge-${level}`} title={LABELS[level]}>
+    <span className={`badge badge-${level}`} title={ui.evidenceFull[level]}>
       <span className="badge-dot" />
-      {compact ? (level === 'primary' ? 'Primary' : level === 'secondary' ? 'Geni' : level === 'family' ? 'Family' : 'Lead') : LABELS[level]}
+      {compact ? ui.evidenceCompact[level] : ui.evidenceFull[level]}
     </span>
   );
 };

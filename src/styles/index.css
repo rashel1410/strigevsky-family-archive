@@ -1912,3 +1912,151 @@ a:hover {
   padding: 9px 12px;
 }
 
+/* ===== Language Switcher ===== */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+}
+
+.lang-btn {
+  border: 0;
+  background: transparent;
+  padding: 4px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+  transition: all var(--transition);
+}
+
+.lang-btn:hover {
+  color: var(--ink);
+}
+
+.lang-btn.active {
+  background: var(--surface-elevated);
+  color: var(--brass);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ===== Hebrew (RTL) Typography & Layout ===== */
+html[dir='rtl'] {
+  --font-serif: 'Frank Ruhl Libre', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Heebo', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+[dir='rtl'] .brand,
+[dir='rtl'] .person-node,
+[dir='rtl'] .rel-link,
+[dir='rtl'] .cmd-item,
+[dir='rtl'] .matrix-toggle,
+[dir='rtl'] .artifact-card {
+  text-align: right;
+}
+
+[dir='rtl'] .stat-item {
+  border-left: 0;
+  padding-left: 0;
+  border-right: 1px solid var(--border-strong);
+  padding-right: 14px;
+}
+
+[dir='rtl'] .elder-questions-box {
+  border-left: 1px solid color-mix(in srgb, var(--brass) 30%, transparent);
+  border-right: 3px solid var(--brass);
+}
+
+[dir='rtl'] .drawer-panel {
+  right: auto;
+  left: 0;
+  border-left: 0;
+  border-right: 1px solid var(--border-strong);
+  animation: slideInLeft 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); opacity: 0.7; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+[dir='rtl'] .timeline-wrap {
+  padding-left: 0;
+  padding-right: 112px;
+}
+
+[dir='rtl'] .timeline-wrap::before {
+  left: auto;
+  right: 94px;
+}
+
+[dir='rtl'] .tl-item {
+  padding: 0 24px 22px 0;
+}
+
+[dir='rtl'] .tl-year {
+  left: auto;
+  right: -112px;
+  text-align: left;
+}
+
+[dir='rtl'] .tl-dot {
+  left: auto;
+  right: -23px;
+}
+
+[dir='rtl'] .tl-card:hover {
+  transform: translateX(-3px);
+}
+
+[dir='rtl'] .dir-table th,
+[dir='rtl'] .dir-table td {
+  text-align: right;
+}
+
+[dir='rtl'] .dir-input-icon {
+  left: auto;
+  right: 12px;
+}
+
+[dir='rtl'] .dir-input {
+  padding-left: 12px;
+  padding-right: 36px;
+}
+
+[dir='rtl'] .canvas-viewport,
+[dir='rtl'] .leaflet-container {
+  direction: ltr;
+}
+
+[dir='rtl'] .person-node {
+  direction: rtl;
+}
+
+[dir='rtl'] .drawer-body ul,
+[dir='rtl'] .mystery-card ul {
+  padding-left: 0 !important;
+  padding-right: 18px;
+}
+
+@media (max-width: 780px) {
+  [dir='rtl'] .timeline-wrap {
+    padding-right: 26px;
+  }
+  [dir='rtl'] .timeline-wrap::before {
+    right: 6px;
+  }
+  [dir='rtl'] .tl-year {
+    text-align: right;
+  }
+  [dir='rtl'] .tl-dot {
+    right: -25px;
+  }
+}
+
+

@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { Minus, Plus, RotateCcw } from 'lucide-react';
 import { buildAhnentafel, PEOPLE_MAP, ROOT_ID } from '../data/familyData';
+import { useLang } from '../i18n/LanguageContext';
 import { Person } from '../types';
 
 interface Props {
@@ -9,17 +10,8 @@ interface Props {
   onOpenMysteries: () => void;
 }
 
-const ARCHIVE_HINT = (ahn: number): string => {
-  // Determine which quadrant the ancestor slot falls in (for Gens 6–8 research targets)
-  let x = ahn;
-  while (x >= 16) x = Math.floor(x / 2);
-  if (x === 8 || x === 9) return 'Target: Demchenko church/civil';
-  if (x === 10 || x === 11) return 'Target: Pismenko records';
-  if (x === 12 || x === 13) return 'Target: DAKO 280-2-641 / Badun';
-  return 'Target: TsDIAK 1167 / DAKO 280';
-};
-
 export const PedigreeView: React.FC<Props> = ({ focusId, onSelectPerson, onOpenMysteries }) => {
+  const { ui, displayPersonName, branchLabel } = useLang();
   const [generations, setGenerations] = useState<number>(6);
   const [zoom, setZoom] = useState<number>(0.85);
   const [pan, setPan] = useState({ x: 20, y: 20 });
@@ -27,6 +19,15 @@ export const PedigreeView: React.FC<Props> = ({ focusId, onSelectPerson, onOpenM
 
   const root = PEOPLE_MAP[focusId] || PEOPLE_MAP[ROOT_ID];
   const ahn = useMemo(() => buildAhnentafel(root.id, generations), [root.id, generations]);
+
+  const archiveHint = (idx: number): string => {
+    let x = idx;
+    while (x >= 16) x = Math.floor(x / 2);
+    if (x === 8 || x === 9) return ui.pedigreeView.hints.demchenko;
+    if (x === 10 || x === 11) return ui.pedigreeView.hints.pismenko;
+    if (x === 12 || x === 13) return ui.pedigreeView.hints.strigevsky;
+    return ui.pedigreeView.hints.tesler;
+  };
 
   const colWidth = 224;
   const colGap = 42;
@@ -81,12 +82,12 @@ export const PedigreeView: React.FC<Props> = ({ focusId, onSelectPerson, onOpenM
                 setPan({ x: 8, y: 10 });
               }}
             >
-              {g} Generations
+              {ui.pedigreeView.generations(g)}
             </button>
           ))}
         </div>
         <div style={{ fontSize: 12, color: 'var(--ink-muted)' }}>
-          Known ancestors: <strong style={{ color: 'var(--ink)' }}>{ahn.size}</strong> · Dashed slots indicate unresearched lines pointing to target Ukrainian archives
+          {ui.pedigreeView.knownAncestors} <strong style={{ color: 'var(--ink)' }}>{ahn.size}</strong> · {ui.pedigreeView.dashedHint}
         </div>
       </div>
 
@@ -112,7 +113,6 @@ export const PedigreeView: React.FC<Props> = ({ focusId, onSelectPerson, onOpenM
             }}
           >
             <svg width={totalW} height={totalH} className="pedigree-svg">
-              {/* Connectors */}
               {nodes.map((n) => {
                 const f = nodeByIdx.get(n.index * 2);
                 const m = nodeByIdx.get(n.index * 2 + 1);
@@ -141,7 +141,6 @@ export const PedigreeView: React.FC<Props> = ({ focusId, onSelectPerson, onOpenM
                 );
               })}
 
-              {/* Generation Headers */}
               {Array.from({ length: generations }).map((_, idx) => (
                 <text
                   key={`gh-${idx}`}
@@ -153,11 +152,10 @@ export const PedigreeView: React.FC<Props> = ({ focusId, onSelectPerson, onOpenM
                   fontFamily="var(--font-mono)"
                   letterSpacing="0.12em"
                 >
-                  {`GEN ${idx + 1}`}
+                  {ui.pedigreeView.genShort(idx + 1)}
                 </text>
               ))}
 
-              {/* Nodes */}
               {nodes.map((n) => {
                 const p = n.person;
                 const parentExists = Boolean(nodeByIdx.get(Math.floor(n.index / 2))?.person);
@@ -175,14 +173,8 @@ export const PedigreeView: React.FC<Props> = ({ focusId, onSelectPerson, onOpenM
                     >
                       <rect x={n.x} y={boxY} width={colWidth} height={n.h} rx={compact ? 4 : 8} className="ped-node-empty" />
                       {!compact && (
-                        <text
-                          x={n.x + 10}
-                          y={n.y + 3}
-                          fontSize={10.5}
-                          fill="var(--ink-muted)"
-                          fontFamily="var(--font-sans)"
-                        >
-                          {ARCHIVE_HINT(n.index)}
+                        <text x={n.x + 10} y={n.y + 3} fontSize={10.5} fill="var(--ink-muted)" fontFamily="var(--font-sans)">
+                          {archiveHint(n.index)}
                         </text>
                       )}
                     </g>
@@ -190,11 +182,8 @@ export const PedigreeView: React.FC<Props> = ({ focusId, onSelectPerson, onOpenM
                 }
 
                 const strokeColor =
-                  p.evidence === 'primary'
-                    ? 'var(--sage)'
-                    : p.evidence === 'secondary'
-                      ? 'var(--slate)'
-                      : 'var(--ochre)';
+                  p.evidence === 'primary' ? 'var(--sage)' : p.evidence === 'secondary' ? 'var(--slate)' : 'var(--ochre)';
+                const dName = displayPersonName(p);
 
                 return (
                   <g key={`node-${n.index}`} className="ped-node-group" onClick={() => onSelectPerson(p.id)}>
@@ -208,19 +197,13 @@ export const PedigreeView: React.FC<Props> = ({ focusId, onSelectPerson, onOpenM
                       fill="var(--ink)"
                       fontFamily="var(--font-serif)"
                     >
-                      {p.name.length > 26 ? `${p.name.slice(0, 24)}…` : p.name}
+                      {dName.length > 26 ? `${dName.slice(0, 24)}…` : dName}
                     </text>
                     {!compact && (
-                      <text
-                        x={n.x + 12}
-                        y={n.y + 13}
-                        fontSize={10.2}
-                        fill="var(--ink-muted)"
-                        fontFamily="var(--font-sans)"
-                      >
+                      <text x={n.x + 12} y={n.y + 13} fontSize={10.2} fill="var(--ink-muted)" fontFamily="var(--font-sans)">
                         {[
-                          p.birthYear || p.deathYear ? `${p.birthYear || '?'}–${p.deathYear || ''}` : p.branch,
-                          p.occupation ? 'Rabbi' : '',
+                          p.birthYear || p.deathYear ? `${p.birthYear || '?'}–${p.deathYear || ''}` : branchLabel(p.branch),
+                          p.occupation ? ui.familyView.rabbiTag.replace('· ', '') : '',
                         ]
                           .filter(Boolean)
                           .join(' · ')}

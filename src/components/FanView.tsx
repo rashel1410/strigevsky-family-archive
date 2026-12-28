@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { buildAhnentafel, PEOPLE_MAP, ROOT_ID } from '../data/familyData';
+import { useLang } from '../i18n/LanguageContext';
 import { Person } from '../types';
 import { EvidenceBadge } from './EvidenceBadge';
 
@@ -36,12 +37,14 @@ function curvedTextArc(cx: number, cy: number, r: number, startAngle: number, en
 }
 
 export const FanView: React.FC<Props> = ({ focusId, onSelectPerson }) => {
+  const { ui, localizePerson, dir } = useLang();
   const [maxGen, setMaxGen] = useState(6);
   const [spanMode, setSpanMode] = useState<'semi' | 'three-quarter'>('semi');
   const [hovered, setHovered] = useState<Person | null>(null);
 
-  const root = PEOPLE_MAP[focusId] || PEOPLE_MAP[ROOT_ID];
-  const ahn = useMemo(() => buildAhnentafel(root.id, maxGen), [root.id, maxGen]);
+  const rawRoot = PEOPLE_MAP[focusId] || PEOPLE_MAP[ROOT_ID];
+  const root = localizePerson(rawRoot);
+  const ahn = useMemo(() => buildAhnentafel(rawRoot.id, maxGen), [rawRoot.id, maxGen]);
 
   const size = 840;
   const cx = size / 2;
@@ -73,7 +76,8 @@ export const FanView: React.FC<Props> = ({ focusId, onSelectPerson }) => {
         const index = count + k;
         const a0 = startTotal + k * step;
         const a1 = a0 + step;
-        const p = ahn.get(index) || null;
+        const rawP = ahn.get(index) || null;
+        const p = rawP ? localizePerson(rawP) : null;
         let fill = 'var(--bg-subtle)';
         if (p) {
           if (p.evidence === 'primary') fill = 'color-mix(in srgb, var(--sage) 28%, var(--surface))';
@@ -84,7 +88,7 @@ export const FanView: React.FC<Props> = ({ focusId, onSelectPerson }) => {
       }
     }
     return out;
-  }, [ahn, maxGen, ringStep, spanDeg, startTotal]);
+  }, [ahn, maxGen, ringStep, spanDeg, startTotal, localizePerson]);
 
   const active = hovered || root;
 
@@ -94,25 +98,25 @@ export const FanView: React.FC<Props> = ({ focusId, onSelectPerson }) => {
         <div className="segmented">
           {[5, 6, 7, 8].map((g) => (
             <button key={g} className={`seg-btn ${maxGen === g ? 'active' : ''}`} onClick={() => setMaxGen(g)}>
-              {g} Rings
+              {ui.fanView.rings(g)}
             </button>
           ))}
         </div>
         <div className="segmented">
           <button className={`seg-btn ${spanMode === 'semi' ? 'active' : ''}`} onClick={() => setSpanMode('semi')}>
-            180° Fan
+            {ui.fanView.fan180}
           </button>
           <button
             className={`seg-btn ${spanMode === 'three-quarter' ? 'active' : ''}`}
             onClick={() => setSpanMode('three-quarter')}
           >
-            250° Arc
+            {ui.fanView.arc250}
           </button>
         </div>
       </div>
 
       <div className="fan-wrapper">
-        <div className="fan-canvas-card">
+        <div className="fan-canvas-card" dir="ltr">
           <svg
             viewBox={`0 0 ${size} ${spanMode === 'semi' ? 590 : 640}`}
             style={{ width: '100%', maxWidth: 880, height: 'auto' }}
@@ -134,7 +138,6 @@ export const FanView: React.FC<Props> = ({ focusId, onSelectPerson }) => {
               })}
             </defs>
 
-            {/* Wedges */}
             {wedges.map((w) => (
               <path
                 key={`w-${w.index}`}
@@ -150,16 +153,13 @@ export const FanView: React.FC<Props> = ({ focusId, onSelectPerson }) => {
               />
             ))}
 
-            {/* Curved labels on inner rings (Gens 2–4) */}
             {wedges.map((w) => {
               if (!w.person || w.gen > 4) return null;
               const shortFirst = w.person.givenName.replace(/\s*\(.*?\)/g, '').trim();
               const label =
                 w.gen === 2
                   ? `${shortFirst} ${w.person.surname}`
-                  : w.gen === 3
-                    ? `${shortFirst} ${w.person.maidenName || w.person.surname}`
-                    : `${shortFirst} ${w.person.maidenName || w.person.surname}`;
+                  : `${shortFirst} ${w.person.maidenName || w.person.surname}`;
               const maxChars = w.gen === 4 ? 15 : 22;
               const short = label.length > maxChars ? `${label.slice(0, maxChars - 1)}…` : label;
               return (
@@ -178,7 +178,6 @@ export const FanView: React.FC<Props> = ({ focusId, onSelectPerson }) => {
               );
             })}
 
-            {/* Radial labels on outer rings (Gen 5+) */}
             {wedges.map((w) => {
               if (!w.person || w.gen <= 4 || w.a1 - w.a0 < 4) return null;
               const mid = (w.a0 + w.a1) / 2;
@@ -205,7 +204,6 @@ export const FanView: React.FC<Props> = ({ focusId, onSelectPerson }) => {
               );
             })}
 
-            {/* Center Root Circle */}
             <circle
               cx={cx}
               cy={cy}
@@ -216,72 +214,30 @@ export const FanView: React.FC<Props> = ({ focusId, onSelectPerson }) => {
               style={{ cursor: 'pointer' }}
               onClick={() => onSelectPerson(root.id)}
             />
-            <text
-              x={cx}
-              y={cy - 12}
-              textAnchor="middle"
-              fontFamily="var(--font-serif)"
-              fontSize={16}
-              fontWeight={600}
-              fill="var(--ink)"
-              pointerEvents="none"
-            >
+            <text x={cx} y={cy - 12} textAnchor="middle" fontFamily="var(--font-serif)" fontSize={16} fontWeight={600} fill="var(--ink)" pointerEvents="none">
               {root.givenName}
             </text>
-            <text
-              x={cx}
-              y={cy + 8}
-              textAnchor="middle"
-              fontFamily="var(--font-serif)"
-              fontSize={13.5}
-              fill="var(--ink-secondary)"
-              pointerEvents="none"
-            >
+            <text x={cx} y={cy + 8} textAnchor="middle" fontFamily="var(--font-serif)" fontSize={13.5} fill="var(--ink-secondary)" pointerEvents="none">
               {root.surname}
             </text>
             {root.birthYear && (
-              <text
-                x={cx}
-                y={cy + 26}
-                textAnchor="middle"
-                fontFamily="var(--font-mono)"
-                fontSize={10}
-                fill="var(--brass)"
-                pointerEvents="none"
-              >
-                b. {root.birthYear}
+              <text x={cx} y={cy + 26} textAnchor="middle" fontFamily="var(--font-mono)" fontSize={10} fill="var(--brass)" pointerEvents="none">
+                {ui.fanView.bornShort} {root.birthYear}
               </text>
             )}
 
-            {/* Side Labels */}
-            <text
-              x={cx - 210}
-              y={cy + innerR + 28}
-              textAnchor="middle"
-              fontFamily="var(--font-mono)"
-              fontSize={10}
-              letterSpacing="0.12em"
-              fill="var(--ink-muted)"
-            >
-              ← PATERNAL (DEMCHENKO / PISMENKO)
+            <text x={cx - 210} y={cy + innerR + 28} textAnchor="middle" fontFamily="var(--font-mono)" fontSize={10} letterSpacing="0.06em" fill="var(--ink-muted)">
+              {ui.fanView.paternalArc}
             </text>
-            <text
-              x={cx + 210}
-              y={cy + innerR + 28}
-              textAnchor="middle"
-              fontFamily="var(--font-mono)"
-              fontSize={10}
-              letterSpacing="0.12em"
-              fill="var(--ink-muted)"
-            >
-              MATERNAL (STRIGEVSKY / TESLER) →
+            <text x={cx + 210} y={cy + innerR + 28} textAnchor="middle" fontFamily="var(--font-mono)" fontSize={10} letterSpacing="0.06em" fill="var(--ink-muted)">
+              {ui.fanView.maternalArc}
             </text>
           </svg>
         </div>
 
         <aside className="fan-side-panel">
           <div className="intro-eyebrow" style={{ marginBottom: 4 }}>
-            {hovered ? 'Inspecting Ancestor' : 'Root Person'}
+            {hovered ? ui.fanView.inspectingAncestor : ui.fanView.rootPerson}
           </div>
           <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: 25, margin: '0 0 6px', lineHeight: 1.15 }}>
             {active.name}
@@ -289,36 +245,36 @@ export const FanView: React.FC<Props> = ({ focusId, onSelectPerson }) => {
           <div style={{ marginBottom: 12 }}>
             <EvidenceBadge level={active.evidence} />
           </div>
-          {active.cyrillicName && (
+          {active.cyrillicName && active.cyrillicName !== active.name && (
             <div style={{ fontSize: 12.5, color: 'var(--ink-muted)', marginBottom: 2 }}>{active.cyrillicName}</div>
           )}
-          {active.hebrewName && (
-            <div style={{ fontSize: 12.5, color: 'var(--ink-muted)', direction: 'rtl', textAlign: 'left', marginBottom: 8 }}>
+          {active.hebrewName && active.hebrewName !== active.name && (
+            <div style={{ fontSize: 12.5, color: 'var(--ink-muted)', direction: 'rtl', textAlign: dir === 'rtl' ? 'right' : 'left', marginBottom: 8 }}>
               {active.hebrewName}
             </div>
           )}
           <p style={{ fontSize: 13, color: 'var(--ink-secondary)', margin: '8px 0 14px' }}>{active.story}</p>
           <button className="btn-primary" onClick={() => onSelectPerson(active.id)}>
-            Open Full Dossier
+            {ui.fanView.openDossier}
           </button>
 
           <div style={{ marginTop: 22, paddingTop: 14, borderTop: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <div className="intro-eyebrow" style={{ margin: 0 }}>Fan Legend</div>
+            <div className="intro-eyebrow" style={{ margin: 0 }}>{ui.fanView.fanLegend}</div>
             <div className="legend-item" style={{ fontSize: 12 }}>
               <span className="legend-swatch" style={{ background: 'var(--sage)' }} />
-              Primary record / photo verified
+              {ui.fanView.legendPrimary}
             </div>
             <div className="legend-item" style={{ fontSize: 12 }}>
               <span className="legend-swatch" style={{ background: 'var(--slate)' }} />
-              Geni World Family Tree / secondary
+              {ui.fanView.legendSecondary}
             </div>
             <div className="legend-item" style={{ fontSize: 12 }}>
               <span className="legend-swatch" style={{ background: 'var(--ochre)' }} />
-              Family memory (awaiting vital scan)
+              {ui.fanView.legendFamily}
             </div>
             <div className="legend-item" style={{ fontSize: 12 }}>
               <span className="legend-swatch" style={{ background: 'var(--border-strong)' }} />
-              Open ancestral research slot
+              {ui.fanView.legendOpen}
             </div>
           </div>
         </aside>

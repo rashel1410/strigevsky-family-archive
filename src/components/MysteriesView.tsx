@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Circle, ExternalLink } from 'lucide-react';
 import { PEOPLE_MAP } from '../data/familyData';
 import { MYSTERIES } from '../data/mysteriesData';
+import { useLang } from '../i18n/LanguageContext';
 
 interface Props {
   onSelectPerson: (id: string) => void;
@@ -10,6 +11,7 @@ interface Props {
 const STORAGE_KEY = 'strigevsky_resolved_mysteries_v1';
 
 export const MysteriesView: React.FC<Props> = ({ onSelectPerson }) => {
+  const { ui, localizeMystery, displayPersonName, branchLabel } = useLang();
   const [resolved, setResolved] = useState<string[]>(() => {
     try {
       return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
@@ -31,7 +33,7 @@ export const MysteriesView: React.FC<Props> = ({ onSelectPerson }) => {
     setResolved((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
   };
 
-  const items = MYSTERIES.filter((m) => priorityFilter === 'all' || m.priority === priorityFilter);
+  const items = MYSTERIES.filter((m) => priorityFilter === 'all' || m.priority === priorityFilter).map(localizeMystery);
 
   return (
     <div className="view-fade">
@@ -39,12 +41,12 @@ export const MysteriesView: React.FC<Props> = ({ onSelectPerson }) => {
         <div className="segmented">
           {(['all', 'high', 'medium', 'lead'] as const).map((p) => (
             <button key={p} className={`seg-btn ${priorityFilter === p ? 'active' : ''}`} onClick={() => setPriorityFilter(p)}>
-              {p === 'all' ? `All (${MYSTERIES.length})` : p === 'high' ? 'High Priority' : p === 'medium' ? 'Medium' : 'Research Leads'}
+              {p === 'all' ? ui.mysteries.all(MYSTERIES.length) : p === 'high' ? ui.mysteries.high : p === 'medium' ? ui.mysteries.medium : ui.mysteries.lead}
             </button>
           ))}
         </div>
         <div style={{ fontSize: 12.5, color: 'var(--ink-muted)' }}>
-          Resolved locally: <strong style={{ color: 'var(--sage)' }}>{resolved.length}</strong> / {MYSTERIES.length}
+          {ui.mysteries.resolvedLocally} <strong style={{ color: 'var(--sage)' }}>{resolved.length}</strong> / {MYSTERIES.length}
         </div>
       </div>
 
@@ -65,10 +67,10 @@ export const MysteriesView: React.FC<Props> = ({ onSelectPerson }) => {
                             : 'badge-secondary'
                       }`}
                     >
-                      {m.priority} priority
+                      {ui.mysteries.priorityBadge[m.priority]}
                     </span>
                     <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--ink-muted)' }}>
-                      {m.branch}
+                      {branchLabel(m.branch)}
                     </span>
                   </div>
                   <h3 className="mystery-title">{m.title}</h3>
@@ -76,8 +78,8 @@ export const MysteriesView: React.FC<Props> = ({ onSelectPerson }) => {
                 <button
                   className="icon-btn"
                   onClick={() => toggle(m.id)}
-                  title={isDone ? 'Mark as open' : 'Mark as resolved'}
-                  aria-label={isDone ? 'Mark as open' : 'Mark as resolved'}
+                  title={isDone ? ui.mysteries.markOpen : ui.mysteries.markResolved}
+                  aria-label={isDone ? ui.mysteries.markOpen : ui.mysteries.markResolved}
                 >
                   {isDone ? <CheckCircle2 size={18} color="var(--sage)" /> : <Circle size={18} />}
                 </button>
@@ -86,12 +88,12 @@ export const MysteriesView: React.FC<Props> = ({ onSelectPerson }) => {
               <p style={{ margin: 0, fontSize: 13.2, color: 'var(--ink-secondary)' }}>{m.summary}</p>
 
               <div style={{ fontSize: 12.5, background: 'var(--bg-subtle)', padding: '9px 12px', borderRadius: 8 }}>
-                <strong style={{ color: 'var(--ink)' }}>Why it matters:</strong>{' '}
+                <strong style={{ color: 'var(--ink)' }}>{ui.mysteries.whyItMatters}</strong>{' '}
                 <span style={{ color: 'var(--ink-secondary)' }}>{m.whyItMatters}</span>
               </div>
 
               <div>
-                <div className="drawer-section-title">Next Research Steps</div>
+                <div className="drawer-section-title">{ui.mysteries.nextSteps}</div>
                 <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12.5, color: 'var(--ink-secondary)' }}>
                   {m.nextSteps.map((s, idx) => (
                     <li key={idx} style={{ marginBottom: 4 }}>{s}</li>
@@ -102,7 +104,7 @@ export const MysteriesView: React.FC<Props> = ({ onSelectPerson }) => {
               {m.elderQuestions && m.elderQuestions.length > 0 && (
                 <div className="elder-questions-box">
                   <div className="drawer-section-title" style={{ color: 'var(--brass)', marginBottom: 4 }}>
-                    Questions for Living Family Elders
+                    {ui.mysteries.elderQuestions}
                   </div>
                   <ul style={{ margin: 0, paddingLeft: 17, fontSize: 12.3, color: 'var(--ink-secondary)' }}>
                     {m.elderQuestions.map((q, idx) => (
@@ -125,7 +127,7 @@ export const MysteriesView: React.FC<Props> = ({ onSelectPerson }) => {
 
               {m.archiveLinks.length > 0 && (
                 <div className="archive-link-row">
-                  <div className="drawer-section-title" style={{ marginBottom: 2 }}>Direct Digitized Archives & Call Numbers</div>
+                  <div className="drawer-section-title" style={{ marginBottom: 2 }}>{ui.mysteries.directArchives}</div>
                   {m.archiveLinks.map((lk) => (
                     <a key={lk.url} href={lk.url} target="_blank" rel="noreferrer" className="archive-link-pill">
                       <div>
@@ -147,7 +149,7 @@ export const MysteriesView: React.FC<Props> = ({ onSelectPerson }) => {
                   if (!p) return null;
                   return (
                     <button key={pid} className="chip" style={{ padding: '2px 9px', fontSize: 11 }} onClick={() => onSelectPerson(pid)}>
-                      {p.name}
+                      {displayPersonName(p)}
                     </button>
                   );
                 })}

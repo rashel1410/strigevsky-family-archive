@@ -13,34 +13,35 @@ export const ARTIFACTS: Artifact[] = [
     evidence: 'primary',
     provenance: 'Imported from Strigevsky Family Tree GEDCOM (MH:P500003 / IMG_3104)',
     citation:
-      'Studio of V. Grzhibovsky, Radomyshl, negative no. 5, 1927. Family archive photograph digitized via MyHeritage Strigevsky Family Tree.',
+      'Studio of V. B. Grzhibovsky, Radomyshl (studio documented since 1913 in FotoTikon), negative no. 5, 1927. Family archive photograph digitized via MyHeritage Strigevsky Family Tree.',
     originalLanguage: 'Visual primary source (reverse stamped in Russian)',
     description:
-      'An original silver-gelatin studio portrait of two young women sharing strong facial resemblance — consistent with sisters — preserved in the family archive and attached to Raisa (Rachel) Gutnik née Tesler (1907–1961), who would have been 20 years old in 1927. Their poised expressions, dark bobbed waves, and light patterned blouses capture interwar Jewish life in Radomyshl district between the pogroms of 1919 and the devastation of 1941.',
+      'An original silver-gelatin studio portrait of two young women sharing strong facial resemblance — consistent with sisters — preserved in the family archive and attached to Raisa (Rachel) Gutnik née Tesler (1907–1961), who would have been 20 years old in 1927. Archival research in FotoTikon (Kiev Governorate Photo Studios, 1840–1917) reveals that photographer V. B. Grzhibovsky was one of only two studios operating in Radomyshl in 1913 — meaning this atelier survived WWI, the 1917 Revolution, the 1919 Sokolovsky pogroms, and the 1921 synagogue fire before Raisa sat for negative № 5.',
     linkedPersonIds: ['I500030', 'I500040', 'I500043', 'I500044', 'I500045', 'I500051'],
     caveat:
       'The photograph is linked to Raisa (Rachel) Tesler Gutnik in the family tree, but the exact assignment of left vs. right woman — and which of her five sisters appears beside her — awaits family confirmation.',
   },
   {
     id: 'art-radomyshl-stamp-1927',
-    title: 'Reverse Studio Stamp — V. Grzhibovsky, Radomyshl',
-    subtitle: 'Ink studio mark and handwritten date establishing place and year',
+    title: 'Reverse Studio Stamp — V. B. Grzhibovsky, Radomyshl',
+    subtitle: 'Ink studio mark verified in FotoTikon (1913) establishing exact place and year',
     category: 'Studio Stamp',
     yearDisplay: '1927',
     sortYear: 1927,
     image: './media/raisa_gutnik_full.jpg',
     location: 'Radomyshl, Zhytomyr Oblast, Ukraine',
     evidence: 'primary',
-    provenance: 'Imported from Strigevsky Family Tree GEDCOM (MH:P500001)',
+    provenance: 'Imported from Strigevsky Family Tree GEDCOM (MH:P500001) + FotoTikon Directory',
     citation:
-      'Reverse of family portrait (MH:P500001), stamped "Фотография В. Гржибовского, г. Радомысль", handwritten "№ 5" and "1927 г."',
+      'Reverse of family portrait (MH:P500001), stamped "Фотография В. Гржибовского, г. Радомысль", handwritten "№ 5" and "1927 г.". Photographer V. B. Grzhibovsky attested in Radomyshl in 1913 (FotoTikon, Kiev Governorate).',
+    sourceUrl: 'http://fototikon.blogspot.com/2016/04/kievskaya-gubernia-vse-fotatelie-1840-1917.html',
     originalLanguage: 'Russian (pre-war orthography)',
     transcription:
       'ФОТОГРАФИЯ\nВ. ГРЖИБОВСКОГО\nГ. РАДОМЫСЛЬ.\n№ 5\n____________ 1927 г.',
     translation:
       'PHOTOGRAPHY STUDIO\nof V. Grzhibovsky\nCity of Radomyshl\nNo. 5\nYear 1927',
     description:
-      'Crucial physical evidence anchoring the Tesler–Gutnik branch geographically to Radomyshl (only ~22 km north of Korostyshiv). Radomyshl was the historic uyezd capital governing Korostyshiv from 1797 to 1925, and both the Gutnik and Strigevsky surnames appear in Radomysl uyezd revision lists of the 19th century.',
+      'Crucial physical evidence anchoring the Tesler–Gutnik branch geographically to Radomyshl (~22 km north of Korostyshiv). Confirmed in the Kiev Governorate directory of pre-revolutionary photographers: "Гржибовский В. Б. | 1913" operated alongside Avr.-Moishe Borukh Kaminsky as one of only two ateliers in the entire uyezd capital (succeeding N. S. Dubrovsky, 1900–1912). Remarkably, Grzhibovsky’s shop remained open 14 years later under Soviet rule when 20-year-old Raisa Tesler visited.',
     linkedPersonIds: ['I500030', 'I500027', 'I500036'],
   },
   {

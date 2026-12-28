@@ -23,7 +23,7 @@ export interface SourceRef {
   callNumber?: string;
   date?: string;
   url?: string;
-  type: 'primary-photo' | 'archive-catalog' | 'revision-list' | 'geni-tree' | 'family-gedcom' | 'historical-reference';
+  type: 'primary-photo' | 'archive-catalog' | 'revision-list' | 'geni-tree' | 'family-gedcom' | 'historical-reference' | 'holocaust-record';
   translation?: string;
   originalText?: string;
   note?: string;
@@ -162,7 +162,7 @@ export interface SurnameProfile {
   yiddish?: string[];
   polish?: string[];
   latinVariants: string[];
-  category: 'Toponymic' | 'Occupational' | 'Ethnonym / Origin' | 'Patronymic' | 'Descriptive / Nickname' | 'Unconfirmed';
+  category: string;
   etymology: string;
   etymologySource?: string;
   connectionStatus: 'Direct & Regional Records' | 'Regional Cluster Only' | 'Family Memory Only';

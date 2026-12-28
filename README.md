@@ -2,7 +2,10 @@
 
 An editorial-grade, interactive genealogical web archive documenting both sides of the **Strigevsky–Demchenko** family tree across **Korostyshiv**, **Stryzhivka**, **Radomyshl**, **Kocheriv**, **Brusyliv**, **Malyn**, **Zhytomyr**, **Kyiv**, and **Israel**.
 
-- **Live Website (GitHub Pages):** https://rashel1410.github.io/strigevsky-family-archive/
+- **Live Website (GitHub Pages):**
+  - English: https://rashel1410.github.io/strigevsky-family-archive/?lang=en
+  - עברית (RTL): https://rashel1410.github.io/strigevsky-family-archive/?lang=he
+  - Русский: https://rashel1410.github.io/strigevsky-family-archive/?lang=ru
 - **Genealogical Research Log:** [docs/RESEARCH_LOG.md](docs/RESEARCH_LOG.md)
 - **Verification Checklist (עברית):** [docs/VERIFICATION_CHECKLIST.md](docs/VERIFICATION_CHECKLIST.md)
 
@@ -10,17 +13,18 @@ An editorial-grade, interactive genealogical web archive documenting both sides 
 
 ## Highlights & Features
 
+- **Full Trilingual Interface (`EN` | `עב` | `РУ`):** Instant header switcher with `localStorage` & URL (`?lang=`) persistence, full **Hebrew RTL layout** (`Frank Ruhl Libre` + `Heebo`), and complete **Russian translations** of all stories, shtetl chronicles, timeline milestones, artifacts, open mysteries, and elder questions so Russian-speaking family members can read everything naturally.
 - **Four Interactive Tree Views**
   - **Family View** — Focus person card with parents, spouses, siblings, children, aunts/uncles, and first cousins.
   - **Pedigree View** — Multi-generation ancestor chart (expandable up to 7–8 generations as primary records are verified).
   - **Radial Fan View** — Circular ancestor fan chart with curved labels and branch color-coding.
   - **Searchable List Directory & Surname Matrix** — Filter all **98 individuals** and browse the **12-branch Surname Spelling & Etymology Matrix** in English, Hebrew, Yiddish, Cyrillic, and Polish.
 - **Person Details Drawer** — Biographical story, multilingual name variants, family navigation links, research notes, data-quality flags, and full source citations.
-- **Artifacts Gallery & Zoomable Lightbox** — **9 historical photographs and archival scans** (including the 1927 Radomyshl studio portrait of Raisa/Rachel Tesler Gutnik and its reverse studio stamp, 1628 & 1683 Korostyshiv registers, Radomyshl Great Synagogue, Teteriv River 1905, and Zhytomyr Choral Synagogue) with original-language transcriptions and English translations.
+- **Artifacts Gallery & Zoomable Lightbox** — **9 historical photographs and archival scans** (including the 1927 Radomyshl studio portrait from **V. B. Grzhibovsky** — verified in *FotoTikon* since 1913 — with reverse stamp transcription, 1628 & 1683 Korostyshiv registers, Radomyshl Great Synagogue, Teteriv River 1905, and Zhytomyr Choral Synagogue) with original-language transcriptions and localized translations.
 - **Geography & Migration Atlas** — Interactive Leaflet map with **14 shtetl/city profiles** and **10 historical migration arcs**, distinguishing documented links from regional archival context.
 - **Historical Timeline (1602–2025)** — Interleaved family milestones and Ukrainian/Jewish regional history.
-- **Open Mysteries & Research Leads** — **9 prioritized investigations** with exact Ukrainian archive call numbers (`Fond/Opis/Delo`), direct links to Wikimedia Commons PDFs / J-Roots Excel indexes / Yad Vashem / USHMM / YIVO / ANU Museum, and specific questions for family elders.
-- **Editorial Polish** — Refined serif/sans typography (`Cormorant Garamond`, `Inter`, `JetBrains Mono`), light & dark mode, global keyboard search (`⌘K` / `Ctrl+K`), and a custom SVG tree favicon.
+- **Open Mysteries & Research Leads** — **10 prioritized investigations** with exact Ukrainian archive call numbers (`Fond/Opis/Delo`), verified Yad Vashem audit results (15 Korostyshiv Bezmans + Kyiv Podil → Tashkent `P. S.` & `S. S. Tesler` lead), direct archive links, and specific questions for family elders.
+- **Editorial Polish** — Refined serif/sans typography (`Cormorant Garamond`, `Frank Ruhl Libre`, `Inter`, `Heebo`, `JetBrains Mono`), light & dark mode, global keyboard search (`⌘K` / `Ctrl+K`), and a custom SVG tree favicon.
 
 ---
 

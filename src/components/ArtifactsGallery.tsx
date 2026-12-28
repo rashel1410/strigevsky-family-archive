@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ExternalLink, Minus, Plus, RotateCcw, X } from 'lucide-react';
 import { ARTIFACTS } from '../data/artifactsData';
 import { PEOPLE_MAP } from '../data/familyData';
+import { useLang } from '../i18n/LanguageContext';
 import { Artifact } from '../types';
 import { EvidenceBadge } from './EvidenceBadge';
 
@@ -25,12 +26,14 @@ export const ArtifactsGallery: React.FC<Props> = ({
   onSelectArtifact,
   onSelectPerson,
 }) => {
+  const { ui, localizeArtifact, displayPersonName } = useLang();
   const [cat, setCat] = useState<Artifact['category'] | 'All'>('All');
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const dragRef = useRef<{ x: number; y: number; px: number; py: number } | null>(null);
 
-  const active = selectedArtifactId ? ARTIFACTS.find((a) => a.id === selectedArtifactId) || null : null;
+  const rawActive = selectedArtifactId ? ARTIFACTS.find((a) => a.id === selectedArtifactId) || null : null;
+  const active = rawActive ? localizeArtifact(rawActive) : null;
 
   useEffect(() => {
     setZoom(1);
@@ -46,14 +49,14 @@ export const ArtifactsGallery: React.FC<Props> = ({
     return () => window.removeEventListener('keydown', onKey);
   }, [active, onSelectArtifact]);
 
-  const items = cat === 'All' ? ARTIFACTS : ARTIFACTS.filter((a) => a.category === cat);
+  const items = (cat === 'All' ? ARTIFACTS : ARTIFACTS.filter((a) => a.category === cat)).map(localizeArtifact);
 
   return (
     <div className="view-fade">
       <div className="filter-bar">
         {CATEGORIES.map((c) => (
           <button key={c} className={`chip ${cat === c ? 'active' : ''}`} onClick={() => setCat(c)}>
-            {c}
+            {c === 'All' ? ui.gallery.all : ui.gallery.categories[c]}
           </button>
         ))}
       </div>
@@ -66,7 +69,7 @@ export const ArtifactsGallery: React.FC<Props> = ({
               <span className="artifact-year-tag">{art.yearDisplay}</span>
             </div>
             <div className="artifact-body">
-              <div className="artifact-cat">{art.category}</div>
+              <div className="artifact-cat">{ui.gallery.categories[art.category]}</div>
               <h3 className="artifact-title">{art.title}</h3>
               <p className="artifact-desc">{art.description}</p>
               <div className="artifact-foot">
@@ -83,6 +86,7 @@ export const ArtifactsGallery: React.FC<Props> = ({
           <div className="lightbox-shell" onClick={(e) => e.stopPropagation()}>
             <div
               className="lightbox-stage"
+              dir="ltr"
               onWheel={(e) => {
                 e.preventDefault();
                 setZoom((z) => Math.min(4, Math.max(1, Number((z - e.deltaY * 0.002).toFixed(2)))));
@@ -105,9 +109,7 @@ export const ArtifactsGallery: React.FC<Props> = ({
               <img
                 src={active.image}
                 alt={active.title}
-                style={{
-                  transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
-                }}
+                style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}
               />
               <div className="lightbox-controls">
                 <button onClick={() => setZoom((z) => Math.max(1, Number((z - 0.5).toFixed(2))))} aria-label="Zoom out">
@@ -134,7 +136,7 @@ export const ArtifactsGallery: React.FC<Props> = ({
             <div className="lightbox-info">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12 }}>
                 <div>
-                  <div className="artifact-cat">{active.category} · {active.yearDisplay}</div>
+                  <div className="artifact-cat">{ui.gallery.categories[active.category]} · {active.yearDisplay}</div>
                   <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: 26, lineHeight: 1.15, margin: '4px 0 8px' }}>
                     {active.title}
                   </h2>
@@ -152,12 +154,12 @@ export const ArtifactsGallery: React.FC<Props> = ({
               {active.transcription && (
                 <div className="transcription-box">
                   <div className="intro-eyebrow" style={{ marginBottom: 4 }}>
-                    Original Transcription {active.originalLanguage ? `(${active.originalLanguage})` : ''}
+                    {ui.gallery.originalTranscription}
                   </div>
-                  <pre className="transcription-pre">{active.transcription}</pre>
+                  <pre className="transcription-pre" dir="ltr">{active.transcription}</pre>
                   {active.translation && (
                     <>
-                      <div className="intro-eyebrow" style={{ margin: '10px 0 4px' }}>English Translation</div>
+                      <div className="intro-eyebrow" style={{ margin: '10px 0 4px' }}>{ui.gallery.translationHeading}</div>
                       <pre className="transcription-pre" style={{ fontFamily: 'var(--font-serif)', fontSize: 14, fontStyle: 'italic' }}>
                         {active.translation}
                       </pre>
@@ -167,7 +169,7 @@ export const ArtifactsGallery: React.FC<Props> = ({
               )}
 
               <div>
-                <div className="drawer-section-title">Archival Citation &amp; Provenance</div>
+                <div className="drawer-section-title">{ui.gallery.citationHeading}</div>
                 <div style={{ fontSize: 12.5, color: 'var(--ink-secondary)', marginBottom: 6 }}>
                   {active.citation}
                 </div>
@@ -180,14 +182,14 @@ export const ArtifactsGallery: React.FC<Props> = ({
                     className="btn-outline"
                     style={{ marginTop: 10 }}
                   >
-                    View Archival Record <ExternalLink size={12} />
+                    {ui.gallery.viewRecord} <ExternalLink size={12} />
                   </a>
                 )}
               </div>
 
               {active.linkedPersonIds.length > 0 && (
                 <div>
-                  <div className="drawer-section-title">Linked People</div>
+                  <div className="drawer-section-title">{ui.gallery.linkedPeople}</div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                     {active.linkedPersonIds.map((pid) => {
                       const p = PEOPLE_MAP[pid];
@@ -201,7 +203,7 @@ export const ArtifactsGallery: React.FC<Props> = ({
                             onSelectPerson(pid);
                           }}
                         >
-                          {p.name}
+                          {displayPersonName(p)}
                         </button>
                       );
                     })}

@@ -206,10 +206,10 @@ const ENRICH: Record<string, EnrichMeta> = {
     cyrillicName: 'Григорий Гутник',
     evidence: 'secondary',
     story:
-      'Maternal great-grandfather. Married Raisa (Rachel) Tesler (1907–1961), with whom he had Vera (Strigevsky) and Lilya (Kamenetsky, b. 1937). Also recorded married to Hannah (whose children Dmitry Dunayevsky and Larisa Litvak appear in the tree). The surname Gutnik ("glassworker") is strongly documented in Radomyshl and Chernobyl within Radomysl uyezd (1834 & 1850 Revision Lists).',
+      'Maternal great-grandfather and bridge between two extended branches of the tree. With Raisa (Rachel) Tesler (1907–1961), he had daughters Vera (Strigevsky) and Lilya (Kamenetsky, b. 7 Oct 1937). He is also recorded married to Hannah (F500026), whose children Dmitry Dunayevsky and Larisa Litvak connect this tree to contemporary Israeli and diaspora relatives. The surname Gutnik ("glassworks craftsman") is well documented in Radomyshl and Chernobyl in historic Radomysl uyezd (1834 & 1850 Revision Lists). Yad Vashem checks returned 0 matches for Grigory Gutnik in Radomyshl or Korostyshiv (and eliminated 6 unrelated Ukrainian hits by age/fate).',
     notes: [
-      'Awaiting Grigory’s patronymic and birth town to connect him to the 1834/1850 Radomyshl Gutnik households (DAKO 280-2-641 / 280-2-1000).',
-      'Do not confuse with the unrelated Kiev/Crimea Grigory Gutnik featured in the Centropa archive (1910–1990s).',
+      'Awaiting Grigory’s patronymic and birth town (likely on Lilya’s 7 Oct 1937 birth certificate) to link into the 1834/1850 Radomyshl Gutnik households (DAKO 280-2-641 / 280-2-1000).',
+      'Do not confuse with the unrelated Kiev/Crimea Grigory Gutnik featured in the Centropa archive (1910–1990s), or the 1937/1938 evacuated children on Yad Vashem.',
     ],
     placeIds: ['radomyshl', 'korostyshiv', 'chernobyl', 'zhytomyr'],
     artifactIds: ['art-radomyshl-stamp-1927', 'art-radomyshl-synagogue'],
@@ -241,7 +241,10 @@ const ENRICH: Record<string, EnrichMeta> = {
     cyrillicName: 'Марк Стрижевский',
     evidence: 'secondary',
     story:
-      'Maternal great-grandfather. Son of Solomon and Olga Strigevsky; brother of Anatoly and Maria. Married Maria Badun; father of Vladimir Strigevsky. Familio & J-Roots indexes place the Strigevsky surname in Radomyshl (including an 1888 birth) and the variant Strizhavsky (Стрижавский) in 1834 Korostyshiv.',
+      'Maternal great-grandfather. Son of Solomon and Olga Strigevsky; brother of Anatoly and Maria. Married Maria Badun; father of Vladimir Strigevsky. Regional archives establish a 111-year Strigevsky presence in Korostyshiv and Radomyshl (1816, 1834, 1862, 1865, 1888, 1897). Targeted Yad Vashem searches returned 0 Shoah victim matches for Mark, Anatoly, or Olga Strizhevsky in Ukraine — consistent with wartime survival or evacuation.',
+    notes: [
+      'Kyiv’s Babi Yar Memorial Book (kby.kiev.ua) lists four regional Strizhevskaya women (Beila Bentsionovna, Bronislava & Esfir Yefimovna, Ester Lvovna) — kept strictly as Kyiv community context until patronymics are confirmed.',
+    ],
     placeIds: ['radomyshl', 'korostyshiv', 'kyiv'],
     artifactIds: ['art-radomyshl-synagogue', 'art-teteriv-1905'],
     extraSources: [
@@ -273,9 +276,10 @@ const ENRICH: Record<string, EnrichMeta> = {
     evidence: 'primary',
     photo: './media/img_3104.jpg',
     story:
-      'Maternal great-grandmother and anchor of the primary historical discovery in this archive. Born in 1907 — daughter of Rabbi Shimon Tesler of Korostyshiv and Vera (Dvoyra) Tesler, one of 13 siblings. In 1927, at age 20, she was photographed alongside a young woman (likely a sister) at V. Grzhibovsky’s photography studio in nearby Radomyshl (negative № 5). Married Grigory Gutnik; mother of Vera (Strigevsky) and Lilya (Kamenetsky, b. 1937). Passed away in 1961.',
+      'Maternal great-grandmother and anchor of the primary historical discovery in this archive. Born in 1907 in the bustling shtetl of Korostyshiv — daughter of Rabbi Shimon Tesler and Vera (Dvoyra), one of 13 children. She grew up in a remarkable generation of Korostyshiv Jewish women (on the eve of WWI, 13 local cloth factories employed 500 workers, 450 of them Jewish girls and young women) and survived the turmoil of 1918–1921 pogroms and the devastating 1923 fire. In 1927, at age 20, she sat with a close companion (likely a sister) at V. B. Grzhibovsky’s historic studio in nearby Radomyshl — a studio documented back to 1913 (FotoTikon) that survived WWI, the 1919 Sokolovsky pogroms, and the 1921 synagogue fire! Married Grigory Gutnik; mother of Vera (Strigevsky) and Lilya (Kamenetsky, b. 1937). Passed away in 1961.',
     notes: [
       'Digitized 1907 Korostyshiv Jewish birth book (TsDIAK 1167-1-349) survives online — top research target!',
+      'Naming mystery ("The Three Raisas"): granddaughter Raisa (Raya) Strigevsky (I500002) plus two nieces — Raisa Tesler (I500056, dau. of Boris) and Raisa Bezman (I500059, dau. of Tzila) — all share the name Raisa, hinting either at an earlier matriarch Rachel/Raizl or memorializing Raisa (1907–1961).',
       'Photo IMG_3104 is linked to Raisa; confirming which of the two women is Raisa vs. her sister remains an open mystery.',
     ],
     artifactIds: [
@@ -297,13 +301,15 @@ const ENRICH: Record<string, EnrichMeta> = {
       },
       {
         id: 'src-photo-1927-back',
-        title: 'Reverse Studio Stamp — V. Grzhibovsky, Radomyshl',
-        repository: 'Family Archive (MyHeritage GEDCOM)',
-        callNumber: 'Studio No. 5 / 1927',
+        title: 'Reverse Studio Stamp — V. B. Grzhibovsky, Radomyshl',
+        repository: 'Family Archive (MyHeritage GEDCOM) & FotoTikon Directory',
+        callNumber: 'Studio No. 5 / 1927 (Studio attested 1913)',
         date: '1927',
+        url: 'http://fototikon.blogspot.com/2016/04/kievskaya-gubernia-vse-fotatelie-1840-1917.html',
         type: 'primary-photo',
         originalText: 'ФОТОГРАФИЯ В. ГРЖИБОВСКОГО. Г. РАДОМЫСЛЬ. № 5. 1927 г.',
         translation: 'Photography Studio of V. Grzhibovsky, City of Radomyshl, No. 5, Year 1927.',
+        note: 'FotoTikon confirms "Гржибовский В. Б. (1913)" as one of only two studios operating in Radomyshl before WWI.',
       },
       {
         id: 'src-tsdiak-1907',
@@ -322,7 +328,7 @@ const ENRICH: Record<string, EnrichMeta> = {
     cyrillicName: 'Ольга Стрижевская',
     evidence: 'secondary',
     dataFlag: 'Corrected display: imported Geni/GEDCOM mistakenly encoded Olga as SEX M and Solomon as SEX F.',
-    story: 'Maternal 2nd great-grandmother. Wife of Solomon Strigevsky; mother of Mark, Anatoly, and Maria Strigevsky.',
+    story: 'Maternal 2nd great-grandmother. Wife of Solomon Strigevsky; mother of Mark, Anatoly, and Maria Strigevsky. Yad Vashem Ukraine searches returned 0 Shoah victim matches under Olga Strizhevsky.',
     placeIds: ['radomyshl', 'korostyshiv'],
   },
   I500033: {
@@ -332,7 +338,7 @@ const ENRICH: Record<string, EnrichMeta> = {
     evidence: 'secondary',
     dataFlag: 'Corrected display: imported Geni/GEDCOM mistakenly encoded Solomon as SEX F and Olga as SEX M.',
     story:
-      'Maternal 2nd great-grandfather. Father of Mark, Anatoly, and Maria Strigevsky. Possibly linked to the 19th-century Strigevsky / Strizhavsky (Стрижавский) families recorded in Radomysl uyezd and Korostyshiv (DAKO 280-2-641, 1834).',
+      'Maternal 2nd great-grandfather. Father of Mark, Anatoly, and Maria Strigevsky. Possibly linked to the 19th-century Strigevsky / Strizhavsky (Стрижавский) families recorded continuously in Korostyshiv and Radomyshl (1816, 1834, 1862, 1865, 1897). Forensic audits of both ANU Tree 13552 (282 Strigevsky entries) and Yad Vashem Ukraine confirmed 0 direct matches for Solomon — the 3 Yad Vashem father="Solomon/Shlyoma" records belong to separate Poltava/Vinnitsa families.',
     placeIds: ['radomyshl', 'korostyshiv'],
     extraSources: [
       {
@@ -370,10 +376,11 @@ const ENRICH: Record<string, EnrichMeta> = {
     birthPlace: 'Korostyshiv / Zhytomyr area (probable)',
     evidence: 'secondary',
     story:
-      'Maternal 2nd great-grandfather and the earliest documented communal leader in the family tree. The GEDCOM record notes his Hebrew occupation as "רב בעיר קורוסטישיב" — Rabbi in the city of Korostyshiv. Together with Vera (Dvoyra) Tesler, he raised an extraordinary family of 13 children, including Raisa (Rachel) Gutnik (1907–1961).',
+      'Maternal 2nd great-grandfather and the earliest documented communal leader in the family tree. The GEDCOM preserves his Hebrew title "רב בעיר קורוסטישיב" — Rabbi in the city of Korostyshiv. He led a family of 13 children with Vera (Dvoyra) in one of Ukraine’s most storied Jewish shtetls (Yiddish: Korshev): home to 6 synagogues by 1914, the renowned Twersky Hasidic court (founded by Rabbi Moshe Twersky, grandson of both the Chernobyl Maggid and Rabbi Aharon the Great of Karlin), and the quiet pine forest where Hebrew national poet Chaim Nachman Bialik secluded himself for five months in 1903 to compose "Be-Ir ha-Haregah" (In the City of Slaughter) while Menakhem Bialik served as Korostyshiv’s rabbi. YIVO RG-80 pogrom testimonies reveal that rabbis across the Radomyshl–Korostyshiv corridor were primary targets during the 1919–1921 Civil War pogroms, often forcing rabbinic families to relocate toward larger towns.',
     notes: [
-      'Published town histories record Shraga Horodetsky (1892), Menachem Bialik (1900s), and Aron-Srul Ratner (1914) as official rabbis — cross-checking DAKO 1-142-526 (1908 Crown Rabbi file) may clarify whether Shimon served as spiritual rabbi (rav) or dayyan.',
-      'Note on grandson naming: two grandsons (via sons Boris and David) were named Shimon Tesler after him!',
+      'Chronological Ashkenazi naming clue: TWO grandsons — Shimon Tesler (I500057, son of Boris) and Shimon Tesler (I500066, son of David) — were named directly after Rabbi Shimon, strongly indicating he had already passed away before their births.',
+      'Published town histories record Shraga Horodetsky (1892), Menachem Bialik (1900s), and Aron-Srul Ratner (1914) as official Crown Rabbis — cross-checking DAKO 1-142-526 (1908) may clarify whether Shimon served as spiritual rabbi (rav) or dayyan.',
+      'Yad Vashem check: 0 Tesler victims listed in Korostyshiv or Radomyshl; an extraordinary Kyiv→Tashkent 1944 evacuation lead for P. S. & S. S. Tesler (father initial S.) is flagged on sons Peter & Shlomo.',
     ],
     artifactIds: ['art-korostyshiv-1628', 'art-korostyshiv-1683', 'art-radomyshl-synagogue', 'art-market-square'],
     placeIds: ['korostyshiv', 'radomyshl'],
@@ -411,10 +418,142 @@ const ENRICH: Record<string, EnrichMeta> = {
     cyrillicName: 'Вера (Двойра) Теслер',
     hebrewName: 'דבורה טסלר',
     evidence: 'secondary',
-    story: 'Maternal 2nd great-grandmother. Wife of Rabbi Shimon Tesler of Korostyshiv and mother of 13 children. Note the classic Russian/Jewish pairing: Hebrew/Yiddish Dvoyra (Deborah) paired with Russian civil name Vera.',
+    story: 'Maternal 2nd great-grandmother. Wife of Rabbi Shimon Tesler of Korostyshiv and mother of 13 children — raising a huge rabbinic household through the late Russian Empire, WWI, and the 1918–1921 pogroms. Note the classic Russian/Jewish pairing: Hebrew/Yiddish Dvoyra (Deborah) paired with Russian civil name Vera.',
     notes: ['Maiden surname unknown — locating any of her 13 children’s birth or marriage entries in TsDIAK 1167 should reveal it.'],
     placeIds: ['korostyshiv'],
     artifactIds: ['art-korostyshiv-1628', 'art-radomyshl-street'],
+  },
+  I500042: {
+    displayName: 'Boris Tesler',
+    cyrillicName: 'Борис Теслер',
+    hebrewName: 'בוריס טסלר',
+    evidence: 'secondary',
+    story:
+      'Son of Rabbi Shimon Tesler and Vera (Dvoyra), brother of Raisa (1907–1961). Married Roza and had three children: Anna, Raisa, and Shimon Tesler. Naming his son Shimon (as did his brother David) is a strong Ashkenazi memorial clue that their father Rabbi Shimon had already passed away; naming his daughter Raisa echoes either his sister Raisa (1907–1961) or an earlier matriarch Rachel/Raizl.',
+    placeIds: ['korostyshiv'],
+  },
+  I500043: {
+    displayName: 'Tzila Bezman (née Tesler)',
+    maidenName: 'Tesler',
+    marriedName: 'Bezman',
+    cyrillicName: 'Циля Безман (Теслер)',
+    hebrewName: 'צילה בזמן (טסלר)',
+    evidence: 'secondary',
+    story:
+      'Daughter of Rabbi Shimon Tesler and Vera (Dvoyra), sister of Raisa (1907–1961) — a strong candidate for the companion in the 1927 Radomyshl studio portrait. Married Yosif Bezman; mother of Boris, Manya, and Raisa Bezman. A complete audit of all 15 Bezman victims murdered in Korostyshiv in 1941 (Yad Vashem archival list) found ZERO entries for Tzila, Boris, Manya, or Raisa — suggesting her immediate family may have moved or evacuated before July 1941, while adult Korostyshiv Bezmans (Nukhim b. 1889, Brushko b. 1891, Basya b. 1900, Sura b. 1901) may have been her husband Yosif’s relatives.',
+    notes: [
+      'Chronological verification ruled out Yad Vashem victim "Yos Bezman" (#6207459, b. 1927 — a 14-year-old boy shot in 1941) as Tzila’s husband Yosif Bezman.',
+    ],
+    placeIds: ['korostyshiv', 'radomyshl'],
+    artifactIds: ['art-radomyshl-portrait-1927'],
+    extraSources: [
+      {
+        id: 'src-yv-bezman-korostyshev',
+        title: 'Yad Vashem Audit: All 15 Bezman Victims in Korostyshev (1941–1943)',
+        repository: 'Yad Vashem Central Database',
+        callNumber: 'Item IDs 6203981–6210410',
+        date: '1941–1943',
+        url: 'https://collections.yadvashem.org/en/names/search-results-names?page=1&gn_last_name=Bezman&gnt_last_name=yvSynonym&gn_place=Korostyshev&gnt_place=yvSynonym',
+        type: 'holocaust-record',
+        note: 'All 15 records lack parent/spouse names; Yos Bezman (b. 1927) eliminated by age as Tzila’s husband. Regional Korostyshiv Bezman kin candidates remain.',
+      },
+    ],
+  },
+  I500044: {
+    displayName: 'Rebeka Tesler',
+    maidenName: 'Tesler',
+    cyrillicName: 'Ревекка Теслер',
+    hebrewName: 'רבקה טסלר',
+    evidence: 'secondary',
+    story:
+      'Daughter of Rabbi Shimon Tesler and Vera (Dvoyra), sister of Raisa (1907–1961). Notably married Samuil Tesler (F500018, son Yanik Tesler) — a same-surname union! In Eastern European rabbinic families, same-surname marriages frequently point either to a cousin marriage preserving rabbinic lineage or to two distinct Tesler branches from the Zhytomyr/Korostyshiv region.',
+    notes: ['Confirm with family elders whether Samuil Tesler was a Tesler cousin or from an unrelated Tesler family.'],
+    placeIds: ['korostyshiv'],
+    artifactIds: ['art-radomyshl-portrait-1927'],
+  },
+  I500045: {
+    displayName: 'Soniya Nizovsky (née Tesler)',
+    maidenName: 'Tesler',
+    marriedName: 'Nizovsky',
+    cyrillicName: 'Соня Низовская (Теслер)',
+    hebrewName: 'סוניה ניזובסקי (טסלר)',
+    evidence: 'secondary',
+    story:
+      'Daughter of Rabbi Shimon Tesler and Vera (Dvoyra), sister of Raisa (1907–1961). Married Emil Nizovsky; mother of Vova Nizovsky (I500100 — manually added in September 2025, signaling direct living family recollection of this branch!). Targeted Yad Vashem searches returned 0 Shoah victim hits for Soniya or Emil Nizovsky, and our ANU audit showed Belarus Tree 3072 (Slutsk) is a separate family.',
+    placeIds: ['korostyshiv'],
+    artifactIds: ['art-radomyshl-portrait-1927'],
+  },
+  I500046: {
+    displayName: 'David Tesler',
+    cyrillicName: 'Давид Теслер',
+    hebrewName: 'דוד טסלר',
+    evidence: 'secondary',
+    story:
+      'Son of Rabbi Shimon Tesler and Vera (Dvoyra). Married Genya (who shares a given name with David’s sister Genya Tesler, I500051) and named their son Shimon Tesler (I500066) — reinforcing the Ashkenazi memorial naming clue alongside his brother Boris’s son Shimon (I500057).',
+    placeIds: ['korostyshiv'],
+  },
+  I500049: {
+    displayName: 'Peter Tesler',
+    cyrillicName: 'Пётр Теслер',
+    hebrewName: 'פטר / פיוטר טסלר',
+    evidence: 'secondary',
+    story:
+      'Son of Rabbi Shimon Tesler and Vera (Dvoyra) of Korostyshiv. HIGH-PRIORITY CANDIDATE LEAD (unverified): Yad Vashem’s 1944 Soviet evacuation files record "P. Tesler" (father initial "S.", Item #6522848) living together with "S. Tesler" (father initial "S.", Item #6523102) at Volosskaya Street 31/8 in Kyiv’s historic Jewish Podil district — both evacuated together to Tashkent (Lakhuti Street 15/3, Nov 1944 report). Because only initials are listed, direct identification with Peter & Shlomo (or Soniya) awaits family confirmation or inspection of the original Tashkent card.',
+    notes: [
+      'Unverified initial-only match: ask elders if any Tesler brothers lived on Volosskaya St. in Kyiv (Podil) or evacuated to Tashkent during WWII.',
+    ],
+    placeIds: ['korostyshiv', 'kyiv'],
+    extraSources: [
+      {
+        id: 'src-yv-tesler-podil-p',
+        title: 'Yad Vashem Candidate Lead: P. Tesler (Father: S.) — Kyiv Podil → Tashkent',
+        repository: 'Yad Vashem Central Database (Evacuation List)',
+        callNumber: 'Item ID 6522848',
+        date: 'Nov 1944',
+        url: 'https://collections.yadvashem.org/en/names/6522848',
+        type: 'holocaust-record',
+        note: 'Initial-only candidate lead (Volosskaya St. 31/8, Kyiv → Lakhuti St. 15/3, Tashkent). Not proven linked to Peter Tesler.',
+      },
+    ],
+  },
+  I500050: {
+    displayName: 'Shlomo Tesler',
+    cyrillicName: 'Шломо (Соломон) Теслер',
+    hebrewName: 'שלמה טסלר',
+    evidence: 'secondary',
+    story:
+      'Son of Rabbi Shimon Tesler and Vera (Dvoyra) of Korostyshiv. Shares a high-priority candidate lead with his brother Peter: Yad Vashem Item #6523102 records "S. Tesler" (father initial "S.") residing alongside "P. Tesler" (#6522848) at Volosskaya Street 31/8 in Kyiv’s Jewish Podil neighborhood and evacuating together to Tashkent (Lakhuti Street 15/3, Nov 1944). Remains an unverified candidate until full given names are confirmed.',
+    placeIds: ['korostyshiv', 'kyiv'],
+    extraSources: [
+      {
+        id: 'src-yv-tesler-podil-s',
+        title: 'Yad Vashem Candidate Lead: S. Tesler (Father: S.) — Kyiv Podil → Tashkent',
+        repository: 'Yad Vashem Central Database (Evacuation List)',
+        callNumber: 'Item ID 6523102',
+        date: 'Nov 1944',
+        url: 'https://collections.yadvashem.org/en/names/6523102',
+        type: 'holocaust-record',
+        note: 'Initial-only candidate lead (Volosskaya St. 31/8, Kyiv → Lakhuti St. 15/3, Tashkent). Could also match sister Soniya or an unrelated S. S. Tesler.',
+      },
+    ],
+  },
+  I500058: {
+    displayName: 'Yosif Bezman',
+    cyrillicName: 'Иосиф Безман',
+    hebrewName: 'יוסף בזמן',
+    evidence: 'secondary',
+    story:
+      'Husband of Tzila Bezman (née Tesler) and father of Boris, Manya, and Raisa Bezman. Yad Vashem’s 1941–1943 Korostyshiv murder list records 15 Bezman victims, including adult men Nukhim (b. 1889), Brushko (b. 1891), and Naum Bezman — potential Korostyshiv kin of Yosif — while "Yos Bezman" (b. 1927, #6207459) was a 14-year-old boy and therefore ruled out as Yosif himself. WWII Jewish veteran rolls also note Bezman soldiers from Kyiv and Ovruch (Zhytomyr region).',
+    placeIds: ['korostyshiv'],
+  },
+  I500062: {
+    displayName: 'Samuil Tesler',
+    cyrillicName: 'Самуил Теслер',
+    hebrewName: 'שמואל טסלר',
+    evidence: 'secondary',
+    story:
+      'Husband of Rebeka Tesler (I500044) and father of Yanik Tesler. Because both spouses carry the surname Tesler, elders should be asked whether Samuil was a cousin from the Korostyshiv rabbinic line or from a second Tesler household.',
+    placeIds: ['korostyshiv'],
   },
   I500068: {
     displayName: 'Lilya Kamenetsky (née Gutnik)',
@@ -422,15 +561,33 @@ const ENRICH: Record<string, EnrichMeta> = {
     cyrillicName: 'Лиля Каменецкая (Гутник)',
     evidence: 'family',
     story:
-      'Maternal great-aunt, born 7 October 1937 to Grigory Gutnik and Raisa (Rachel) Tesler. Sister of Vera Strigevsky (Gutnik). Married Lev Kamenetsky (sons Boris and Rostik) and later Issak Kamenetsky.',
+      'Maternal great-aunt, born 7 October 1937 (the exact year Zhytomyr Oblast was created!) to Grigory Gutnik and Raisa (Rachel) Tesler; sister of Vera Strigevsky (Gutnik). Married Lev Kamenetsky (sons Boris and Rostik); after Lev’s passing (GEDCOM records death of spouse on F500021), she married Issak Kamenetsky (F500025). Confirming how Lev and Issak Kamenetsky were related — or whether the shared surname reflects a family tie — is a wonderful detail to capture from relatives.',
+    notes: ['Lilya’s 7 Oct 1937 birth certificate is the single fastest document to reveal Grigory Gutnik’s patronymic and exact birthplace.'],
     placeIds: ['zhytomyr', 'israel'],
   },
   I500081: {
     displayName: 'Hannah',
     cyrillicName: 'Ханна / Анна',
+    hebrewName: 'חנה',
     evidence: 'family',
     story:
-      'Recorded as a second spouse of Grigory Gutnik (F500026) and mother of Dmitry Dunayevsky and Larisa Litvak (fathers not listed in F500027 / F500028). Passed away (date unrecorded).',
+      'Recorded as a second spouse of Grigory Gutnik (F500026) and mother of Dmitry Dunayevsky and Larisa Litvak — weaving the Dunayevsky and Litvak branches into this blended family story. Passed away (date unrecorded). Touchingly, her great-granddaughter Hannah (I500097, daughter of Valeria Litvak & Andrew) likely carries her name forward across four generations.',
+    placeIds: ['kyiv', 'israel'],
+  },
+  I500097: {
+    displayName: 'Hannah',
+    hebrewName: 'חנה',
+    evidence: 'family',
+    story:
+      'Daughter of Valeria Litvak and Andrew; sister of Claire. Likely named in loving memory of her great-grandmother Hannah (I500081), continuing a four-generation naming thread.',
+  },
+  I500100: {
+    displayName: 'Vova Nizovsky',
+    cyrillicName: 'Вова Низовский',
+    evidence: 'family',
+    story:
+      'Son of Emil Nizovsky and Soniya (née Tesler). Notably added to the family tree directly in September 2025 (separate from the April 2023 Geni import), making his descendants a prime living contact for photos and stories of Rabbi Shimon Tesler’s children.',
+    placeIds: ['korostyshiv'],
   },
 };
 

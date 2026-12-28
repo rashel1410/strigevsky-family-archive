@@ -183,10 +183,10 @@ export const MYSTERIES: MysteryItem[] = [
     ],
     archiveLinks: [
       {
-        label: 'Yad Vashem — 15 Bezman Victims in Korostyshev (1941)',
-        callNumber: 'YV #6210350–6207459',
+        label: 'Yad Vashem Audit — All 15 Bezman Victims in Korostyshev (1941)',
+        callNumber: 'YV #6203981–6210410',
         url: 'https://collections.yadvashem.org/en/names/6210350',
-        note: 'Includes Nukhim (b. 1889), Brushko (b. 1891), Sura (b. 1924), Yos (b. 1927), Bronya (b. 1930), Srul (b. 1930). Direct link to Tzila Bezman (née Tesler) unverified.',
+        note: 'Full audit completed: 0 hits for Tzila/Boris/Manya/Raisa; Yos Bezman (#6207459, b. 1927) ruled out by age as Tzila’s husband. Adults Nukhim (1889), Brushko (1891), Basya (1900), Sura (1901) may be Yosif Bezman’s Korostyshiv kin.',
       },
       {
         label: 'Radomyshl Untold Stories (Yad Vashem)',
@@ -196,6 +196,51 @@ export const MYSTERIES: MysteryItem[] = [
       },
     ],
     linkedPersonIds: ['I500030', 'I500040', 'I500043', 'I500044', 'I500045', 'I500051'],
+  },
+  {
+    id: 'mys-family-clues',
+    title: 'Decode Family Naming Clues & the Kyiv (Podil) → Tashkent Tesler Lead',
+    priority: 'high',
+    branch: 'Tesler',
+    summary:
+      'Deep analysis of both our GEDCOM relationships and Yad Vashem’s 1944 evacuation lists uncovered five remarkable internal stories: (1) Yad Vashem records "P. Tesler" (#6522848) & "S. Tesler" (#6523102) — BOTH father initial "S." — living together at Volosskaya St. 31/8 in Kyiv’s Jewish Podil and evacuated to Lakhuti St. 15/3, Tashkent (Nov 1944), an unverified initial-only candidate for Rabbi Shimon’s sons Peter & Shlomo! (2) Two grandsons named Shimon Tesler (via Boris & David) signal Rabbi Shimon passed away before their births. (3) Three descendants named Raisa (Raisa Tesler, Raisa Bezman, Raya Strigevsky). (4) Rebeka Tesler married Samuil Tesler (same-surname union!). (5) Lilya Gutnik married Lev Kamenetsky (widowed, F500021) and later Issak Kamenetsky (F500025).',
+    whyItMatters:
+      'These internal clues turn bare names into real human biographies — and confirming even one (like the Volosskaya St. 31/8 Kyiv address or Samuil Tesler’s parentage) unlocks whole branches and Soviet civil/evacuation files.',
+    hypotheses: [
+      'P. S. & S. S. Tesler on Volosskaya St. 31/8 (Kyiv Podil) may be Rabbi Shimon’s sons Peter & Shlomo (or daughter Soniya) who evacuated to Tashkent by Nov 1944.',
+      'Rebeka Tesler & Samuil Tesler (F500018) may be a rabbinic cousin marriage — or two separate Tesler lines from Zhytomyr/Korostyshiv.',
+      'After Lev Kamenetsky passed away, Lilya married Issak Kamenetsky — possibly a brother/relative of Lev, or a MyHeritage surname default.',
+    ],
+    nextSteps: [
+      'Request the original 1944 Tashkent evacuation card images for Yad Vashem #6522848 & #6523102 to see if full given names (Pyotr / Solomon / Shlomo) appear on the back or original ledger.',
+      'Ask family elders whether any Tesler brothers lived in Kyiv’s Podil (Volosskaya St.) or evacuated to Tashkent.',
+      'Contact descendants of Vova Nizovsky (I500100 — manually added in Sep 2025!) to collect living memories of Rabbi Shimon’s 13 children.',
+    ],
+    elderQuestions: [
+      'Did Great-Uncle Peter or Shlomo Tesler ever live on Volosskaya Street in Kyiv (Podil) or evacuate to Tashkent during WWII?',
+      'Was Samuil Tesler (Rebeka’s husband) a Tesler cousin, and how were Lev & Issak Kamenetsky related?',
+      'Were nieces Raisa Tesler (Boris’s daughter) and Raisa Bezman (Tzila’s daughter) named after Raisa (1907–1961), or after an earlier grandmother Rachel/Raizl?',
+    ],
+    searchPortals: [
+      { label: 'YV #6522848 (P. S. Tesler)', url: 'https://collections.yadvashem.org/en/names/6522848' },
+      { label: 'YV #6523102 (S. S. Tesler)', url: 'https://collections.yadvashem.org/en/names/6523102' },
+      { label: 'Yad Vashem — Tesler Kyiv', url: 'https://collections.yadvashem.org/en/names/search-results-names?page=1&gn_last_name=Tesler&gnt_last_name=yvSynonym&gn_place=Kiev&gnt_place=yvSynonym' },
+    ],
+    archiveLinks: [
+      {
+        label: 'Yad Vashem #6522848 — P. Tesler (Father: S., Kyiv → Tashkent 1944)',
+        callNumber: 'YV #6522848',
+        url: 'https://collections.yadvashem.org/en/names/6522848',
+        note: 'Address: Volosskaya St. 31/8, Kyiv → Lakhuti St. 15/3, Tashkent (Nov 1944). Unverified initial-only candidate.',
+      },
+      {
+        label: 'Yad Vashem #6523102 — S. Tesler (Father: S., Kyiv → Tashkent 1944)',
+        callNumber: 'YV #6523102',
+        url: 'https://collections.yadvashem.org/en/names/6523102',
+        note: 'Exact same Kyiv Podil & Tashkent addresses as P. Tesler (#6522848).',
+      },
+    ],
+    linkedPersonIds: ['I500036', 'I500049', 'I500050', 'I500044', 'I500062', 'I500068', 'I500057', 'I500066', 'I500100'],
   },
   {
     id: 'mys-gutnik-parents',

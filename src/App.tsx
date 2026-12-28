@@ -25,11 +25,20 @@ import { TimelineView } from './components/TimelineView';
 import { ARTIFACTS } from './data/artifactsData';
 import { ARCHIVE_STATS, ROOT_ID } from './data/familyData';
 import { MYSTERIES } from './data/mysteriesData';
+import { useLang } from './i18n/LanguageContext';
+import { Lang } from './i18n/uiTranslations';
 
 type MainTab = 'tree' | 'gallery' | 'map' | 'timeline' | 'mysteries';
 type TreeMode = 'family' | 'pedigree' | 'fan' | 'list';
 
+const LANG_OPTIONS: { code: Lang; label: string; title: string }[] = [
+  { code: 'en', label: 'EN', title: 'English' },
+  { code: 'he', label: 'עב', title: 'עברית' },
+  { code: 'ru', label: 'РУ', title: 'Русский' },
+];
+
 export default function App() {
+  const { lang, setLang, ui } = useLang();
   const [tab, setTab] = useState<MainTab>('tree');
   const [treeMode, setTreeMode] = useState<TreeMode>('family');
   const [focusId, setFocusId] = useState<string>(ROOT_ID);
@@ -76,6 +85,8 @@ export default function App() {
     setTab('tree');
   };
 
+  const intro = ui.intro[tab];
+
   return (
     <div className="app-shell">
       <header className="site-header">
@@ -90,40 +101,53 @@ export default function App() {
           >
             <img src="./favicon.svg" alt="" className="brand-mark" />
             <div>
-              <div className="brand-title">Strigevsky &amp; Demchenko</div>
-              <div className="brand-subtitle">Family History Archive</div>
+              <div className="brand-title">{ui.brandTitle}</div>
+              <div className="brand-subtitle">{ui.brandSubtitle}</div>
             </div>
           </button>
 
           <nav className="main-nav" aria-label="Primary navigation">
             <button className={`nav-btn ${tab === 'tree' ? 'active' : ''}`} onClick={() => setTab('tree')}>
-              <GitBranch size={14} /> Tree
+              <GitBranch size={14} /> {ui.nav.tree}
             </button>
             <button className={`nav-btn ${tab === 'gallery' ? 'active' : ''}`} onClick={() => setTab('gallery')}>
-              <ImageIcon size={14} /> Gallery
+              <ImageIcon size={14} /> {ui.nav.gallery}
             </button>
             <button className={`nav-btn ${tab === 'map' ? 'active' : ''}`} onClick={() => setTab('map')}>
-              <Compass size={14} /> Atlas
+              <Compass size={14} /> {ui.nav.map}
             </button>
             <button className={`nav-btn ${tab === 'timeline' ? 'active' : ''}`} onClick={() => setTab('timeline')}>
-              <Clock size={14} /> Timeline
+              <Clock size={14} /> {ui.nav.timeline}
             </button>
             <button className={`nav-btn ${tab === 'mysteries' ? 'active' : ''}`} onClick={() => setTab('mysteries')}>
-              <HelpCircle size={14} /> Mysteries
+              <HelpCircle size={14} /> {ui.nav.mysteries}
             </button>
           </nav>
 
           <div className="header-actions">
-            <button className="search-trigger" onClick={() => setSearchOpen(true)} aria-label="Search archive">
+            <div className="lang-switcher" role="group" aria-label="Language selector">
+              {LANG_OPTIONS.map((opt) => (
+                <button
+                  key={opt.code}
+                  className={`lang-btn ${lang === opt.code ? 'active' : ''}`}
+                  onClick={() => setLang(opt.code)}
+                  title={opt.title}
+                  aria-pressed={lang === opt.code}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+            <button className="search-trigger" onClick={() => setSearchOpen(true)} aria-label={ui.searchBtn}>
               <Search size={14} />
-              <span className="label-txt">Search archive…</span>
+              <span className="label-txt">{ui.searchBtn}</span>
               <span className="kbd">⌘K</span>
             </button>
             <button
               className="icon-btn"
               onClick={() => setDarkMode((d) => !d)}
-              aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
-              title={darkMode ? 'Light mode' : 'Dark mode'}
+              aria-label={darkMode ? ui.lightMode : ui.darkMode}
+              title={darkMode ? ui.lightMode : ui.darkMode}
             >
               {darkMode ? <Sun size={15} /> : <Moon size={15} />}
             </button>
@@ -135,74 +159,30 @@ export default function App() {
         {/* Editorial Intro Header */}
         <section className="intro-strip">
           <div>
-            <div className="intro-eyebrow">
-              {tab === 'tree'
-                ? 'Korostyshiv · Radomyshl · Zhytomyr · Kyiv · Israel'
-                : tab === 'gallery'
-                  ? 'Primary Photographs & Archival Manuscripts'
-                  : tab === 'map'
-                    ? 'Geography & Historical Migration'
-                    : tab === 'timeline'
-                      ? 'Dual-Track Chronology · 1602–2025'
-                      : 'Open Archival Questions & Primary Records'}
-            </div>
+            <div className="intro-eyebrow">{intro.eyebrow}</div>
             <h1 className="intro-title">
-              {tab === 'tree' && (
-                <>
-                  Both Sides of the <em>Family Ledger</em>
-                </>
-              )}
-              {tab === 'gallery' && (
-                <>
-                  Artifacts &amp; <em>Archival Gallery</em>
-                </>
-              )}
-              {tab === 'map' && (
-                <>
-                  Geography &amp; <em>Migration Atlas</em>
-                </>
-              )}
-              {tab === 'timeline' && (
-                <>
-                  Four Centuries of <em>Context</em>
-                </>
-              )}
-              {tab === 'mysteries' && (
-                <>
-                  Open Mysteries &amp; <em>Research Roadmap</em>
-                </>
-              )}
+              {intro.titleMain}
+              <em>{intro.titleEm}</em>
             </h1>
-            <p className="intro-lead">
-              {tab === 'tree' &&
-                'Tracing the maternal Strigevsky, Badun, Gutnik & Rabbi Shimon Tesler lines alongside the paternal Demchenko, Pismenko & Korol lines — distinguishing verified primary records from collaborative trees and family memory.'}
-              {tab === 'gallery' &&
-                'Including the 1927 studio portrait from V. Grzhibovsky in Radomyshl (with reverse stamp transcription), pre-war synagogues, the Teteriv River, and 1628–1683 Korostyshiv charters.'}
-              {tab === 'map' &&
-                'Mapping the ~22 km Teteriv River corridor between Korostyshiv and Radomyshl, the historic Radomysl uyezd archives, Kyiv, and contemporary family life in Israel.'}
-              {tab === 'timeline' &&
-                'Interleaving documented family milestones with pivotal historical events across Kiev Governorate, the Pale of Settlement, the 1919 pogroms, the Holocaust, and late-20th-century Aliyah.'}
-              {tab === 'mysteries' &&
-                'Direct links to surviving digitized Ukrainian archive books — including the 1907 Korostyshiv Jewish birth register and the 1908 Crown Rabbi dossier — ready to resolve each remaining brick wall.'}
-            </p>
+            <p className="intro-lead">{intro.lead}</p>
           </div>
 
           <div className="stats-row">
             <div className="stat-item">
               <div className="stat-value">{ARCHIVE_STATS.totalPeople}</div>
-              <div className="stat-label">Individuals</div>
+              <div className="stat-label">{ui.stats.individuals}</div>
             </div>
             <div className="stat-item">
               <div className="stat-value">{ARCHIVE_STATS.totalBranches}</div>
-              <div className="stat-label">Surnames</div>
+              <div className="stat-label">{ui.stats.surnames}</div>
             </div>
             <div className="stat-item">
               <div className="stat-value">{ARTIFACTS.length}</div>
-              <div className="stat-label">Artifacts</div>
+              <div className="stat-label">{ui.stats.artifacts}</div>
             </div>
             <div className="stat-item">
               <div className="stat-value">{MYSTERIES.length}</div>
-              <div className="stat-label">Mysteries</div>
+              <div className="stat-label">{ui.stats.mysteries}</div>
             </div>
           </div>
         </section>
@@ -216,25 +196,25 @@ export default function App() {
                   className={`seg-btn ${treeMode === 'family' ? 'active' : ''}`}
                   onClick={() => setTreeMode('family')}
                 >
-                  <Network size={14} /> Family View
+                  <Network size={14} /> {ui.treeModes.family}
                 </button>
                 <button
                   className={`seg-btn ${treeMode === 'pedigree' ? 'active' : ''}`}
                   onClick={() => setTreeMode('pedigree')}
                 >
-                  <GitBranch size={14} /> Pedigree (8 Gen)
+                  <GitBranch size={14} /> {ui.treeModes.pedigree}
                 </button>
                 <button
                   className={`seg-btn ${treeMode === 'fan' ? 'active' : ''}`}
                   onClick={() => setTreeMode('fan')}
                 >
-                  <PieChart size={14} /> Radial Fan
+                  <PieChart size={14} /> {ui.treeModes.fan}
                 </button>
                 <button
                   className={`seg-btn ${treeMode === 'list' ? 'active' : ''}`}
                   onClick={() => setTreeMode('list')}
                 >
-                  <List size={14} /> Directory
+                  <List size={14} /> {ui.treeModes.list}
                 </button>
               </div>
 
@@ -242,7 +222,7 @@ export default function App() {
                 className="btn-outline"
                 onClick={() => openArtifactFromAnywhere('art-radomyshl-portrait-1927')}
               >
-                <ImageIcon size={13} /> Inspect 1927 Radomyshl Photo
+                <ImageIcon size={13} /> {ui.inspect1927Btn}
               </button>
             </div>
 
@@ -295,11 +275,9 @@ export default function App() {
 
       <footer className="site-footer">
         <div>
-          <strong>Strigevsky &amp; Demchenko Family Archive</strong> · Compiled from family GEDCOM (28 Dec 2026) &amp; public historical archives (TsDIAK, DAKO, ESJF, Wikimedia Commons).
+          <strong>{ui.footerLeftTitle}</strong> · {ui.footerLeftBody}
         </div>
-        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11 }}>
-          Press ⌘K / Ctrl+K to search · Evidence tiers explicitly distinguished
-        </div>
+        <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11 }}>{ui.footerRight}</div>
       </footer>
 
       <PersonDrawer

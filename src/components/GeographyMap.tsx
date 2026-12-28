@@ -4,6 +4,7 @@ import 'leaflet/dist/leaflet.css';
 import { ExternalLink } from 'lucide-react';
 import { MIGRATION_ROUTES, PLACES } from '../data/atlasData';
 import { PEOPLE_MAP } from '../data/familyData';
+import { useLang } from '../i18n/LanguageContext';
 
 interface Props {
   darkMode: boolean;
@@ -29,16 +30,22 @@ function curvePoints(a: [number, number], b: [number, number], steps = 28): [num
 }
 
 export const GeographyMap: React.FC<Props> = ({ darkMode, onSelectPerson, onSelectArtifact }) => {
+  const { ui, localizePlace, displayPersonName, lang } = useLang();
   const mapElRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const tileRef = useRef<L.TileLayer | null>(null);
   const [selectedId, setSelectedId] = useState<string>('korostyshiv');
   const [routeFilter, setRouteFilter] = useState<'all' | 'ukraine'>('all');
 
-  const selected = PLACES.find((p) => p.id === selectedId) || PLACES[0];
+  const localizedPlaces = PLACES.map(localizePlace);
+  const selected = localizedPlaces.find((p) => p.id === selectedId) || localizedPlaces[0];
 
   useEffect(() => {
-    if (!mapElRef.current || mapRef.current) return;
+    if (!mapElRef.current) return;
+    if (mapRef.current) {
+      mapRef.current.remove();
+      mapRef.current = null;
+    }
     const map = L.map(mapElRef.current, {
       center: [48.5, 30.2],
       zoom: 5,
@@ -47,13 +54,11 @@ export const GeographyMap: React.FC<Props> = ({ darkMode, onSelectPerson, onSele
     mapRef.current = map;
 
     const tileUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-
     tileRef.current = L.tileLayer(tileUrl, {
       attribution: '&copy; OpenStreetMap contributors',
       maxZoom: 18,
     }).addTo(map);
 
-    // Draw migration arcs
     MIGRATION_ROUTES.forEach((rt) => {
       const from = PLACES.find((p) => p.id === rt.from);
       const to = PLACES.find((p) => p.id === rt.to);
@@ -69,8 +74,7 @@ export const GeographyMap: React.FC<Props> = ({ darkMode, onSelectPerson, onSele
         .addTo(map);
     });
 
-    // Place markers
-    PLACES.forEach((pl) => {
+    PLACES.map(localizePlace).forEach((pl) => {
       const color = pl.side === 'maternal' ? '#38664d' : pl.side === 'both' ? '#9a6b2f' : '#3e5874';
       const marker = L.circleMarker(pl.coords, {
         radius: pl.id === 'korostyshiv' || pl.id === 'radomyshl' ? 9 : 7.5,
@@ -95,7 +99,7 @@ export const GeographyMap: React.FC<Props> = ({ darkMode, onSelectPerson, onSele
       map.remove();
       mapRef.current = null;
     };
-  }, []);
+  }, [lang, localizePlace]);
 
   useEffect(() => {
     if (!mapRef.current) return;
@@ -110,7 +114,7 @@ export const GeographyMap: React.FC<Props> = ({ darkMode, onSelectPerson, onSele
         { padding: [32, 32], animate: false }
       );
     }
-  }, [routeFilter]);
+  }, [routeFilter, lang]);
 
   const focusPlace = (id: string) => {
     setSelectedId(id);
@@ -128,19 +132,19 @@ export const GeographyMap: React.FC<Props> = ({ darkMode, onSelectPerson, onSele
             className={`seg-btn ${routeFilter === 'all' ? 'active' : ''}`}
             onClick={() => setRouteFilter('all')}
           >
-            Full Migration Arc (Ukraine → Israel)
+            {ui.map.fullArc}
           </button>
           <button
             className={`seg-btn ${routeFilter === 'ukraine' ? 'active' : ''}`}
             onClick={() => setRouteFilter('ukraine')}
           >
-            Zoom: Radomysl Uyezd Shtetls
+            {ui.map.zoomRadomysl}
           </button>
         </div>
         <div style={{ display: 'flex', gap: 14, fontSize: 11.5, color: 'var(--ink-muted)' }}>
-          <span className="legend-item"><span className="legend-swatch" style={{ background: '#38664d' }} /> Documented Line</span>
-          <span className="legend-item"><span className="legend-swatch" style={{ background: '#9a6b2f' }} /> Both Sides / Modern</span>
-          <span className="legend-item"><span className="legend-swatch" style={{ background: '#3e5874' }} /> Regional Lead / Archive</span>
+          <span className="legend-item"><span className="legend-swatch" style={{ background: '#38664d' }} /> {ui.map.legendDoc}</span>
+          <span className="legend-item"><span className="legend-swatch" style={{ background: '#9a6b2f' }} /> {ui.map.legendBoth}</span>
+          <span className="legend-item"><span className="legend-swatch" style={{ background: '#3e5874' }} /> {ui.map.legendRegional}</span>
         </div>
       </div>
 
@@ -152,7 +156,7 @@ export const GeographyMap: React.FC<Props> = ({ darkMode, onSelectPerson, onSele
         />
 
         <aside className="atlas-sidebar">
-          {PLACES.map((pl) => {
+          {localizedPlaces.map((pl) => {
             const isActive = pl.id === selected.id;
             return (
               <div
@@ -183,7 +187,7 @@ export const GeographyMap: React.FC<Props> = ({ darkMode, onSelectPerson, onSele
                       </div>
                     )}
                     {pl.communityHistory && (
-                      <p style={{ fontSize: 12, color: 'var(--ink-secondary)', margin: 0, lineHeight: 1.48, background: 'var(--bg-subtle)', padding: '8px 10px', borderRadius: 6 }}>
+                      <p style={{ fontSize: 12, color: 'var(--ink-secondary)', margin: 0, lineHeight: 1.5, background: 'var(--bg-subtle)', padding: '8px 10px', borderRadius: 6 }}>
                         {pl.communityHistory}
                       </p>
                     )}
@@ -202,7 +206,7 @@ export const GeographyMap: React.FC<Props> = ({ darkMode, onSelectPerson, onSele
                                 onSelectPerson(pid);
                               }}
                             >
-                              {person.givenName} {person.surname !== '—' ? person.surname : ''}
+                              {displayPersonName(person)}
                             </button>
                           );
                         })}
@@ -220,7 +224,7 @@ export const GeographyMap: React.FC<Props> = ({ darkMode, onSelectPerson, onSele
                               onSelectArtifact(aid);
                             }}
                           >
-                            View Artifact
+                            {ui.map.viewArtifact}
                           </button>
                         ))}
                       </div>

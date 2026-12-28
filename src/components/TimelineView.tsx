@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ExternalLink, Image as ImageIcon } from 'lucide-react';
 import { PEOPLE_MAP } from '../data/familyData';
 import { TIMELINE_EVENTS } from '../data/timelineData';
+import { useLang } from '../i18n/LanguageContext';
 import { EvidenceBadge } from './EvidenceBadge';
 
 interface Props {
@@ -10,27 +11,32 @@ interface Props {
 }
 
 export const TimelineView: React.FC<Props> = ({ onSelectPerson, onSelectArtifact }) => {
+  const { ui, localizeTimeline, displayPersonName } = useLang();
   const [filter, setFilter] = useState<'all' | 'family' | 'history'>('all');
 
-  const events = TIMELINE_EVENTS.filter((e) => filter === 'all' || e.track === filter);
+  const events = TIMELINE_EVENTS.filter((e) => filter === 'all' || e.track === filter).map(localizeTimeline);
 
   return (
     <div className="view-fade">
       <div className="toolbar" style={{ marginBottom: 18 }}>
         <div className="segmented">
           <button className={`seg-btn ${filter === 'all' ? 'active' : ''}`} onClick={() => setFilter('all')}>
-            Interleaved ({TIMELINE_EVENTS.length})
+            {ui.timeline.interleaved(TIMELINE_EVENTS.length)}
           </button>
           <button className={`seg-btn ${filter === 'family' ? 'active' : ''}`} onClick={() => setFilter('family')}>
-            Family Events
+            {ui.timeline.familyEvents}
           </button>
           <button className={`seg-btn ${filter === 'history' ? 'active' : ''}`} onClick={() => setFilter('history')}>
-            Regional History
+            {ui.timeline.regionalHistory}
           </button>
         </div>
         <div style={{ display: 'flex', gap: 14, fontSize: 11.5, color: 'var(--ink-muted)' }}>
-          <span className="legend-item"><span className="legend-swatch" style={{ background: 'var(--sage)' }} /> Family Milestone</span>
-          <span className="legend-item"><span className="legend-swatch" style={{ background: 'var(--slate)' }} /> Historical Context</span>
+          <span className="legend-item">
+            <span className="legend-swatch" style={{ background: 'var(--sage)' }} /> {ui.timeline.familyMilestone}
+          </span>
+          <span className="legend-item">
+            <span className="legend-swatch" style={{ background: 'var(--slate)' }} /> {ui.timeline.historicalContext}
+          </span>
         </div>
       </div>
 
@@ -42,7 +48,7 @@ export const TimelineView: React.FC<Props> = ({ onSelectPerson, onSelectArtifact
             <div className="tl-card">
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
                 <span className="intro-eyebrow" style={{ margin: 0, color: ev.track === 'family' ? 'var(--sage)' : 'var(--slate)' }}>
-                  {ev.track === 'family' ? 'Family Record' : 'Historical Context'} · {ev.location}
+                  {ev.track === 'family' ? ui.timeline.familyRecord : ui.timeline.historicalContext} · {ev.location}
                 </span>
                 {ev.evidence && <EvidenceBadge level={ev.evidence} compact />}
               </div>
@@ -54,7 +60,7 @@ export const TimelineView: React.FC<Props> = ({ onSelectPerson, onSelectArtifact
                   if (!p) return null;
                   return (
                     <button key={pid} className="chip" style={{ padding: '2px 9px', fontSize: 11.5 }} onClick={() => onSelectPerson(pid)}>
-                      {p.name}
+                      {displayPersonName(p)}
                     </button>
                   );
                 })}
@@ -64,12 +70,12 @@ export const TimelineView: React.FC<Props> = ({ onSelectPerson, onSelectArtifact
                     style={{ padding: '3px 10px', fontSize: 11.5 }}
                     onClick={() => onSelectArtifact(ev.linkedArtifactId!)}
                   >
-                    <ImageIcon size={12} /> Open Artifact
+                    <ImageIcon size={12} /> {ui.timeline.openArtifact}
                   </button>
                 )}
                 {ev.sourceUrl && (
                   <a href={ev.sourceUrl} target="_blank" rel="noreferrer" style={{ fontSize: 11.5, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                    Archival Source <ExternalLink size={11} />
+                    {ui.timeline.archivalSource} <ExternalLink size={11} />
                   </a>
                 )}
               </div>

@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { BookOpen, ChevronDown, ChevronUp, ExternalLink, Search } from 'lucide-react';
 import { ALL_BRANCHES, PEOPLE } from '../data/familyData';
 import { SURNAME_PROFILES } from '../data/surnamesData';
+import { useLang } from '../i18n/LanguageContext';
 import { BranchKey, EvidenceLevel } from '../types';
 import { EvidenceBadge } from './EvidenceBadge';
 
@@ -27,6 +28,7 @@ const SURNAME_SEARCH_INDEX: Record<string, string> = Object.fromEntries(
 );
 
 export const ListDirectory: React.FC<Props> = ({ onSelectPerson }) => {
+  const { ui, localizePerson, localizeSurname, branchLabel } = useLang();
   const [query, setQuery] = useState('');
   const [branch, setBranch] = useState<BranchKey | 'ALL'>('ALL');
   const [evidence, setEvidence] = useState<EvidenceLevel | 'ALL'>('ALL');
@@ -35,39 +37,44 @@ export const ListDirectory: React.FC<Props> = ({ onSelectPerson }) => {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return PEOPLE.filter((p) => {
-      if (branch !== 'ALL' && p.branch !== branch) return false;
-      if (evidence !== 'ALL' && p.evidence !== evidence) return false;
-      if (!q) return true;
-      const hay = [
-        p.name,
-        p.maidenName,
-        p.cyrillicName,
-        p.hebrewName,
-        p.branch,
-        p.occupation,
-        p.birthPlace,
-        p.id,
-        SURNAME_SEARCH_INDEX[p.branch] || '',
-      ]
-        .filter(Boolean)
-        .join(' ')
-        .toLowerCase();
-      return hay.includes(q);
-    }).sort((a, b) => {
-      if (sortBy === 'name') return a.name.localeCompare(b.name);
-      if (sortBy === 'branch') return a.branch.localeCompare(b.branch) || a.name.localeCompare(b.name);
-      return b.generationFromRoot - a.generationFromRoot || a.name.localeCompare(b.name);
-    });
-  }, [query, branch, evidence, sortBy]);
+    return PEOPLE.map((raw) => ({ raw, loc: localizePerson(raw) }))
+      .filter(({ raw, loc }) => {
+        if (branch !== 'ALL' && raw.branch !== branch) return false;
+        if (evidence !== 'ALL' && raw.evidence !== evidence) return false;
+        if (!q) return true;
+        const hay = [
+          raw.name,
+          loc.name,
+          raw.maidenName,
+          raw.cyrillicName,
+          raw.hebrewName,
+          raw.branch,
+          branchLabel(raw.branch),
+          loc.occupation,
+          loc.birthPlace,
+          raw.id,
+          SURNAME_SEARCH_INDEX[raw.branch] || '',
+        ]
+          .filter(Boolean)
+          .join(' ')
+          .toLowerCase();
+        return hay.includes(q);
+      })
+      .sort((a, b) => {
+        if (sortBy === 'name') return a.loc.name.localeCompare(b.loc.name);
+        if (sortBy === 'branch') return branchLabel(a.raw.branch).localeCompare(branchLabel(b.raw.branch)) || a.loc.name.localeCompare(b.loc.name);
+        return b.raw.generationFromRoot - a.raw.generationFromRoot || a.loc.name.localeCompare(b.loc.name);
+      });
+  }, [query, branch, evidence, sortBy, localizePerson, branchLabel]);
 
   const visibleProfiles = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return SURNAME_PROFILES.filter((sp) => {
+    return SURNAME_PROFILES.map(localizeSurname).filter((sp) => {
       if (branch !== 'ALL' && sp.branch !== branch) return false;
       if (!q) return true;
       const hay = [
         SURNAME_SEARCH_INDEX[sp.branch] || '',
+        branchLabel(sp.branch),
         sp.etymology,
         sp.category,
         sp.keyArchives.join(' '),
@@ -76,7 +83,7 @@ export const ListDirectory: React.FC<Props> = ({ onSelectPerson }) => {
         .toLowerCase();
       return hay.includes(q);
     });
-  }, [query, branch]);
+  }, [query, branch, localizeSurname, branchLabel]);
 
   return (
     <div className="view-fade">
@@ -85,43 +92,43 @@ export const ListDirectory: React.FC<Props> = ({ onSelectPerson }) => {
           <Search size={15} className="dir-input-icon" />
           <input
             className="dir-input"
-            placeholder="Search English, Cyrillic, Hebrew (טסלר), Polish…"
+            placeholder={ui.dirSearchPlaceholder}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
         </div>
 
         <label className="control-pill">
-          Evidence:
+          {ui.directory.evidenceLabel}
           <select value={evidence} onChange={(e) => setEvidence(e.target.value as EvidenceLevel | 'ALL')}>
-            <option value="ALL">All levels</option>
-            <option value="primary">Primary Record</option>
-            <option value="secondary">Secondary / Geni</option>
-            <option value="family">Family Memory</option>
+            <option value="ALL">{ui.directory.allLevels}</option>
+            <option value="primary">{ui.evidenceFull.primary}</option>
+            <option value="secondary">{ui.evidenceFull.secondary}</option>
+            <option value="family">{ui.evidenceFull.family}</option>
           </select>
         </label>
 
         <label className="control-pill">
-          Sort:
+          {ui.directory.sortLabel}
           <select value={sortBy} onChange={(e) => setSortBy(e.target.value as 'gen' | 'name' | 'branch')}>
-            <option value="gen">Generation (Oldest → Youngest)</option>
-            <option value="name">Alphabetical</option>
-            <option value="branch">Surname Branch</option>
+            <option value="gen">{ui.directory.sortGen}</option>
+            <option value="name">{ui.directory.sortName}</option>
+            <option value="branch">{ui.directory.sortBranch}</option>
           </select>
         </label>
 
-        <span style={{ fontSize: 12, color: 'var(--ink-muted)', marginLeft: 'auto' }}>
-          Showing <strong style={{ color: 'var(--ink)' }}>{filtered.length}</strong> of {PEOPLE.length} people
+        <span style={{ fontSize: 12, color: 'var(--ink-muted)', marginInlineStart: 'auto' }}>
+          {ui.directory.showing(filtered.length, PEOPLE.length)}
         </span>
       </div>
 
       <div className="filter-bar" style={{ gap: 6 }}>
         <button className={`chip ${branch === 'ALL' ? 'active' : ''}`} onClick={() => setBranch('ALL')}>
-          All Branches
+          {ui.directory.allBranches}
         </button>
         {ALL_BRANCHES.map((b) => (
           <button key={b} className={`chip ${branch === b ? 'active' : ''}`} onClick={() => setBranch(b)}>
-            {b}
+            {branchLabel(b)}
           </button>
         ))}
       </div>
@@ -132,10 +139,10 @@ export const ListDirectory: React.FC<Props> = ({ onSelectPerson }) => {
           onClick={() => setShowMatrix((v) => !v)}
           aria-expanded={showMatrix}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 9, flexWrap: 'wrap' }}>
             <BookOpen size={16} color="var(--brass)" />
-            <span className="matrix-heading">Surname Spelling &amp; Etymology Matrix</span>
-            <span className="matrix-sub">Hebrew · Yiddish · Cyrillic · Polish · Latin ({visibleProfiles.length} branches)</span>
+            <span className="matrix-heading">{ui.directory.matrixTitle}</span>
+            <span className="matrix-sub">{ui.directory.matrixSub(visibleProfiles.length)}</span>
           </div>
           {showMatrix ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
         </button>
@@ -157,8 +164,8 @@ export const ListDirectory: React.FC<Props> = ({ onSelectPerson }) => {
                 >
                   <div className="surname-card-head">
                     <div>
-                      <h4 className="surname-card-title">{sp.branch}</h4>
-                      <span className="surname-cat">{sp.category} · {sp.side}</span>
+                      <h4 className="surname-card-title">{branchLabel(sp.branch)}</h4>
+                      <span className="surname-cat">{sp.category} · {ui.sides[sp.side]}</span>
                     </div>
                     <span
                       className={`badge ${
@@ -170,10 +177,10 @@ export const ListDirectory: React.FC<Props> = ({ onSelectPerson }) => {
                       }`}
                     >
                       {sp.connectionStatus === 'Direct & Regional Records'
-                        ? 'Records'
+                        ? ui.directory.statusRecords
                         : sp.connectionStatus === 'Regional Cluster Only'
-                          ? 'Regional Lead'
-                          : 'Family Only'}
+                          ? ui.directory.statusRegional
+                          : ui.directory.statusFamily}
                     </span>
                   </div>
 
@@ -198,9 +205,7 @@ export const ListDirectory: React.FC<Props> = ({ onSelectPerson }) => {
 
                   <p className="surname-etym">
                     {sp.etymology}
-                    {sp.etymologySource && (
-                      <span className="surname-src"> — {sp.etymologySource}</span>
-                    )}
+                    {sp.etymologySource && <span className="surname-src"> — {sp.etymologySource}</span>}
                   </p>
 
                   <div className="surname-archives">
@@ -228,41 +233,43 @@ export const ListDirectory: React.FC<Props> = ({ onSelectPerson }) => {
         <table className="dir-table">
           <thead>
             <tr>
-              <th>Person</th>
-              <th>Branch</th>
-              <th>Side</th>
-              <th>Dates</th>
-              <th>Role / Notes</th>
-              <th>Evidence</th>
+              <th>{ui.directory.colPerson}</th>
+              <th>{ui.directory.colBranch}</th>
+              <th>{ui.directory.colSide}</th>
+              <th>{ui.directory.colDates}</th>
+              <th>{ui.directory.colRole}</th>
+              <th>{ui.directory.colEvidence}</th>
             </tr>
           </thead>
           <tbody>
-            {filtered.map((p) => (
+            {filtered.map(({ raw, loc: p }) => (
               <tr key={p.id} onClick={() => onSelectPerson(p.id)}>
                 <td>
                   <div className="dir-name">{p.name}</div>
-                  {(p.cyrillicName || p.hebrewName) && (
-                    <div className="dir-sub">{[p.cyrillicName, p.hebrewName].filter(Boolean).join(' · ')}</div>
+                  {(raw.name !== p.name || p.cyrillicName || p.hebrewName) && (
+                    <div className="dir-sub">
+                      {Array.from(new Set([raw.name, p.cyrillicName, p.hebrewName].filter((x) => x && x !== p.name))).join(' · ')}
+                    </div>
                   )}
                 </td>
                 <td>
-                  <span style={{ fontWeight: 500 }}>{p.branch}</span>
+                  <span style={{ fontWeight: 500 }}>{branchLabel(p.branch)}</span>
                 </td>
-                <td style={{ textTransform: 'capitalize', color: 'var(--ink-secondary)' }}>{p.side}</td>
+                <td style={{ color: 'var(--ink-secondary)' }}>{ui.sides[p.side]}</td>
                 <td style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--ink-secondary)' }}>
                   {p.birthDisplay || p.deathDisplay
                     ? `${p.birthDisplay || '?'} — ${p.deathDisplay || (p.deceased ? '?' : '')}`
                     : p.deceased
-                      ? 'Deceased'
+                      ? ui.drawer.deceased
                       : '—'}
                 </td>
                 <td style={{ maxWidth: 260, fontSize: 12.5, color: 'var(--ink-secondary)' }}>
                   {p.occupation ? (
                     <strong style={{ color: 'var(--brass)' }}>{p.occupation}</strong>
                   ) : p.dataFlag ? (
-                    <span style={{ color: 'var(--crimson)' }}>Data flag noted</span>
+                    <span style={{ color: 'var(--crimson)' }}>{ui.directory.dataFlagNoted}</span>
                   ) : p.artifactIds?.length ? (
-                    <span>{p.artifactIds.length} artifact{p.artifactIds.length > 1 ? 's' : ''} linked</span>
+                    <span>{ui.directory.artifactsLinked(p.artifactIds.length)}</span>
                   ) : (
                     '—'
                   )}

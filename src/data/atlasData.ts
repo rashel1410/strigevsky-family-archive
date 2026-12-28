@@ -18,9 +18,9 @@ export const PLACES: PlaceNode[] = [
       { label: '1989 / 2001', value: '215 / 41' },
     ],
     summary:
-      'Historic town on the Teteriv River in Radomysl uyezd (Kiev Governorate), now Zhytomyr Oblast. Home of Rabbi Shimon Tesler ("רב בעיר קורוסטישיב") and likely birthplace of Raisa (Rachel) Tesler Gutnik (1907–1961). Continuous Strigevsky chain: 1816 (DAKO 280-2-353 Стрижевский), 1834 (p. 411 Стрижавский), 1862/1865 births (TsDIAK 663-1-23/26), exact-date 1890–1901 Korostyshev Strigevsky births preserved in ANU Tree 13552 (pre-1820 Kuldiga spine unverified; 0 Solomon/Olga/Mark match), plus 1897 Litvak (384-9-153)!',
+      'Historic shtetl on the Teteriv River (Yiddish: Korshev) in Radomysl uyezd, Kiev Governorate. Home of Rabbi Shimon Tesler ("רב בעיר קורוסטישיב") and likely birthplace of Raisa (Rachel) Tesler Gutnik (1907–1961). Continuous Strigevsky chain: 1816 (DAKO 280-2-353 Стрижевский), 1834 (p. 411 Стрижавский), 1862/1865 births (TsDIAK 663-1-23/26), exact-date 1890–1901 Korostyshev Strigevsky births in ANU Tree 13552 (audited: 0 Solomon/Olga/Mark match), plus 1897 Litvak (384-9-153).',
     communityHistory:
-      'A synagogue stood by 1602; the 1628 tax register and 1683 estate lustration survive on Wikimedia Commons. ANU Tree 13552 preserves genuine late-19th-century Korostyshev births (Yakov 8 Feb 1896, Isruel Moysha 2 Sep 1897, Etel 22 Jun 1899, Rukhel 27 May 1901, Sura 4 Nov 1901) alongside a Kishinev branch (Rafael 1835–1899, Shifra 1841–1913) — though its stitched pre-1820 Latvia/Lithuania root is unverified. Additional records: 1830 Recruits (DAKO 280-164-232), 1853–54 synagogue census (Deich), 1886 Pirke ha-Ne’ezar, 1886–90 Korobochka (DAKO 1-126-176), 1912 Ohole-Shem, and YIVO RG 80 Folder 172 (1919 pogroms). Occupied July 9, 1941; Kruglov (II:B pp. 1538–1539).',
+      'Synagogue by 1602; Hasidic court founded by Rabbi Moshe Twersky (1789–1866, grandson of both the Chernobyl Maggid and R. Aharon of Karlin). In 1903, poet Chaim Nachman Bialik secluded himself 5 months in Korostyshiv’s forest to write "Be-Ir ha-Haregah" (In the City of Slaughter) while Menakhem Bialik served as town rabbi; hometown of Yiddish poet Dovid Hofshteyn (1889–1952). By 1914: 6 synagogues, 4 Jewish doctors, and 13 cloth factories employing 500 workers — 450 of them Jewish young women! Survived 1918–19 pogroms (becoming a refuge: 3,000→3,525 Jews in 1923 JDC report, with an orphanage for 35 pogrom orphans and an Aug 2, 1923 fire). Occupied July 9, 1941; ~2,000+ murdered at Dolina tract Sept 1941 (Valentina Shapovalova diary; Polia Maslovskaya; 1945 victim list by veteran Idl Raykh; audited 15 Bezman victims on Yad Vashem). Post-war wooden synagogue reopened at Red Square 36 (1946–1980s, unofficial rabbi Meir Oislender).',
     archiveLinks: [
       { label: 'ANU Tree 13552 (Audited 1890–1901)', url: 'https://dbs.anumuseum.org.il/skn/e22584571' },
       { label: 'ANU Korostyshev (74 Trees)', url: 'https://dbs.anumuseum.org.il/skn/he/c6/BH/Search#query=Korostyshev' },
@@ -29,8 +29,9 @@ export const PLACES: PlaceNode[] = [
       { label: '1850–1865 Births Excel (1862/65!)', url: 'https://forum.j-roots.info/viewtopic.php?t=5951&start=20' },
       { label: 'YIVO RG 791 — Korostishever Aid Society (US)', url: 'https://archives.cjh.org/repositories/7/resources/21626' },
       { label: 'YIVO RG 80 — 1919 Pogrom Materials (Online!)', url: 'https://archives.cjh.org/repositories/7/archival_objects/893934' },
-      { label: 'YV Bezman Korostyshev (15 Victims)', url: 'https://collections.yadvashem.org/en/names/search-results-names?page=1&gn_last_name=Bezman&gnt_last_name=yvSynonym&gn_place=Korostyshev&gnt_place=yvSynonym' },
+      { label: 'YV Bezman Korostyshev (15 Audited)', url: 'https://collections.yadvashem.org/en/names/search-results-names?page=1&gn_last_name=Bezman&gnt_last_name=yvSynonym&gn_place=Korostyshev&gnt_place=yvSynonym' },
       { label: 'Project Zikaron — Korostyshiv (#94557)', url: 'https://www.zikaron.tourolib.org/town/94557' },
+      { label: 'JewUA Korostyshiv (1913–1945 Chronicle)', url: 'https://jewua.org/korostyshev/' },
       { label: 'MyShtetl Korostyshiv (1946–53 Synagogue)', url: 'https://myshtetl.org/zhitomirskaja/korostyshev.html' },
     ],
     linkedPersonIds: ['I500036', 'I500037', 'I500030', 'I500040', 'I500041', 'I500042', 'I500043', 'I500044', 'I500045', 'I500046'],
@@ -80,15 +81,16 @@ export const PLACES: PlaceNode[] = [
       { label: 'Sept 6, 1941', value: '1,668 murdered' },
     ],
     summary:
-      'Former district seat (uyezd capital) governing Korostyshiv (1797–1925), ~22 km north along the Teteriv River. Location of V. Grzhibovsky’s studio (1927 portrait № 5). ANU Museum hosts the official community profile (e152602) & 297 family tree hits. Major 1897 Census hits (DAKO 384-9-2..16): Strizhevsky (Delo 7), Teslerov (Delo 11), Kamenetsky (Delo 3), plus Gutnik & Bezman/Bezmin in the 1897 uyezd master index.',
+      'Former district seat (uyezd capital) governing Korostyshiv (1797–1925), ~22 km north along the Teteriv River. Location of V. B. Grzhibovsky’s photo studio (verified in 1913 FotoTikon — survived WWI & 1919 pogroms to take Raisa’s 1927 portrait № 5!). Major 1897 Census hits (DAKO 384-9-*): Strizhevsky (Delo 7), Teslerov (Delo 11), Kamenetsky (Delo 3), plus Gutnik & Bezman in the master index.',
     communityHistory:
-      'By 1897 Radomysl uyezd counted 41,506 Jews. Additional leads: 1894 Rabbi Election file (DAKO 1-131-1289, 144 pp.), 1830 Recruits (DAKO 280-164-232), Samuel Kipnis diaries (1963), and Radomysler Benevolent Society (NY 1904, YIVO RG 814). Occupied July 1941; Sept 6, 1941 Sonderkommando 4a murdered 1,107 adults and 561 children (GARF 7021-60-309; USHMM SourceId=32423 preserves 1,408 names from 416 families). Note: separate from Polish Radomyśl Wielki (ANU e190395).',
+      'By 1897: Great Synagogue + 7 prayer houses, Jewish hospital, Talmud Torah, and 5 Jewish schools. Tragedy struck on March 4, 1919 (YIVO Tcherikower RG-80): Ataman Sokolovsky’s pogromists murdered the Radomyshl Hasidic Rebbe Avraham Yehoshua Heschel Twersky (57) and his son Rabbi Mordechai Yisrael (33); only 10 men received a permit to bury them under Red Army gunfire as ~1,000 Jews fled the city. Their ohel still stands in Radomyshl’s Jewish cemetery (Kuzma Skryabin St. 71, ~500 gravestones from 1901 surveyed by ESJF). Occupied July 9, 1941; Sept 6, 1941 Sonderkommando 4a shot 1,107 adults and auxiliary police murdered 561 children at Cherchi & Kuzmichiv Ravines (USHMM SourceId=32423 preserves 1,408 names). Separate from Polish Radomyśl Wielki (ANU e190395).',
     archiveLinks: [
+      { label: 'FotoTikon (V. B. Grzhibovsky, 1913)', url: 'http://fototikon.blogspot.com/2016/04/kievskaya-gubernia-vse-fotatelie-1840-1917.html' },
       { label: 'ANU Community — Radomysl (e152602)', url: 'https://dbs.anumuseum.org.il/skn/e152602' },
       { label: 'DAKO 384-9-7 (1897 — Strizhevsky!)', url: 'https://uk.wikisource.org/wiki/%D0%90%D1%80%D1%85%D1%96%D0%B2:%D0%94%D0%90%D0%9A%D0%9E/384/9/7' },
       { label: '1897 Master Uyezd Index (Gutnik/Bezman)', url: 'https://www.forum.j-roots.info/viewtopic.php?t=9231' },
       { label: 'YIVO RG 814 — Radomysler Society (NY)', url: 'https://archives.cjh.org/repositories/7/resources/21648' },
-      { label: 'Project Zikaron — Radomyshl (#94790)', url: 'https://www.zikaron.tourolib.org/town/94790' },
+      { label: 'Project MUSE (1919 Rebbe Testimony)', url: 'https://muse.jhu.edu/article/976468' },
       { label: 'Yad Vashem — Radomyshl Untold Stories', url: 'https://collections.yadvashem.org/en/untold-stories/community/14622188-Radomyshl' },
       { label: 'USHMM SourceId=32423 (1941 Victims List)', url: 'https://www.ushmm.org/online/hsv/source_view.php?SourceId=32423' },
     ],
@@ -252,8 +254,9 @@ export const PLACES: PlaceNode[] = [
     side: 'both',
     branches: ['Strigevsky', 'Demchenko', 'Pismenko', 'Gutnik', 'Badun', 'Dunayevsky'],
     summary:
-      'Capital of the historic Kiev Governorate (governing Korostyshiv & Radomyshl for 128 years). Primary repository for TsDIAK (1844–1916 Korostyshiv registers) and DAKO (1795–1858 revision lists, 1897 Census, 1908 Crown Rabbi file). Kyiv surname indexes and DAKO 280-2-440 also document Dunayevsky (Дунаевский).',
+      'Capital of the historic Kiev Governorate (governing Korostyshiv & Radomyshl for 128 years). Primary repository for TsDIAK (1844–1916 Korostyshiv registers) and DAKO (1795–1858 revision lists, 1897 Census, 1908 Crown Rabbi file). High-priority WWII evacuation lead: Yad Vashem (#6522848 & #6523102) lists "P. Tesler" & "S. Tesler" (both father initial "S.") at Volosskaya St. 31/8 (historic Jewish Podil) evacuated to Tashkent in Nov 1944 — unverified candidate for Peter & Shlomo Tesler. Kyiv’s Babi Yar Memorial Book also records regional Strizhevskaya women and 44 Dunayevsky victims.',
     archiveLinks: [
+      { label: 'YV #6522848 (Podil → Tashkent Tesler Lead)', url: 'https://collections.yadvashem.org/en/names/6522848' },
       { label: 'Wikimedia Category: Korostyshiv Archive PDFs', url: 'https://commons.wikimedia.org/wiki/Category:History_of_Korostyshiv' },
       { label: 'J-Roots Kyiv Index (Dunayevsky)', url: 'https://forum.j-roots.info/viewtopic.php?t=4057&start=160' },
       { label: 'Kiev Gubernia Duma Voter Lists (JewishGen)', url: 'https://www.jewishgen.org/Ukraine/OTW_PRV_Kiev_Duma.asp' },

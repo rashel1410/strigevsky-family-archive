@@ -9,6 +9,7 @@ import {
   getSpouses,
   PEOPLE_MAP,
 } from '../data/familyData';
+import { useLang } from '../i18n/LanguageContext';
 import { EvidenceBadge } from './EvidenceBadge';
 
 interface Props {
@@ -26,7 +27,9 @@ export const PersonDrawer: React.FC<Props> = ({
   onFocusInTree,
   onSelectArtifact,
 }) => {
-  const person = personId ? PEOPLE_MAP[personId] || null : null;
+  const { ui, localizePerson, localizeArtifact, displayPersonName, branchLabel, dir } = useLang();
+  const rawPerson = personId ? PEOPLE_MAP[personId] || null : null;
+  const person = rawPerson ? localizePerson(rawPerson) : null;
 
   useEffect(() => {
     if (!person) return;
@@ -37,7 +40,7 @@ export const PersonDrawer: React.FC<Props> = ({
     return () => window.removeEventListener('keydown', onKey);
   }, [person, onClose]);
 
-  if (!person) return null;
+  if (!person || !rawPerson) return null;
 
   const { father, mother } = getParents(person.id);
   const spouses = getSpouses(person.id);
@@ -46,24 +49,27 @@ export const PersonDrawer: React.FC<Props> = ({
   const auntsUncles = getAuntsUncles(person.id);
   const linkedArtifacts = (person.artifactIds || [])
     .map((id) => ARTIFACTS.find((a) => a.id === id))
-    .filter(Boolean);
+    .filter(Boolean)
+    .map((a) => localizeArtifact(a!));
 
   return (
     <>
       <div className="drawer-overlay" onClick={onClose} />
-      <aside className="drawer-panel" role="dialog" aria-label={`Dossier for ${person.name}`}>
+      <aside className="drawer-panel" role="dialog" aria-label={person.name}>
         <div className="drawer-header">
           <div style={{ minWidth: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <EvidenceBadge level={person.evidence} />
               <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--ink-muted)' }}>
-                {person.branch} · {person.id}
+                {branchLabel(person.branch)} · {person.id}
               </span>
             </div>
             <h2 className="drawer-name">{person.name}</h2>
-            {(person.cyrillicName || person.hebrewName) && (
+            {(rawPerson.name !== person.name || person.cyrillicName || person.hebrewName) && (
               <div style={{ fontSize: 12.5, color: 'var(--ink-muted)' }}>
-                {[person.cyrillicName, person.hebrewName].filter(Boolean).join(' · ')}
+                {Array.from(
+                  new Set([rawPerson.name, person.cyrillicName, person.hebrewName].filter((x) => x && x !== person.name))
+                ).join(' · ')}
               </div>
             )}
           </div>
@@ -84,9 +90,13 @@ export const PersonDrawer: React.FC<Props> = ({
               }}
               onClick={() => onSelectArtifact('art-radomyshl-portrait-1927')}
             >
-              <img src={person.photo} alt={person.name} style={{ width: '100%', height: 220, display: 'block', objectFit: 'cover', objectPosition: 'center 25%' }} />
+              <img
+                src={person.photo}
+                alt={person.name}
+                style={{ width: '100%', height: 220, display: 'block', objectFit: 'cover', objectPosition: 'center 25%' }}
+              />
               <div style={{ padding: '6px 10px', fontSize: 11, color: 'var(--ink-muted)', background: 'var(--bg-subtle)' }}>
-                1927 Studio Portrait, Radomyshl · Click to inspect in Lightbox
+                {ui.drawer.photoCaption}
               </div>
             </div>
           )}
@@ -105,21 +115,21 @@ export const PersonDrawer: React.FC<Props> = ({
             }}
           >
             <div>
-              <div className="intro-eyebrow" style={{ marginBottom: 2 }}>Birth</div>
-              <div>{person.birthDisplay || 'Unknown'}</div>
+              <div className="intro-eyebrow" style={{ marginBottom: 2 }}>{ui.drawer.birth}</div>
+              <div>{person.birthDisplay || ui.drawer.unknown}</div>
               {person.birthPlace && <div style={{ fontSize: 11.5, color: 'var(--ink-muted)' }}>{person.birthPlace}</div>}
             </div>
             <div>
-              <div className="intro-eyebrow" style={{ marginBottom: 2 }}>Death</div>
-              <div>{person.deathDisplay || (person.deceased ? 'Deceased' : 'Living / unrecorded')}</div>
+              <div className="intro-eyebrow" style={{ marginBottom: 2 }}>{ui.drawer.death}</div>
+              <div>{person.deathDisplay || (person.deceased ? ui.drawer.deceased : ui.drawer.living)}</div>
             </div>
             {person.occupation && (
               <div style={{ gridColumn: '1 / -1', borderTop: '1px solid var(--border)', paddingTop: 8 }}>
-                <div className="intro-eyebrow" style={{ marginBottom: 2 }}>Occupation / Title</div>
+                <div className="intro-eyebrow" style={{ marginBottom: 2 }}>{ui.drawer.occupation}</div>
                 <div style={{ fontWeight: 600, color: 'var(--brass)' }}>{person.occupation}</div>
                 {person.occupationOriginal && (
-                  <div style={{ fontSize: 12, color: 'var(--ink-muted)', direction: 'rtl', textAlign: 'left' }}>
-                    Original: {person.occupationOriginal}
+                  <div style={{ fontSize: 12, color: 'var(--ink-muted)', direction: 'rtl', textAlign: dir === 'rtl' ? 'right' : 'left' }}>
+                    {ui.drawer.originalLabel} {person.occupationOriginal}
                   </div>
                 )}
               </div>
@@ -127,59 +137,62 @@ export const PersonDrawer: React.FC<Props> = ({
           </div>
 
           <button className="btn-outline" onClick={() => onFocusInTree(person.id)}>
-            <Crosshair size={14} /> Center Tree on {person.givenName}
+            <Crosshair size={14} /> {ui.drawer.centerTree(person.givenName)}
           </button>
 
           {person.dataFlag && (
             <div className="flag-box">
-              <strong>Archival Data Flag:</strong> {person.dataFlag}
+              <strong>{ui.drawer.dataFlagTitle}</strong> {person.dataFlag}
             </div>
           )}
 
           {/* Story */}
           <div>
-            <div className="drawer-section-title">Biographical Note</div>
-            <p style={{ margin: 0, fontSize: 13.5, color: 'var(--ink-secondary)', lineHeight: 1.62 }}>{person.story}</p>
+            <div className="drawer-section-title">{ui.drawer.biographicalNote}</div>
+            <p style={{ margin: 0, fontSize: 13.5, color: 'var(--ink-secondary)', lineHeight: 1.65 }}>{person.story}</p>
           </div>
 
           {/* Family Links */}
           <div>
-            <div className="drawer-section-title">Family Connections</div>
+            <div className="drawer-section-title">{ui.drawer.familyConnections}</div>
             <div className="drawer-link-grid">
               {father && (
                 <button className="rel-link" onClick={() => onSelectPerson(father.id)}>
-                  <span>{father.name}</span>
-                  <span className="rel-role">Father</span>
+                  <span>{displayPersonName(father)}</span>
+                  <span className="rel-role">{ui.drawer.relFather}</span>
                 </button>
               )}
               {mother && (
                 <button className="rel-link" onClick={() => onSelectPerson(mother.id)}>
-                  <span>{mother.name}</span>
-                  <span className="rel-role">Mother</span>
+                  <span>{displayPersonName(mother)}</span>
+                  <span className="rel-role">{ui.drawer.relMother}</span>
                 </button>
               )}
               {spouses.map(({ spouse, fam }) => (
                 <button key={spouse.id} className="rel-link" onClick={() => onSelectPerson(spouse.id)}>
-                  <span>{spouse.name}</span>
-                  <span className="rel-role">Spouse{fam.marriageDate ? ` · m. ${fam.marriageDate}` : ''}</span>
+                  <span>{displayPersonName(spouse)}</span>
+                  <span className="rel-role">
+                    {ui.drawer.relSpouse}
+                    {fam.marriageDate ? ` · ${ui.drawer.marriedShort} ${fam.marriageDate}` : ''}
+                  </span>
                 </button>
               ))}
               {siblings.map((s) => (
                 <button key={s.id} className="rel-link" onClick={() => onSelectPerson(s.id)}>
-                  <span>{s.name}</span>
-                  <span className="rel-role">Sibling</span>
+                  <span>{displayPersonName(s)}</span>
+                  <span className="rel-role">{ui.drawer.relSibling}</span>
                 </button>
               ))}
               {children.map((c) => (
                 <button key={c.id} className="rel-link" onClick={() => onSelectPerson(c.id)}>
-                  <span>{c.name}</span>
-                  <span className="rel-role">Child</span>
+                  <span>{displayPersonName(c)}</span>
+                  <span className="rel-role">{ui.drawer.relChild}</span>
                 </button>
               ))}
               {auntsUncles.slice(0, 6).map((a) => (
                 <button key={a.person.id} className="rel-link" onClick={() => onSelectPerson(a.person.id)}>
-                  <span>{a.person.name}</span>
-                  <span className="rel-role">{a.side} Aunt/Uncle</span>
+                  <span>{displayPersonName(a.person)}</span>
+                  <span className="rel-role">{ui.drawer.relAuntUncle(a.side)}</span>
                 </button>
               ))}
             </div>
@@ -188,15 +201,15 @@ export const PersonDrawer: React.FC<Props> = ({
           {/* Artifacts */}
           {linkedArtifacts.length > 0 && (
             <div>
-              <div className="drawer-section-title">Linked Artifacts ({linkedArtifacts.length})</div>
+              <div className="drawer-section-title">{ui.drawer.linkedArtifacts(linkedArtifacts.length)}</div>
               <div className="drawer-link-grid">
                 {linkedArtifacts.map((art) => (
-                  <button key={art!.id} className="rel-link" onClick={() => onSelectArtifact(art!.id)}>
+                  <button key={art.id} className="rel-link" onClick={() => onSelectArtifact(art.id)}>
                     <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
                       <ImageIcon size={13} color="var(--brass)" />
-                      {art!.title}
+                      {art.title}
                     </span>
-                    <span className="rel-role">{art!.yearDisplay}</span>
+                    <span className="rel-role">{art.yearDisplay}</span>
                   </button>
                 ))}
               </div>
@@ -206,7 +219,7 @@ export const PersonDrawer: React.FC<Props> = ({
           {/* Research Notes */}
           {person.notes.length > 0 && (
             <div>
-              <div className="drawer-section-title">Research Notes</div>
+              <div className="drawer-section-title">{ui.drawer.researchNotes}</div>
               <ul style={{ margin: 0, paddingLeft: 18, fontSize: 12.8, color: 'var(--ink-secondary)' }}>
                 {person.notes.map((n, i) => (
                   <li key={i} style={{ marginBottom: 6 }}>{n}</li>
@@ -217,7 +230,7 @@ export const PersonDrawer: React.FC<Props> = ({
 
           {/* Sources & Translations */}
           <div>
-            <div className="drawer-section-title">Sources &amp; Citations ({person.sources.length})</div>
+            <div className="drawer-section-title">{ui.drawer.sourcesTitle(person.sources.length)}</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {person.sources.map((src) => (
                 <div key={src.id} className="source-card">
@@ -230,18 +243,23 @@ export const PersonDrawer: React.FC<Props> = ({
                   </div>
                   {src.originalText && (
                     <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11.5, color: 'var(--ink)', marginTop: 3 }}>
-                      Original: {src.originalText}
+                      {ui.drawer.originalLabel} {src.originalText}
                     </div>
                   )}
                   {src.translation && (
                     <div style={{ fontFamily: 'var(--font-serif)', fontSize: 13.5, fontStyle: 'italic', color: 'var(--brass)' }}>
-                      Translation: {src.translation}
+                      {ui.drawer.translationLabel} {src.translation}
                     </div>
                   )}
                   {src.note && <div style={{ fontSize: 11.5, color: 'var(--ink-secondary)' }}>{src.note}</div>}
                   {src.url && (
-                    <a href={src.url} target="_blank" rel="noreferrer" style={{ fontSize: 11.5, display: 'inline-flex', alignItems: 'center', gap: 4, marginTop: 3 }}>
-                      Open source <ExternalLink size={11} />
+                    <a
+                      href={src.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      style={{ fontSize: 11.5, display: 'inline-flex', alignItems: 'center', gap: 4, marginTop: 3 }}
+                    >
+                      {ui.drawer.openSource} <ExternalLink size={11} />
                     </a>
                   )}
                 </div>
