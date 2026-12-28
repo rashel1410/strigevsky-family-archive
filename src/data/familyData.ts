@@ -113,7 +113,7 @@ const ENRICH: Record<string, EnrichMeta> = {
   I500003: {
     displayName: 'Rashel Strigevsky',
     cyrillicName: 'Рашель Стрижевская',
-    hebrewName: 'רחל סטריז׳בסקי',
+    hebrewName: 'רשל סטריז׳בסקי',
     birthPlace: 'Family record (exact city pending)',
     evidence: 'family',
     story:

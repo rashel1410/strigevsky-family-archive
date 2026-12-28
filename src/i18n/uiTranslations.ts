@@ -505,7 +505,7 @@ export const UI_TRANSLATIONS: Record<Lang, UiStrings> = {
     familyView: {
       focusedOn: 'מוקד התצוגה:',
       clickHint: 'לחיצה על כרטיס פותחת תיק אישי · לחיצה כפולה ממקדת את העץ',
-      resetRoot: 'חזרה לרחל (ראשל)',
+      resetRoot: 'חזרה לרשל',
       gen4: 'דור ד׳ · סבים רבא וסבתות רבא',
       gen3: 'דור ג׳ · סבים וסבתות (שני הצדדים)',
       gen2: 'דור ב׳ · הורים, דודים ודודות',
@@ -911,7 +911,7 @@ const GIVEN_RU: Record<string, string> = {
 };
 
 const GIVEN_HE: Record<string, string> = {
-  Rashel: 'ראשל', Vadim: 'ואדים', Raisa: 'ראיסה', Raya: 'רעיה', Vladimir: 'ולדימיר',
+  Rashel: 'רשל', Vadim: 'ואדים', Raisa: 'ראיסה', Raya: 'רעיה', Vladimir: 'ולדימיר',
   Olga: 'אולגה', Larisa: 'לריסה', Vera: 'ורה', Maxim: 'מקסים', Marina: 'מרינה',
   Maria: 'מריה', Leonid: 'לאוניד', Genya: 'גניה', Oleg: 'אולג', Georgy: 'גאורגי',
   Elena: 'אלנה', Nastya: 'נסטיה', Natalia: 'נטליה', Yuri: 'יורי', Kostya: 'קוסטיה',
