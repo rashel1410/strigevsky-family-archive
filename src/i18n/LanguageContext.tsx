@@ -1,6 +1,13 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { Artifact, BranchKey, MysteryItem, Person, PlaceNode, SurnameProfile, TimelineEvent } from '../types';
 import { MYSTERIES_LOC, PLACES_LOC, SURNAMES_LOC, TIMELINE_LOC } from './contentAtlasTimelineMysteries';
+import {
+  ARTIFACTS_UPDATES,
+  MYSTERIES_UPDATES,
+  PEOPLE_UPDATES,
+  PLACES_UPDATES,
+  TIMELINE_UPDATES,
+} from './contentDec2026Updates';
 import { ARTIFACTS_LOC, PEOPLE_LOC } from './contentPeopleAndArtifacts';
 import { Lang, translateNameToken, UI_TRANSLATIONS, UiStrings } from './uiTranslations';
 
@@ -78,7 +85,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
     const localizePerson = (p: Person): Person => {
       if (lang === 'en') return p;
-      const loc = PEOPLE_LOC[lang][p.id];
+      const base = PEOPLE_LOC[lang][p.id];
+      const upd = PEOPLE_UPDATES[lang][p.id];
+      const loc = upd ? { ...(base || {}), ...upd } : base;
       const bLbl = branchLabel(p.branch);
       const isGeni = p.sources.some((s) => s.type === 'geni-tree');
       const fallbackStory = isGeni ? ui.drawer.defaultGeniStory(bLbl) : ui.drawer.defaultFamilyStory(bLbl);
@@ -104,7 +113,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
     const localizeArtifact = (a: Artifact): Artifact => {
       if (lang === 'en') return a;
-      const loc = ARTIFACTS_LOC[lang][a.id];
+      const base = ARTIFACTS_LOC[lang][a.id];
+      const upd = ARTIFACTS_UPDATES[lang][a.id];
+      const loc = upd ? { ...(base || {}), ...upd } : base;
       if (!loc) return a;
       return {
         ...a,
@@ -116,12 +127,18 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         caveat: loc.caveat ?? a.caveat,
         provenance: loc.provenance ?? a.provenance,
         citation: loc.citation ?? a.citation,
+        annotations: a.annotations?.map((ann) => {
+          const al = loc.annotations?.[ann.id];
+          return al ? { ...ann, label: al.label, detail: al.detail } : ann;
+        }),
       };
     };
 
     const localizePlace = (pl: PlaceNode): PlaceNode => {
       if (lang === 'en') return pl;
-      const loc = PLACES_LOC[lang][pl.id];
+      const base = PLACES_LOC[lang][pl.id];
+      const upd = PLACES_UPDATES[lang][pl.id];
+      const loc = upd ? { ...(base || {}), ...upd } : base;
       if (!loc) return pl;
       return {
         ...pl,
@@ -135,7 +152,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
     const localizeTimeline = (ev: TimelineEvent): TimelineEvent => {
       if (lang === 'en') return ev;
-      const loc = TIMELINE_LOC[lang][ev.id];
+      const base = TIMELINE_LOC[lang][ev.id];
+      const upd = TIMELINE_UPDATES[lang][ev.id];
+      const loc = upd ? { ...(base || {}), ...upd } : base;
       if (!loc) return ev;
       return {
         ...ev,
@@ -148,7 +167,9 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
     const localizeMystery = (m: MysteryItem): MysteryItem => {
       if (lang === 'en') return m;
-      const loc = MYSTERIES_LOC[lang][m.id];
+      const base = MYSTERIES_LOC[lang][m.id];
+      const upd = MYSTERIES_UPDATES[lang][m.id];
+      const loc = upd ? { ...(base || {}), ...upd } : base;
       if (!loc) return m;
       return {
         ...m,

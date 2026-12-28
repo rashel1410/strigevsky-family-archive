@@ -117,3 +117,31 @@ Deep searches across `dbs.anumuseum.org.il` examined community profiles (`Radomy
   - **Grigory Gutnik (`I500027`):** Drafted into the Red Army, reported MIA **`6.10.1941`** (exact citation [`pamyat-naroda.ru/heroes/memorial-chelovek_prikaz9180236/`](https://pamyat-naroda.ru/heroes/memorial-chelovek_prikaz9180236/) — open in personal browser to extract patronymic, birth year, birthplace & Kyiv address!), survived working at a Russian weapons factory, and miraculously reunited with Raisa & Lilya after the war!
 
 
+
+---
+
+## Sprint 5 — DAKO Primary Censuses, Babi Yar / Tashkent Audit & Interactive Scan Highlights (28 Dec 2026)
+
+### 1. Landmark Primary Breakthrough: 1897 Kocheriv Census (`DAKO 384-9-184`, Sheets 37–40)
+- **Found the EXACT 11-person household of Shimon & Vera (Dvora) Tesler** ten years before Raisa's birth!
+- **Row 1:** `Теслеръ Шимонъ Дувидовъ` — age 40 (b. ~1857, **Brusyliv**, Radomyshl Uyezd, Kyiv Gov.), occupation `Кузнецъ` (Blacksmith) → unlocks **Generation 5 ancestor `Duvid (David) Tesler` (`I500102`)** of Brusyliv!
+- **Row 2:** `Теслеръ Двора Беркова` — age 35 (b. ~1862, **Yuriv**, Radomyshl Uyezd) → unlocks **Generation 5 ancestor `Berko` (`I500103`)** of Yuriv!
+- **Rows 3–11 (9 children born in Kocheriv — 7 matching our tree name-for-name!):** `Нухимъ-Сруль` (Naum, 18), `Дувидъ` (David, 14), `Цирля` (Tzila Bezman, 12), `Борухъ` (Boris, 10), `Сура-Ривка` (Rebeka, 8), `Шимко` (Shlomo, 6), `Лея` (4), `Эня` (Genya, 2), and Sheet 40 `Шейндля` (2 mos., b. Nov 1896).
+
+### 2. Complete 26-Page Audit of 1908 Korostyshiv Rabbinate Dossier (`DAKO 1-142-526`)
+- **Entry № 56 (`p. 8`) & Original Handwritten Signature (`p. 13`):** **`Шлема Стрижевскій`** (`Sh. Strizhevsky`) — landmark Korostyshiv candidate for Great-Great-Grandfather Solomon Strigevsky (`I500033`), alongside **Entry № 95 `Удель Стрижевскій`** signing in Yiddish (`יודל סטריזשעווסקי`).
+- **Solved the 1907 Birth Register Gap (`p. 5`):** Proved Korostyshiv had NO separate Crown Rabbi until June 1908 (electing Dr. Naum Bialik), and ceremonies performed by local spiritual figures (`духовные лица`) were routinely omitted from civil registers.
+
+### 3. 1897 Radomyshl Census (`DAKO 384-9-7`, p. 22)
+- Found boarding students **`Стрижевская Ревека Соломонова`** (12, b. ~1885) & **`Стрижевскій Аронъ Соломоновъ`** (9, b. ~1888), children of a `Solomon Strizhevsky` from Seredy, Volhynia (staged as regional candidate).
+
+### 4. Babi Yar & Yad Vashem Audit (`Tesler`, `Teslya`, `Bezman`, `Nizovsky` + Kyiv)
+- **Proven Tashkent Survivors (Feb 1942 Card File):**
+  - `Tzilya Bezman` (`#11247758`, Father: `Shim`, Kyiv, with children) & husband `Iosif Bezman` (`#11247509`, b. 1888, Father: `Barukh` → unlocks `Barukh Bezman`, `I500104`!).
+  - `Sofiya Nizovskaya` (`#11380667`, b. 1904, Father: `Semen`, Kyiv, with children → mother of Vladimir Nizovsky in Los Angeles!).
+- **Babi Yar Findings (`kby.kiev.ua` + Yad Vashem):** 0 named Babi Yar victims under `Tesler`/`Teslya` (reflecting unsubmitted Pages of Testimony + married surnames of sisters); 4 `Bezman` victims at Babi Yar (`#7601183`–`#7601186`: Yankel 53, Sofiya 46, Abram 13, Mariya 10 — verify with Yana Bezman in Bat Yam!).
+
+### 5. UX Upgrades Inspired by `@altryne`'s Genealogy Reader
+- **Interactive Scan Highlight Boxes & Face Tags** directly over primary scans (`ArtifactsGallery.tsx`), with Highlights ON/OFF toggle, `< 1 / N >` finding stepper, zoom-to-highlight, floating in-place callout pill, verified/candidate status badges, and direct `Open profile →` links!
+- **Full-Text Scan & Transcription Search Bar** in the Gallery.
+- **`Aa` Large-Text Toggle** in the top bar (for parents/elders reading in Russian or Hebrew) + **Direct Share Links** (`?lang=...&artifact=...&note=...`).

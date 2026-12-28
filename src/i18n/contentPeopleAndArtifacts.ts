@@ -17,6 +17,7 @@ export interface ArtifactLoc {
   caveat?: string;
   provenance?: string;
   citation?: string;
+  annotations?: Record<string, { label: string; detail: string }>;
 }
 
 export const PEOPLE_LOC: Record<Exclude<Lang, 'en'>, Record<string, PersonLoc>> = {

@@ -73,6 +73,20 @@ export interface FamilyUnit {
   deathOfSpouse?: boolean;
 }
 
+export interface ArtifactAnnotation {
+  id: string;
+  x: number; // % from left (0-100)
+  y: number; // % from top (0-100)
+  w: number; // % width (0-100)
+  h: number; // % height (0-100)
+  kind?: 'document' | 'face';
+  status?: 'verified' | 'candidate';
+  label: string;
+  originalText?: string;
+  detail: string;
+  personId?: string;
+}
+
 export interface Artifact {
   id: string;
   title: string;
@@ -92,6 +106,7 @@ export interface Artifact {
   description: string;
   linkedPersonIds: string[];
   caveat?: string;
+  annotations?: ArtifactAnnotation[];
 }
 
 export interface PlaceNode {

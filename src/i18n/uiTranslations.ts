@@ -159,6 +159,19 @@ export interface UiStrings {
     citationHeading: string;
     viewRecord: string;
     linkedPeople: string;
+    searchPlaceholder: string;
+    markedFindings: (n: number) => string;
+    highlightsOn: string;
+    highlightsOff: string;
+    findingsHeading: string;
+    facesHeading: string;
+    verifiedTag: string;
+    candidateTag: string;
+    viewProfile: string;
+    shareLink: string;
+    copiedLink: string;
+    textSizeToggle: string;
+    noMatches: string;
   };
   map: {
     fullArc: string;
@@ -394,6 +407,19 @@ export const UI_TRANSLATIONS: Record<Lang, UiStrings> = {
       citationHeading: 'Archival Citation & Provenance',
       viewRecord: 'View Archival Record',
       linkedPeople: 'Linked People',
+      searchPlaceholder: 'Search scans, handwriting, names, places…',
+      markedFindings: (n) => `${n} marked`,
+      highlightsOn: 'Highlights ON',
+      highlightsOff: 'Highlights OFF',
+      findingsHeading: 'Marked Findings on This Scan',
+      facesHeading: 'Tagged People in Photo',
+      verifiedTag: 'Verified against scan',
+      candidateTag: 'Candidate — verify with family',
+      viewProfile: 'Open profile →',
+      shareLink: 'Copy direct link',
+      copiedLink: 'Link copied!',
+      textSizeToggle: 'Toggle larger text (Aa)',
+      noMatches: 'No matching scans or transcriptions.',
     },
     map: {
       fullArc: 'Full Migration Arc (Ukraine → Israel)',
@@ -623,6 +649,19 @@ export const UI_TRANSLATIONS: Record<Lang, UiStrings> = {
       citationHeading: 'מראה מקום ומקור ארכיוני',
       viewRecord: 'לרשומה בארכיון',
       linkedPeople: 'בני משפחה קשורים',
+      searchPlaceholder: 'חיפוש בסריקות, כתב יד, שמות, עיירות…',
+      markedFindings: (n) => `${n} סימונים`,
+      highlightsOn: 'סימונים פעילים',
+      highlightsOff: 'הצג סימונים',
+      findingsHeading: 'ממצאים מסומנים במסמך',
+      facesHeading: 'דמויות מתויגות בתצלום',
+      verifiedTag: 'מאומת מול הסריקה',
+      candidateTag: 'מועמד — לאימות משפחתי',
+      viewProfile: 'לפרופיל ←',
+      shareLink: 'העתק קישור ישיר',
+      copiedLink: 'הקישור הועתק!',
+      textSizeToggle: 'הגדלת טקסט (Aa)',
+      noMatches: 'לא נמצאו סריקות או תעתוקים מתאימים.',
     },
     map: {
       fullArc: 'מסלול הנדודים המלא (אוקראינה → ישראל)',
@@ -852,6 +891,19 @@ export const UI_TRANSLATIONS: Record<Lang, UiStrings> = {
       citationHeading: 'Архивная ссылка и происхождение',
       viewRecord: 'Открыть документ в архиве',
       linkedPeople: 'Связанные члены семьи',
+      searchPlaceholder: 'Поиск по сканам, рукописям, именам, городам…',
+      markedFindings: (n) => `${n} отметок`,
+      highlightsOn: 'Отметки ВКЛ',
+      highlightsOff: 'Показать отметки',
+      findingsHeading: 'Найденные записи на этом скане',
+      facesHeading: 'Люди на фотографии',
+      verifiedTag: 'Проверено по скану',
+      candidateTag: 'Кандидат — проверить с родными',
+      viewProfile: 'Открыть профиль →',
+      shareLink: 'Скопировать ссылку',
+      copiedLink: 'Ссылка скопирована!',
+      textSizeToggle: 'Крупный шрифт (Aa)',
+      noMatches: 'Подходящих сканов или расшифровок не найдено.',
     },
     map: {
       fullArc: 'Весь маршрут (Украина → Израиль)',

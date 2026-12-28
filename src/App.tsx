@@ -39,15 +39,51 @@ const LANG_OPTIONS: { code: Lang; label: string; title: string }[] = [
 
 export default function App() {
   const { lang, setLang, ui } = useLang();
-  const [tab, setTab] = useState<MainTab>('tree');
+  const [tab, setTab] = useState<MainTab>(() => {
+    try {
+      const p = new URLSearchParams(window.location.search);
+      if (p.get('artifact')) return 'gallery';
+      const t = p.get('tab');
+      if (t === 'tree' || t === 'gallery' || t === 'map' || t === 'timeline' || t === 'mysteries') return t;
+    } catch {
+      // ignore
+    }
+    return 'tree';
+  });
   const [treeMode, setTreeMode] = useState<TreeMode>('family');
   const [focusId, setFocusId] = useState<string>(ROOT_ID);
-  const [selectedPersonId, setSelectedPersonId] = useState<string | null>(null);
-  const [selectedArtifactId, setSelectedArtifactId] = useState<string | null>(null);
+  const [selectedPersonId, setSelectedPersonId] = useState<string | null>(() => {
+    try {
+      return new URLSearchParams(window.location.search).get('person');
+    } catch {
+      return null;
+    }
+  });
+  const [selectedArtifactId, setSelectedArtifactId] = useState<string | null>(() => {
+    try {
+      return new URLSearchParams(window.location.search).get('artifact');
+    } catch {
+      return null;
+    }
+  });
+  const [initialAnnotationId, setInitialAnnotationId] = useState<string | null>(() => {
+    try {
+      return new URLSearchParams(window.location.search).get('note');
+    } catch {
+      return null;
+    }
+  });
   const [searchOpen, setSearchOpen] = useState(false);
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
       return localStorage.getItem('strigevsky_theme') === 'dark';
+    } catch {
+      return false;
+    }
+  });
+  const [largeText, setLargeText] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('strigevsky_text_size') === 'large';
     } catch {
       return false;
     }
@@ -63,6 +99,15 @@ export default function App() {
   }, [darkMode]);
 
   useEffect(() => {
+    document.documentElement.setAttribute('data-text-size', largeText ? 'large' : 'normal');
+    try {
+      localStorage.setItem('strigevsky_text_size', largeText ? 'large' : 'normal');
+    } catch {
+      // ignore
+    }
+  }, [largeText]);
+
+  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -75,6 +120,7 @@ export default function App() {
 
   const openArtifactFromAnywhere = (id: string) => {
     setSelectedPersonId(null);
+    setInitialAnnotationId(null);
     setTab('gallery');
     setSelectedArtifactId(id);
   };
@@ -142,6 +188,15 @@ export default function App() {
               <Search size={14} />
               <span className="label-txt">{ui.searchBtn}</span>
               <span className="kbd">⌘K</span>
+            </button>
+            <button
+              className={`icon-btn aa-btn ${largeText ? 'active' : ''}`}
+              onClick={() => setLargeText((v) => !v)}
+              aria-label={ui.gallery.textSizeToggle}
+              title={ui.gallery.textSizeToggle}
+              aria-pressed={largeText}
+            >
+              Aa
             </button>
             <button
               className="icon-btn"
@@ -250,7 +305,11 @@ export default function App() {
         {tab === 'gallery' && (
           <ArtifactsGallery
             selectedArtifactId={selectedArtifactId}
-            onSelectArtifact={setSelectedArtifactId}
+            initialAnnotationId={initialAnnotationId}
+            onSelectArtifact={(id) => {
+              setSelectedArtifactId(id);
+              if (!id) setInitialAnnotationId(null);
+            }}
             onSelectPerson={setSelectedPersonId}
           />
         )}
