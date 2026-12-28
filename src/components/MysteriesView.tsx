@@ -19,7 +19,7 @@ export const MysteriesView: React.FC<Props> = ({ onSelectPerson }) => {
       return [];
     }
   });
-  const [priorityFilter, setPriorityFilter] = useState<'all' | 'high' | 'medium' | 'lead'>('all');
+  const [priorityFilter, setPriorityFilter] = useState<'all' | 'solved' | 'high' | 'medium' | 'lead'>('all');
 
   useEffect(() => {
     try {
@@ -34,39 +34,52 @@ export const MysteriesView: React.FC<Props> = ({ onSelectPerson }) => {
   };
 
   const items = MYSTERIES.filter((m) => priorityFilter === 'all' || m.priority === priorityFilter).map(localizeMystery);
+  const solvedCount = MYSTERIES.filter((m) => m.priority === 'solved' || resolved.includes(m.id)).length;
 
   return (
     <div className="view-fade">
       <div className="toolbar" style={{ marginBottom: 16 }}>
         <div className="segmented">
-          {(['all', 'high', 'medium', 'lead'] as const).map((p) => (
+          {(['all', 'solved', 'high', 'medium', 'lead'] as const).map((p) => (
             <button key={p} className={`seg-btn ${priorityFilter === p ? 'active' : ''}`} onClick={() => setPriorityFilter(p)}>
-              {p === 'all' ? ui.mysteries.all(MYSTERIES.length) : p === 'high' ? ui.mysteries.high : p === 'medium' ? ui.mysteries.medium : ui.mysteries.lead}
+              {p === 'all'
+                ? ui.mysteries.all(MYSTERIES.length)
+                : p === 'solved'
+                  ? ui.mysteries.solved
+                  : p === 'high'
+                    ? ui.mysteries.high
+                    : p === 'medium'
+                      ? ui.mysteries.medium
+                      : ui.mysteries.lead}
             </button>
           ))}
         </div>
         <div style={{ fontSize: 12.5, color: 'var(--ink-muted)' }}>
-          {ui.mysteries.resolvedLocally} <strong style={{ color: 'var(--sage)' }}>{resolved.length}</strong> / {MYSTERIES.length}
+          {ui.mysteries.resolvedLocally} <strong style={{ color: 'var(--verified-fg)' }}>{solvedCount}</strong> / {MYSTERIES.length}
         </div>
       </div>
 
       <div className="mysteries-grid">
         {items.map((m) => {
-          const isDone = resolved.includes(m.id);
+          const isSolved = m.priority === 'solved';
+          const isDone = isSolved || resolved.includes(m.id);
           return (
-            <article key={m.id} className={`mystery-card ${isDone ? 'resolved' : ''}`}>
+            <article key={m.id} className={`mystery-card ${isSolved ? 'solved-verified' : isDone ? 'resolved' : ''}`}>
               <div className="mystery-head">
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
                     <span
                       className={`badge ${
-                        m.priority === 'high'
-                          ? 'badge-hypothesis'
-                          : m.priority === 'medium'
-                            ? 'badge-family'
-                            : 'badge-secondary'
+                        isSolved
+                          ? 'badge-primary'
+                          : m.priority === 'high'
+                            ? 'badge-hypothesis'
+                            : m.priority === 'medium'
+                              ? 'badge-family'
+                              : 'badge-secondary'
                       }`}
                     >
+                      {isSolved && <CheckCircle2 size={12} strokeWidth={2.4} />}
                       {ui.mysteries.priorityBadge[m.priority]}
                     </span>
                     <span style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--ink-muted)' }}>
@@ -81,7 +94,7 @@ export const MysteriesView: React.FC<Props> = ({ onSelectPerson }) => {
                   title={isDone ? ui.mysteries.markOpen : ui.mysteries.markResolved}
                   aria-label={isDone ? ui.mysteries.markOpen : ui.mysteries.markResolved}
                 >
-                  {isDone ? <CheckCircle2 size={18} color="var(--sage)" /> : <Circle size={18} />}
+                  {isDone ? <CheckCircle2 size={18} color="var(--verified-fg)" /> : <Circle size={18} />}
                 </button>
               </div>
 

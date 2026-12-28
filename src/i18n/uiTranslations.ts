@@ -180,11 +180,12 @@ export interface UiStrings {
   };
   mysteries: {
     all: (n: number) => string;
+    solved: string;
     high: string;
     medium: string;
     lead: string;
     resolvedLocally: string;
-    priorityBadge: Record<'high' | 'medium' | 'lead', string>;
+    priorityBadge: Record<'solved' | 'high' | 'medium' | 'lead', string>;
     whyItMatters: string;
     nextSteps: string;
     elderQuestions: string;
@@ -251,12 +252,12 @@ export const UI_TRANSLATIONS: Record<Lang, UiStrings> = {
     footerLeftBody: 'Compiled from family GEDCOM (28 Dec 2026) & public historical archives (TsDIAK, DAKO, Yad Vashem, ANU, YIVO, Wikimedia Commons).',
     footerRight: 'Press ⌘K / Ctrl+K to search · Evidence tiers explicitly distinguished',
     evidenceFull: {
-      primary: 'Primary Record',
+      primary: 'Verified · Primary',
       secondary: 'Secondary / Geni',
       family: 'Family Memory',
       hypothesis: 'Hypothesis',
     },
-    evidenceCompact: { primary: 'Primary', secondary: 'Geni', family: 'Family', hypothesis: 'Lead' },
+    evidenceCompact: { primary: 'Verified', secondary: 'Geni', family: 'Family', hypothesis: 'Lead' },
     branches: {
       Strigevsky: 'Strigevsky',
       Tesler: 'Tesler',
@@ -414,11 +415,12 @@ export const UI_TRANSLATIONS: Record<Lang, UiStrings> = {
     },
     mysteries: {
       all: (n) => `All (${n})`,
-      high: 'High Priority',
+      solved: 'Verified & Solved',
+      high: 'High priority',
       medium: 'Medium',
-      lead: 'Research Leads',
-      resolvedLocally: 'Resolved locally:',
-      priorityBadge: { high: 'high priority', medium: 'medium priority', lead: 'research lead' },
+      lead: 'Research leads',
+      resolvedLocally: 'Verified / resolved:',
+      priorityBadge: { solved: 'verified & solved', high: 'high priority', medium: 'medium priority', lead: 'research lead' },
       whyItMatters: 'Why it matters:',
       nextSteps: 'Next Research Steps',
       elderQuestions: 'Questions for Living Family Elders',
@@ -451,25 +453,25 @@ export const UI_TRANSLATIONS: Record<Lang, UiStrings> = {
         eyebrow: 'צילומי מקור וכתבי יד ארכיוניים',
         titleMain: 'פריטים ו',
         titleEm: 'גלריית ארכיון',
-        lead: 'כולל דיוקן הסטודיו מ-1927 של הצלם ו. ב. גרז׳יבובסקי מרדומישל (כולל תעתוק החותמת מאחור), בתי כנסת טרום-השואה, נהר הטטריב ורשומות קורוסטישיב מ-1628–1683.',
+        lead: 'כולל דיוקן הסטודיו מ-1927 של הצלם ו. ב. גרז׳יבובסקי מרדומישל (כולל תעתוק החותמת מאחור), תצלום 1944–46, עדות ליליה המלאה ב-PDF, בתי כנסת ורשומות קורוסטישיב מ-1628–1683.',
       },
       map: {
         eyebrow: 'גיאוגרפיה והגירה היסטורית',
         titleMain: 'אטלס גיאוגרפיה ו',
         titleEm: 'נדודים',
-        lead: 'מיפוי מסדרון נהר הטטריב (~22 ק״מ) בין קורוסטישיב לרדומישל, עיירות נפת רדומישל ההיסטורית, קייב וחיי המשפחה בישראל.',
+        lead: 'מיפוי מסדרון נהר הטטריב (~22 ק״מ) בין קורוסטישיב לרדומישל, קייב, מסלול הפינוי לאוזבקיסטן במלה״ע II וחיי המשפחה בישראל.',
       },
       timeline: {
         eyebrow: 'כרונולוגיה דו-מסלולית · 1602–2025',
         titleMain: 'ארבע מאות שנות ',
         titleEm: 'הקשר היסטורי',
-        lead: 'שילוב ציוני הדרך המשפחתיים עם אירועי המפתח של פלך קייב, תחום המושב, פרעות 1919, השואה והעלייה לישראל בשלהי המאה ה-20.',
+        lead: 'שילוב ציוני הדרך המשפחתיים עם אירועי המפתח של פלך קייב, תחום המושב, פרעות 1919, השואה, הבריחה לאוזבקיסטן והעלייה לישראל.',
       },
       mysteries: {
         eyebrow: 'שאלות מחקר פתוחות ורשומות מקור',
         titleMain: 'תעלומות פתוחות ו',
         titleEm: 'מפת דרכים למחקר',
-        lead: 'קישורים ישירים לספרי ארכיונים אוקראיניים סרוקים — כולל ספר הלידות היהודי של קורוסטישיב מ-1907, תיק הרב מטעם מ-1908 וקצות חוט מאומתים מיד ושם.',
+        lead: 'קישורים ישירים לספרי ארכיונים אוקראיניים סרוקים, קישור Pamyat Naroda של גריגורי גוטניק וקצות חוט מאומתים מיד ושם.',
       },
     },
     stats: { individuals: 'אנשים', surnames: 'שמות משפחה', artifacts: 'פריטים', mysteries: 'תעלומות' },
@@ -479,12 +481,12 @@ export const UI_TRANSLATIONS: Record<Lang, UiStrings> = {
     footerLeftBody: 'עובד מתוך קובץ ה-GEDCOM המשפחתי (28.12.2026) וארכיונים היסטוריים פומביים (TsDIAK, DAKO, יד ושם, אנו, YIVO, Wikimedia Commons).',
     footerRight: 'לחצו ⌘K / Ctrl+K לחיפוש · רמות האמינות מסומנות במפורש',
     evidenceFull: {
-      primary: 'מקור ראשוני',
+      primary: 'מאומת · מקור ראשוני',
       secondary: 'עץ משני / Geni',
       family: 'זיכרון משפחתי',
       hypothesis: 'השערת מחקר',
     },
-    evidenceCompact: { primary: 'מקור', secondary: 'Geni', family: 'משפחה', hypothesis: 'קצה חוט' },
+    evidenceCompact: { primary: 'מאומת', secondary: 'Geni', family: 'משפחה', hypothesis: 'קצה חוט' },
     branches: {
       Strigevsky: 'סטריז׳בסקי',
       Tesler: 'טסלר',
@@ -642,11 +644,12 @@ export const UI_TRANSLATIONS: Record<Lang, UiStrings> = {
     },
     mysteries: {
       all: (n) => `הכול (${n})`,
+      solved: 'מאומת ונפתר',
       high: 'עדיפות גבוהה',
       medium: 'בינונית',
       lead: 'קצות חוט',
-      resolvedLocally: 'נפתרו אצלך:',
-      priorityBadge: { high: 'עדיפות גבוהה', medium: 'עדיפות בינונית', lead: 'קצה חוט' },
+      resolvedLocally: 'מאומת / נפתר:',
+      priorityBadge: { solved: 'מאומת ונפתר', high: 'עדיפות גבוהה', medium: 'עדיפות בינונית', lead: 'קצה חוט' },
       whyItMatters: 'למה זה חשוב:',
       nextSteps: 'צעדי המחקר הבאים',
       elderQuestions: 'שאלות לזקני המשפחה',
@@ -679,25 +682,25 @@ export const UI_TRANSLATIONS: Record<Lang, UiStrings> = {
         eyebrow: 'Подлинные фотографии и архивные документы',
         titleMain: 'Артефакты и ',
         titleEm: 'архивная галерея',
-        lead: 'Включая студийный портрет 1927 года из фотоателье В. Б. Гржибовского в Радомышле (с расшифровкой штампа на обороте), довоенные синагоги, реку Тетерев и описи Коростышева 1628–1683 гг.',
+        lead: 'Включая студийный портрет 1927 года из Радомышля, портрет 1944–46 гг., полный PDF-файл интервью тёти Лили, довоенные синагоги и описи Коростышева 1628–1683 гг.',
       },
       map: {
         eyebrow: 'География и маршруты миграции',
         titleMain: 'Атлас городов и ',
         titleEm: 'переселений',
-        lead: 'Карта 22-километрового коридора вдоль реки Тетерев между Коростышевом и Радомышлем, местечек исторического Радомысльского уезда, Киева и современной жизни семьи в Израиле.',
+        lead: 'Карта коридора вдоль реки Тетерев между Коростышевом и Радомышлем, Киева, эвакуации ВОВ в Узбекистан и современной жизни семьи в Израиле.',
       },
       timeline: {
         eyebrow: 'Двухлинейная хронология · 1602–2025',
         titleMain: 'Четыре века ',
         titleEm: 'исторического контекста',
-        lead: 'Семейные события в переплетении с историей Киевской губернии, черты оседлости, погромов 1919 года, Холокоста и репатриации в Израиль в конце XX века.',
+        lead: 'Семейные события в переплетении с историей Киевской губернии, черты оседлости, погромов 1919 года, Холокоста, эвакуации в Узбекистан и репатриации в Израиль.',
       },
       mysteries: {
         eyebrow: 'Открытые вопросы и оцифрованные архивы',
         titleMain: 'Семейные загадки и ',
         titleEm: 'план поиска',
-        lead: 'Прямые ссылки на сохранившиеся оцифрованные метрические книги Украины — включая книгу рождений евреев Коростышева за 1907 год, дело 1908 года о казённом раввине и проверенные находки Яд Вашем.',
+        lead: 'Прямые ссылки на оцифрованные метрические книги Украины, запись Григория Гутника на «Память народа» и проверенные находки Яд Вашем.',
       },
     },
     stats: { individuals: 'Человек', surnames: 'Фамилий', artifacts: 'Артефактов', mysteries: 'Загадок' },
@@ -707,12 +710,12 @@ export const UI_TRANSLATIONS: Record<Lang, UiStrings> = {
     footerLeftBody: 'Составлено на основе семейного GEDCOM (28.12.2026) и открытых архивов (ЦГИАК, ГАКО, Яд Вашем, Музей АНУ, YIVO, Викисклад).',
     footerRight: 'Нажмите ⌘K / Ctrl+K для поиска · Уровни достоверности указаны явно',
     evidenceFull: {
-      primary: 'Первоисточник',
+      primary: 'Подтверждено · первоисточник',
       secondary: 'Вторичный / Geni',
       family: 'Семейная память',
       hypothesis: 'Гипотеза',
     },
-    evidenceCompact: { primary: 'Архив', secondary: 'Geni', family: 'Семья', hypothesis: 'Версия' },
+    evidenceCompact: { primary: 'Подтверждено', secondary: 'Geni', family: 'Семья', hypothesis: 'Версия' },
     branches: {
       Strigevsky: 'Стрижевские',
       Tesler: 'Теслер',
@@ -870,11 +873,12 @@ export const UI_TRANSLATIONS: Record<Lang, UiStrings> = {
     },
     mysteries: {
       all: (n) => `Все (${n})`,
+      solved: 'Подтверждено',
       high: 'Высокий приоритет',
       medium: 'Средний',
       lead: 'Зацепки',
-      resolvedLocally: 'Отмечено решёнными:',
-      priorityBadge: { high: 'высокий приоритет', medium: 'средний приоритет', lead: 'зацепка' },
+      resolvedLocally: 'Подтверждено / решено:',
+      priorityBadge: { solved: 'подтверждено и решено', high: 'высокий приоритет', medium: 'средний приоритет', lead: 'зацепка' },
       whyItMatters: 'Почему это важно:',
       nextSteps: 'Следующие шаги поиска',
       elderQuestions: 'Вопросы к старшим в семье',

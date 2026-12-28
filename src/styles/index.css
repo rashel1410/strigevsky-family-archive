@@ -444,9 +444,31 @@ a:hover {
   white-space: nowrap;
 }
 
+:root {
+  --verified-bg: rgba(16, 138, 76, 0.14);
+  --verified-fg: #0f7240;
+  --verified-border: rgba(16, 138, 76, 0.36);
+}
+
+[data-theme='dark'] {
+  --verified-bg: rgba(34, 197, 94, 0.17);
+  --verified-fg: #4ade80;
+  --verified-border: rgba(74, 222, 128, 0.38);
+}
+
 .badge-primary {
-  background: var(--sage-soft);
-  color: var(--sage);
+  background: var(--verified-bg);
+  color: var(--verified-fg);
+  border: 1px solid var(--verified-border);
+}
+
+.mystery-card.solved-verified {
+  border-color: var(--verified-border);
+  box-shadow: inset 3px 0 0 var(--verified-fg);
+}
+
+[dir='rtl'] .mystery-card.solved-verified {
+  box-shadow: inset -3px 0 0 var(--verified-fg);
 }
 
 .badge-secondary {

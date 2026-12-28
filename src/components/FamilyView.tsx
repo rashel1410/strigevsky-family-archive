@@ -58,6 +58,7 @@ const PersonCard: React.FC<{
         <div className="node-meta">
           <span>{subtitle || years}</span>
           {person.occupation && <span style={{ color: 'var(--brass)', fontWeight: 500 }}>{ui.familyView.rabbiTag}</span>}
+          {person.evidence === 'primary' && <EvidenceBadge level="primary" compact />}
         </div>
       </div>
     </button>

@@ -158,7 +158,7 @@ export const MYSTERIES: MysteryItem[] = [
   {
     id: 'mys-1927-sister',
     title: 'SOLVED: Rozaliya (Left) & Raisa (Right) Confirmed in 1927 & 1940s Portraits! (+ Bezman Audit)',
-    priority: 'lead',
+    priority: 'solved',
     branch: 'Tesler',
     summary:
       'MYSTERY SOLVED BY FAMILY (2026): Rashel confirmed that BOTH the 1927 Radomyshl studio portrait (IMG_3104) AND the c. 1944–1946 wartime/post-war portrait with young Lilya depict the EXACT SAME two sisters — Rozaliya Tesler (I500040, on the LEFT) and Raisa (Rachel) Gutnik née Tesler (I500030, on the RIGHT)! Remaining follow-up for the Tesler sisters: confirm which two sisters were wounded in the head during the 1941 evacuation train bombardment, and verify whether any Korostyshiv Bezman Holocaust victims (#6203981–6210410) were kin of Tzila’s husband Yosif Bezman.',

@@ -142,7 +142,7 @@ export interface TimelineEvent {
 export interface MysteryItem {
   id: string;
   title: string;
-  priority: 'high' | 'medium' | 'lead';
+  priority: 'solved' | 'high' | 'medium' | 'lead';
   branch: BranchKey | 'Both Sides';
   summary: string;
   whyItMatters: string;
