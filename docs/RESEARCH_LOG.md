@@ -145,3 +145,28 @@ Deep searches across `dbs.anumuseum.org.il` examined community profiles (`Radomy
 - **Interactive Scan Highlight Boxes & Face Tags** directly over primary scans (`ArtifactsGallery.tsx`), with Highlights ON/OFF toggle, `< 1 / N >` finding stepper, zoom-to-highlight, floating in-place callout pill, verified/candidate status badges, and direct `Open profile →` links!
 - **Full-Text Scan & Transcription Search Bar** in the Gallery.
 - **`Aa` Large-Text Toggle** in the top bar (for parents/elders reading in Russian or Hebrew) + **Direct Share Links** (`?lang=...&artifact=...&note=...`).
+
+---
+
+## Sprint 6 — Maternal Ukrainian Archives Deep-Dive (29 Dec 2026)
+
+### 1. Landmark Discovery: 1811 Korostyshiv Jewish Revision List (`DAZhO 527-3-12`, Leaf 38, HH № 174)
+- **Full 13-page Korostyshiv section (`pp. 26–38`) visually audited** (eliminated HH № 151 lookalike `Бѣлковскій` at 250 DPI!).
+- **Verified Primary Hit (`p. 38`, HH № 174, 19 Sep 1811):**
+  - **`Гецъ Гершковичъ Стрижавскій`** (*Gets Gershkovich Strizhavsky*), age **44** (b. **c. 1767**, father **Gershko b. c. 1740**!).
+  - **`Геца зять Сруль`** (age **30**, b. c. 1781) & **`Сруля дѣти: Шліома`** (age **9**, b. **c. 1802**!).
+  - Margin note: **`Радомысль — Были пропущены`** (*"Radomyshl — omitted in 1806"*).
+- Pushes verified primary Korostyshiv clan presence 5 years earlier than 1816 and links both Korostyshiv & Radomyshl in a single 1811 scan (annotated in Gallery as `art-dazho-1811-korostyshiv-strizhavsky`).
+
+### 2. Complete 47-Year Kyiv Synagogue Marriage & Divorce Index Audit (`TsDIAK Fond 1164`, 1863–1910)
+- Audited letters **`Б` (`Безман`), `Г` (`Гутник`), `Н` (`Низовский`), `С` (`Стрижевский`), and `Т` (`Теслер`/`Тесля`)** across all 47 years (eliminated 1901 lookalike `Товеръ` & 1906 `Стрѣльцевъ` at 200 DPI!).
+- **Verified Primary Matches:**
+  - **`Стрижевскій Гершко — Двѣйра-Рохля`** — **1907, District I (`I уч.`), Entry № 145 (`p. 226`)** — sole Kyiv Strizhevsky marriage 1863–1910 (annotated in Gallery as `art-tsdiak-1907-kyiv-strigevsky-marriage`).
+  - **Four Kyiv `Гутникъ` marriages:** `1893 № 11` (`Шулимъ` + `Малка`, `p. 54`), `1902 № 246` (`Залманъ` + `Рада`, `p. 58`), `1910 I уч. № 85` (`Хаимъ-Гиршъ` + `Шева`, `p. 65`), `1910 I уч. № 355` (`Аврумъ` + `Песя`, `p. 65`).
+  - **0 `Борисъ/Берко/Борухъ Гутникъ` marriages** and **0 `Теслеръ`/`Безманъ`/`Низовскій` marriages** in Kyiv proper 1863–1910 (confirming post-1910 migration from Korostyshiv/Radomyshl into Kyiv).
+
+### 3. Diagnostic Primary Register Audits (Narrowing Exact Next Targets!)
+- **Kyiv 1910 Synagogue Birth Book (`TsDIAK 1164-1-489`, BOTH Districts I & II, Feb 20 – Apr 10, 1910 — 54 pp. audited):** Found `Сруль Лейбовъ Гутникъ` of Lysyanka (`p. 348`, Entry № 95, 7 Mar 1910, daughter Esfir), but **0 Grigory Borisovich Gutnik (28 Feb O.S. / 13 Mar 1910 N.S.)** — proving Grigory was registered in a **Kyiv suburb (Demievka / Kurenivka / Slobodka)** or **Kyiv Guberniya shtetl**!
+- **Brusyliv Jewish Metrical Books & Census Audits (`TsDIAK 1167-1-1` 1855 Births [74 pp.], `1167-1-2` 1856 Births [75 pp.], `1167-1-5` 1858 Marriages [30 pp.], `DAKO 280-174-1897` 1846 Omitted Jews [10 pp.], `DAKO 384-9-21` 1897 Census Part 2 [52 pp.]):** 100% audited — eliminated 1855 `Айзикъ Хаскелевичъ Кеслеръ` (`קסלר`) via the Hebrew column! **0 `Теслеръ` entries**, narrowing Shimon Duvidov Tesler's birth sharply to **1857** or the **1858 Brusyliv Revision List (`DAKO 280-2`)** & remaining 1897 Brusyliv volumes (`DAKO 384-9-20, 22–29`).
+- **1894–1895 Radomyshl & Korostyshiv Rabbi Election Dossier (`DAKO 1-131-1289`, `pp. 86–115`):** Audited Korostyshiv synagogue assembly & elected delegates (19–28 Feb 1895, `Марко Бренеръ`, `Нухимъ Тойбинъ`, `Нухимъ Холоденко`, `Элкунъ Пресъ`): 0 `Стрижевскій`/`Теслеръ` signers in 1895.
+

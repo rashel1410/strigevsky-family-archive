@@ -18,10 +18,11 @@ export const PLACES: PlaceNode[] = [
       { label: '1989 / 2001', value: '215 / 41' },
     ],
     summary:
-      'Historic shtetl on the Teteriv River (Yiddish: Korshev) in Radomysl uyezd, Kiev Governorate. Home of Rabbi Shimon Tesler ("רב בעיר קורוסטישיב") and likely birthplace of Raisa (Rachel) Tesler Gutnik (1907–1961). Continuous Strigevsky chain: 1816 (DAKO 280-2-353 Стрижевский), 1834 (p. 411 Стрижавский), 1862/1865 births (TsDIAK 663-1-23/26), exact-date 1890–1901 Korostyshev Strigevsky births in ANU Tree 13552 (audited: 0 Solomon/Olga/Mark match), plus 1897 Litvak (384-9-153).',
+      'Historic shtetl on the Teteriv River (Yiddish: Korshev) in Radomysl uyezd, Kiev Governorate. Home of Rabbi Shimon Tesler ("רב בעיר קורוסטישיב") and likely birthplace of Raisa (Rachel) Tesler Gutnik (1907–1961). Continuous 97-year Strigevsky chain now verified back to 1811: 1811 (DAZhO 527-3-12 Leaf 38 HH № 174: Gets Gershkovich Strizhavsky, b. ~1767!), 1816 (DAKO 280-2-353), 1834 (p. 411), 1862/1865 births, 1890–1901 Korostyshev births, and 23 Mar 1908 (DAKO 1-142-526: Shlema Strizhevsky’s original Russian signature!).',
     communityHistory:
       'Synagogue by 1602; Hasidic court founded by Rabbi Moshe Twersky (1789–1866, grandson of both the Chernobyl Maggid and R. Aharon of Karlin). In 1903, poet Chaim Nachman Bialik secluded himself 5 months in Korostyshiv’s forest to write "Be-Ir ha-Haregah" (In the City of Slaughter) while Menakhem Bialik served as town rabbi; hometown of Yiddish poet Dovid Hofshteyn (1889–1952). By 1914: 6 synagogues, 4 Jewish doctors, and 13 cloth factories employing 500 workers — 450 of them Jewish young women! Survived 1918–19 pogroms (becoming a refuge: 3,000→3,525 Jews in 1923 JDC report, with an orphanage for 35 pogrom orphans and an Aug 2, 1923 fire). Occupied July 9, 1941; ~2,000+ murdered at Dolina tract Sept 1941 (Valentina Shapovalova diary; Polia Maslovskaya; 1945 victim list by veteran Idl Raykh; audited 15 Bezman victims on Yad Vashem). Post-war wooden synagogue reopened at Red Square 36 (1946–1980s, unofficial rabbi Meir Oislender).',
     archiveLinks: [
+      { label: 'DAZhO 527-3-12 (1811 Revision — Strizhavsky HH 174!)', url: 'https://commons.wikimedia.org/wiki/File:%D0%94%D0%90%D0%96%D0%9E_527-3-12._1811._%D0%A0%D0%B5%D0%B2%D1%96%D0%B7%D1%8C%D0%BA%D1%96_%D0%BA%D0%B0%D0%B7%D0%BA%D0%B8_%D1%94%D0%B2%D1%80%D0%B5%D1%97%D0%B2_%D0%BC%D1%96%D1%89%D0%B0%D0%BD_%D1%82%D0%B0_%D1%80%D0%B5%D0%BC%D1%96%D1%81%D0%BD%D0%B8%D0%BA%D1%96%D0%B2_%D0%BC._%D0%A7%D0%BE%D1%80%D0%BD%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C,_%D0%BC._%D0%9A%D0%BE%D1%80%D0%BE%D1%81%D1%82%D0%B8%D1%88%D1%96%D0%B2.pdf' },
       { label: 'ANU Tree 13552 (Audited 1890–1901)', url: 'https://dbs.anumuseum.org.il/skn/e22584571' },
       { label: 'ANU Korostyshev (74 Trees)', url: 'https://dbs.anumuseum.org.il/skn/he/c6/BH/Search#query=Korostyshev' },
       { label: 'TsDIAK 1167-1-349 (1907 Births PDF)', url: 'https://commons.wikimedia.org/wiki/File:%D0%A6%D0%94%D0%86%D0%90%D0%9A_1167-1-349_%D0%9C%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%BD%D0%B0_%D0%BA%D0%BD%D0%B8%D0%B3%D0%B0_%D1%94%D0%B2%D1%80%D0%B5%D0%B9%D1%81%D1%8C%D0%BA%D0%BE%D1%97_%D0%B3%D1%80%D0%BE%D0%BC%D0%B0%D0%B4%D0%B8_%D0%BC-%D0%BA%D0%B0_%D0%9A%D0%BE%D1%80%D0%BE%D1%81%D1%82%D0%B8%D1%88%D1%96%D0%B2_%D0%BF%D1%80%D0%BE_%D0%BD%D0%B0%D1%80%D0%BE%D0%B4%D0%B6%D0%B5%D0%BD%D0%BD%D1%8F_1907.pdf' },
@@ -35,7 +36,7 @@ export const PLACES: PlaceNode[] = [
       { label: 'MyShtetl Korostyshiv (1946–53 Synagogue)', url: 'https://myshtetl.org/zhitomirskaja/korostyshev.html' },
     ],
     linkedPersonIds: ['I500036', 'I500037', 'I500030', 'I500040', 'I500041', 'I500042', 'I500043', 'I500044', 'I500045', 'I500046'],
-    linkedArtifactIds: ['art-korostyshiv-1628', 'art-korostyshiv-1683', 'art-teteriv-1905'],
+    linkedArtifactIds: ['art-dazho-1811-korostyshiv-strizhavsky', 'art-dako-1908-korostyshiv-shlema', 'art-korostyshiv-1628', 'art-korostyshiv-1683', 'art-teteriv-1905'],
   },
   {
     id: 'stryzhivka',
@@ -55,7 +56,7 @@ export const PLACES: PlaceNode[] = [
     summary:
       'Village on the left bank of the Teteriv River just 5 km west of Korostyshiv — today part of the Korostyshiv urban municipality. Cited by onomastician Alexander Beider (DJSRE) as one of the two geographic origins of the Jewish surname Strigevsky / Strizhevsky.',
     communityHistory:
-      'Named after its early wool-shearing craft (stryharnia). Situated in the heart of historic Radomysl uyezd — the exact same district where Korostyshiv primary archives (1816, 1834, 1862, 1865) and 1890–1901 Korostyshev metrical extractions (ANU Tree 13552) document the surname.',
+      'Named after its early wool-shearing craft (stryharnia). Situated in the heart of historic Radomysl uyezd — the exact same district where Korostyshiv primary archives (1811, 1816, 1834, 1862, 1865, 1908) and 1890–1901 Korostyshev metrical extractions (ANU Tree 13552) document the surname.',
     archiveLinks: [
       { label: 'ANU Tree 13552 (Audited)', url: 'https://dbs.anumuseum.org.il/skn/e22584571' },
       { label: 'Toldot / Beider Etymology (Strizhovka)', url: 'https://toldot.com/life/lnames/lnames_7851.html' },
@@ -95,7 +96,7 @@ export const PLACES: PlaceNode[] = [
       { label: 'USHMM SourceId=32423 (1941 Victims List)', url: 'https://www.ushmm.org/online/hsv/source_view.php?SourceId=32423' },
     ],
     linkedPersonIds: ['I500030', 'I500027', 'I500028', 'I500032', 'I500033'],
-    linkedArtifactIds: ['art-radomyshl-portrait-1927', 'art-radomyshl-stamp-1927', 'art-radomyshl-synagogue', 'art-radomyshl-street'],
+    linkedArtifactIds: ['art-radomyshl-portrait-1927', 'art-radomyshl-stamp-1927', 'art-dako-1897-radomyshl-strigevsky', 'art-dazho-1811-korostyshiv-strizhavsky', 'art-radomyshl-synagogue', 'art-radomyshl-street'],
   },
   {
     id: 'brusyliv',
@@ -113,9 +114,9 @@ export const PLACES: PlaceNode[] = [
       { label: 'Gen 5 Ancestor', value: 'Duvid Tesler' },
     ],
     summary:
-      'PRIMARY BREAKTHROUGH (Dec 2026): The 1897 Imperial Census (DAKO 384-9-184, Sheet 38) PROVES that Shimon Duvidov Tesler (I500036, age 40, b. ~1857) was born and legally registered in the Brusyliv Jewish community (м. Брусиловъ, Radomyshl Uyezd) — pushing the Tesler line back to Generation 5 ancestor Duvid Tesler (I500102)! The 1834 Revision List (DAKO 280-2-641) also lists the Litvak surname here.',
+      'PRIMARY BREAKTHROUGH (Dec 2026): The 1897 Imperial Census (DAKO 384-9-184, Sheet 38) PROVES that Shimon Duvidov Tesler (I500036, age 40, b. ~1857) was born and legally registered in the Brusyliv Jewish community (м. Брусиловъ, Radomyshl Uyezd) — pushing the Tesler line back to Generation 5 ancestor Duvid Tesler (I500102)! Our Sprint 6 audit of Brusyliv’s 1855 & 1856 birth books (TsDIAK 1167-1-1/2), 1858 marriages (1167-1-5), and 1846 omitted Jews (DAKO 280-174-1897) confirmed 0 Tesler entries (ruling out a Kesler lookalike via the Hebrew column!), pointing cleanly to 1857 births or Brusyliv’s 1858 Revision List & 1897 Census (DAKO 384-9-20..29)!',
     communityHistory:
-      'Located ~32 km east of Korostyshiv and ~18 km south of Kocheriv in historic Radomyshl uyezd, Brusyliv was a major Jewish shtetl (2,884 Jews in 1847; 3,575 in 1897 — over half the town). Next archival target: Brusyliv 1858 Jewish Revision List (DAKO 280-2) to push Duvid Tesler back to Generation 6!',
+      'Located ~32 km east of Korostyshiv and ~18 km south of Kocheriv in historic Radomyshl uyezd, Brusyliv was a major Jewish shtetl (2,884 Jews in 1847; 3,575 in 1897 — over half the town). Next archival targets: Brusyliv 1858 Jewish Revision List (DAKO 280-2) and remaining 1897 Brusyliv shtetl census volumes (DAKO 384-9-20, 22–29) to push Duvid Tesler back to Generation 6!',
     archiveLinks: [
       { label: '1897 Census Proof (DAKO 384-9-184, p. 38)', url: 'https://commons.wikimedia.org/wiki/File:%D0%94%D0%90%D0%9A%D0%9E_384-9-184._1897_%D1%80%D1%96%D0%BA._%D0%9B%D0%B8%D1%81%D1%82%D0%B8_%D0%BF%D0%B5%D1%80%D0%B5%D0%BF%D0%B8%D1%81%D1%83,_%D0%A0%D0%B0%D0%B4%D0%BE%D0%BC%D0%B8%D1%81%D0%BB%D1%8C%D1%81%D1%8C%D0%BA%D0%B8%D0%B9_%D0%BF%D0%BE%D0%B2%D1%96%D1%82_%D0%9A%D0%B8%D1%87%D0%BA%D0%B8%D1%80%D1%96%D0%B2%D1%81%D1%8C%D0%BA%D0%B0_%D0%B2%D0%BE%D0%BB%D0%BE%D1%81%D1%82%D1%8C_%D1%81._%D0%9A%D0%BE%D1%87%D0%B5%D1%80%D1%96%D0%B2,_7-%D0%B0_%D0%BF%D0%B5%D1%80%D0%B5%D0%BF%D0%B8%D1%81%D0%BD%D0%B0_%D0%B4%D1%96%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D1%8F,_13-%D0%B0_%D1%80%D0%B0%D1%85%D1%83%D0%BD%D0%BA%D0%BE%D0%B2%D0%B0.pdf' },
       { label: 'DAKO 280-2-641 Index (Brusyliv)', url: 'https://forum.j-roots.info/viewtopic.php?t=4396' },

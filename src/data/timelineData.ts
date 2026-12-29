@@ -46,16 +46,31 @@ export const TIMELINE_EVENTS: TimelineEvent[] = [
     sourceUrl: 'https://forum.j-roots.info/viewtopic.php?t=4396',
   },
   {
+    id: 'tl-1811-korostyshiv-strizhavsky',
+    year: 1811,
+    yearDisplay: '19 Sep 1811',
+    title: 'Earliest Primary Strizhavsky / Strigevsky Record in Korostyshiv & Radomyshl!',
+    track: 'history',
+    branch: 'Strigevsky',
+    location: 'Korostyshiv & Radomyshl, Kyiv Governorate',
+    evidence: 'primary',
+    summary:
+      'PRIMARY ARCHIVE BREAKTHROUGH (Dec 2026): DAZhO 527-3-12 (1811 6th Imperial Revision List, Leaf 38, Household № 174) records Gets Gershkovich Strizhavsky (age 44, b. ~1767; father Gershko b. ~1740), son-in-law Srul (30), and grandson Shlioma/Solomon (9, b. ~1802) in Korostyshiv — annotated "Radomyshl — omitted in 1806"! Pushes primary clan documentation 5 years earlier than 1816 and links both ancestral towns in a single scan.',
+    linkedArtifactId: 'art-dazho-1811-korostyshiv-strizhavsky',
+    linkedPersonIds: ['I500033', 'I500028'],
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:%D0%94%D0%90%D0%96%D0%9E_527-3-12._1811._%D0%A0%D0%B5%D0%B2%D1%96%D0%B7%D1%8C%D0%BA%D1%96_%D0%BA%D0%B0%D0%B7%D0%BA%D0%B8_%D1%94%D0%B2%D1%80%D0%B5%D1%97%D0%B2_%D0%BC%D1%96%D1%89%D0%B0%D0%BD_%D1%82%D0%B0_%D1%80%D0%B5%D0%BC%D1%96%D1%81%D0%BD%D0%B8%D0%BA%D1%96%D0%B2_%D0%BC._%D0%A7%D0%BE%D1%80%D0%BD%D0%BE%D0%B1%D0%B8%D0%BB%D1%8C,_%D0%BC._%D0%9A%D0%BE%D1%80%D0%BE%D1%81%D1%82%D0%B8%D1%88%D1%96%D0%B2.pdf',
+  },
+  {
     id: 'tl-1816',
     year: 1816,
     yearDisplay: '1816',
-    title: 'Earliest Verified Стрижевский in Korostyshiv',
+    title: 'Стрижевский Recorded in Korostyshiv 7th Revision List',
     track: 'history',
     branch: 'Strigevsky',
     location: 'Korostyshiv, Radomysl Uyezd',
     evidence: 'secondary',
     summary:
-      'DAKO 280-2-353 (frames 172–203, transcribed to Excel by J-Roots volunteers) records the exact surname Стрижевский in Korostyshiv — starting a 111-year documented chain (1816 → 1834 → 1862 → 1865 → 1897).',
+      'DAKO 280-2-353 (frames 172–203, transcribed to Excel by J-Roots volunteers) records the exact spelling Стрижевский in Korostyshiv — continuing our documented 97-year Korostyshiv chain (1811 → 1816 → 1834 → 1862 → 1865 → 1897 → 1908).',
     sourceUrl: 'https://forum.j-roots.info/viewtopic.php?t=5951&start=40',
   },
   {
